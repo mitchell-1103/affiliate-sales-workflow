@@ -1,11 +1,20 @@
 # The daily affiliate run.
 #   8:00 AM Toronto (13:00 UTC)   research with Last 30 Days -> an issue "aff-NNNN · Pick today's topic"
-#   Mitch replies "pick N"        script -> compliance -> video (HyperFrames) -> review -> comment with the video
+#   Mitch replies "pick N"        script -> video (voice + HyperFrames) -> review -> comment with the video
+#   Mitch replies "retry"         re-runs a build that failed
 #   Mitch replies "approve"       the publisher posts it (or "reject")
 # Only replies from APPROVER_LOGIN (repo variable; default the repo owner) with owner rights count.
-# State (jobs/, data/, scripts/) is committed to main with [skip ci]. Claude's loop is not used.
+# State (jobs/, data/, scripts/) is committed to main with [skip ci] through tools/save.sh (rebase + retry).
+# Claude's loop is not used.
+#
+# No-conflict rules:
+#  - Research runs one at a time (group affiliate-research), so two never take the same job id.
+#  - Each issue's commands run one at a time (group affiliate-issue-N). Only real commands from the approver
+#    enter that queue (the job-level `if` runs first), so a stray comment can never push out a waiting command.
+#  - Every reply run checks out the newest main and re-checks the job state, so a second "pick" is ignored.
+#  - Each build step is its own named step, which the dashboard reads live to show which robot is working.
 name: Daily affiliate
-run-name: "${{ github.event_name == 'issue_comment' && github.event.issue.title || 'Daily affiliate' }}"
+run-name: "${{ github.event_name == 'issue_comment' && format('{0} · {1}', github.event.issue.title, github.event.comment.body) || 'Find ideas' }}"
 
 on:
   schedule:
@@ -30,57 +39,71 @@ env:
   AFFILIATE_LINK: ${{ secrets.AFFILIATE_LINK }}
   AFFILIATE_LINK_DATACAMP: ${{ secrets.AFFILIATE_LINK_DATACAMP }}
   TOOLS: "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Agent"
-
-concurrency: { group: "affiliate-${{ github.event.issue.number || github.run_id }}", cancel-in-progress: false }
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  CLAUDE_NOTE: "Unattended GitHub Actions run; nobody can answer. Follow CLAUDE.md. Run everything in the foreground. Update the job record. Never set approved or rejected, never publish, never print secrets."
 
 jobs:
   research:
     if: github.event_name != 'issue_comment'
+    concurrency: { group: affiliate-research, cancel-in-progress: false }
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - run: npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
-      - name: Research
+      - name: Get the tools ready
+        run: tools/robot-ready.sh
+      - name: Find ideas
         run: |
-          JOB=$(python -c "import sys; sys.path.insert(0,'.'); from pipeline import jobrecord as j; print(j.create()['id'])")
+          set -o pipefail
+          JOB=$(python -c "import sys; sys.path.insert(0,'.'); from pipeline import jobrecord as J; j=J.create(); J.set_status(j,'research','running','finding ideas'); J.save(j); print(j['id'])")
           echo "JOB=$JOB" >> $GITHUB_ENV
-          claude -p "Unattended GitHub Actions run; nobody can answer. Follow CLAUDE.md. Use the researcher agent (.claude/agents/researcher.md) for $JOB. Do not pick. Never print secrets." \
+          tools/save.sh "$JOB research started" jobs
+          claude -p "$CLAUDE_NOTE Use the researcher agent (.claude/agents/researcher.md) for $JOB. Do not pick." \
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
-          test -s "output/$JOB.mp4" || { echo "No video was rendered"; exit 1; }
-      - name: Save state and open the pick issue
+          ls data/research/*/candidates.json >/dev/null 2>&1 || { echo "The idea finder finished without saving a list of ideas." > /tmp/why; exit 1; }
+      - name: Open the pick issue
         run: |
-          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
           BODY=$(python - <<'PY'
           import json,glob
           p=sorted(glob.glob("data/research/*/candidates.json"))[-1]
           c=json.load(open(p))["candidates"]
-          print("Reply **pick N** to make the video.\n")
+          print("Reply **pick N** to make the video (or tap Pick on the dashboard).\n")
           for i,x in enumerate(c,1):
               flag=" (recommended)" if x.get("recommended") else (" (rejected)" if x.get("rejected") else "")
               print(f"{i}. **{x['title']}**{flag} · {x.get('intent','')} · {x.get('format','')}\n   {x.get('why','')}")
           PY
           )
           URL=$(gh issue create --title "$JOB · Pick today's topic" --body "$BODY")
-          python -c "import sys,json;sys.path.insert(0,'.');from pipeline import jobrecord as J;j=J.load('$JOB');j['outputs']['issue_url']='$URL';J.save(j)"
-          git add jobs data && git commit -m "$JOB research [skip ci]" && git push
+          python -c "import sys;sys.path.insert(0,'.');from pipeline import jobrecord as J;j=J.load('$JOB');j['outputs']['issue_url']='$URL';J.save(j)"
+          tools/save.sh "$JOB research" jobs data
+      - name: Save what went wrong
+        if: failure() && env.JOB != ''
+        run: python tools/fail.py "$JOB" "Finding ideas" "$RUN_URL" && tools/save.sh "$JOB research failed" jobs data
 
   reply:
-    if: github.event_name == 'issue_comment' && startsWith(github.event.issue.title, 'aff-')
+    # Only the approver's own commands start a run (a stray comment never enters the queue).
+    if: >-
+      github.event_name == 'issue_comment' && startsWith(github.event.issue.title, 'aff-') &&
+      github.event.comment.author_association == 'OWNER' &&
+      (startsWith(github.event.comment.body, 'pick') || startsWith(github.event.comment.body, 'Pick') ||
+       startsWith(github.event.comment.body, 'approve') || startsWith(github.event.comment.body, 'Approve') ||
+       startsWith(github.event.comment.body, 'reject') || startsWith(github.event.comment.body, 'Reject') ||
+       startsWith(github.event.comment.body, 'retry') || startsWith(github.event.comment.body, 'Retry'))
+    concurrency: { group: "affiliate-issue-${{ github.event.issue.number }}", cancel-in-progress: false }
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
-      # ref: main, not the commit the comment fired on: replies on one issue run one at a
-      # time, so a second "pick" sees the first one already saved and is ignored.
+      # ref: main, not the commit the comment fired on, so a second "pick" sees the first one already saved.
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - name: Read the reply
+      - name: Read your reply
         id: cmd
         env:
           BODY: ${{ github.event.comment.body }}
@@ -91,67 +114,68 @@ jobs:
           JOB="${TITLE%% *}"; echo "JOB=$JOB" >> $GITHUB_ENV
           OUT=$(python pipeline/issuebot.py --job "$JOB" --body "$BODY" --author "$AUTHOR" --approver "$APPROVER_LOGIN" --association "$ASSOC")
           echo "$OUT"; echo "out=$OUT" >> $GITHUB_OUTPUT
-      - name: Save the pick right away
-        if: startsWith(steps.cmd.outputs.out, 'Picked')
-        run: |
-          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
-          python -c "import sys;sys.path.insert(0,'.');from pipeline import jobrecord as J;j=J.load('$JOB');j['outputs']['build_run_id']='${{ github.run_id }}';J.set_status(j,'script','running','build started');J.save(j)"
-          git add jobs data && git commit -m "$JOB: build started [skip ci]" && git push
+          if [[ "$OUT" == Picked* ]]; then
+            python -c "import sys;sys.path.insert(0,'.');from pipeline import jobrecord as J;j=J.load('$JOB');j['outputs']['build_run_id']='${{ github.run_id }}';J.set_status(j,'script','running','build started');J.save(j)"
+            tools/save.sh "$JOB: build started" jobs data
+          fi
       - if: startsWith(steps.cmd.outputs.out, 'Picked')
         uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - name: Build the video
-        id: build
+      - name: Get the tools ready
+        if: startsWith(steps.cmd.outputs.out, 'Picked')
+        run: tools/robot-ready.sh video
+      - name: Write the script
         if: startsWith(steps.cmd.outputs.out, 'Picked')
         run: |
           set -o pipefail
-          # A pasted key often carries a space or line break; drop them. Then say (without showing it) whether it looks right.
-          CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')"; export CLAUDE_CODE_OAUTH_TOKEN
-          case "$CLAUDE_CODE_OAUTH_TOKEN" in sk-ant-oat01-*) echo "Robot key looks right (${#CLAUDE_CODE_OAUTH_TOKEN} characters)";; "") echo "Robot key is empty";; *) echo "Robot key does not start with sk-ant-oat01- (it should be the output of claude setup-token)";; esac
-          case "$CLAUDE_CODE_OAUTH_TOKEN" in sk-ant-oat01-*) ;; *) echo "The robot key saved in GitHub is not a Claude key. On your computer run: claude setup-token, then save the sk-ant-oat01-... line it prints as the AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN secret (and delete CLAUDE_CODE_OAUTH_TOKEN if you have one). Then reply retry." > /tmp/why; exit 1;; esac
-          npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
-          npx -y hyperframes@0.10.46 browser ensure
-          claude -p "Unattended GitHub Actions run; nobody can answer. Mitch picked the topic for $JOB (data/$JOB/topic.json). Follow CLAUDE.md and, in order, the script-writer, video-maker and reviewer agents in .claude/agents. Run everything in the foreground. Update the job record at every stage. Never set approved or rejected, never publish, never print secrets." \
-            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
-          test -s "output/$JOB.mp4" || { echo "No video was rendered"; exit 1; }
-      - name: Mark the build failed
-        if: failure() && startsWith(steps.cmd.outputs.out, 'Picked')
+          claude -p "$CLAUDE_NOTE Mitch picked the topic for $JOB (data/$JOB/topic.json). Use the script-writer agent (.claude/agents/script-writer.md) to write scripts/$JOB.json, then stop." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+          test -s "scripts/$JOB.json" || { echo "The script writer finished without saving a script." > /tmp/why; exit 1; }
+          tools/save.sh "$JOB: script" jobs scripts data
+      - name: Make the video
+        if: startsWith(steps.cmd.outputs.out, 'Picked')
         run: |
-          python - <<PY
-          import sys; sys.path.insert(0, '.')
-          from pipeline import jobrecord as J
-          j = J.load('$JOB')
-          if j['status'] != 'failed':
-              import os
-              why = open('/tmp/why').read().strip() if os.path.exists('/tmp/why') else 'build failed'
-              J.set_status(j, j['stage'], 'failed', why + ' Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')
-          J.save(j)
-          PY
+          set -o pipefail
+          claude -p "$CLAUDE_NOTE The script for $JOB is done (scripts/$JOB.json). Use the video-maker agent (.claude/agents/video-maker.md) to make the voice-over and render output/$JOB.mp4, then stop." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+          test -s "output/$JOB.mp4" || { echo "The video maker finished without rendering a video." > /tmp/why; exit 1; }
+          tools/save.sh "$JOB: video" jobs assets data
+      - name: Check the video
+        if: startsWith(steps.cmd.outputs.out, 'Picked')
+        run: |
+          set -o pipefail
+          claude -p "$CLAUDE_NOTE The video for $JOB is rendered (output/$JOB.mp4). Use the reviewer agent (.claude/agents/reviewer.md); it ends at review/awaiting for Mitch or sets failed with the reason." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
       - uses: actions/upload-artifact@v4
         if: success() && startsWith(steps.cmd.outputs.out, 'Picked')
-        with: { name: "${{ env.JOB }}-video", path: "output/${{ env.JOB }}.mp4", if-no-files-found: warn }
+        with: { name: "${{ env.JOB }}-video", path: "output/${{ env.JOB }}.mp4", if-no-files-found: error, retention-days: 90 }
       - name: Post to YouTube
         if: startsWith(steps.cmd.outputs.out, 'Approved')
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
+          if [ -z "$YOUTUBE_TOKEN_JSON" ]; then
+            echo "YouTube isn't connected yet, so the video can't be posted. Connect it (docs/setup.md#youtube), then tap Approve again." > /tmp/why; exit 1
+          fi
           pip install -q -r pipeline/requirements-publish.txt
           printf '%s' "$YOUTUBE_TOKEN_JSON" > token-youtube.json
           RUN=$(python -c "import json;print(json.load(open('jobs/$JOB.json'))['outputs'].get('build_run_id',''))")
-          mkdir -p output && gh run download "$RUN" -n "$JOB-video" -D output
-          python pipeline/publish.py --job "$JOB" || true
-          rm -f token-youtube.json
-      - name: Save state and reply
+          mkdir -p output && gh run download "$RUN" -n "$JOB-video" -D output || { echo "The finished video file has expired or is missing. Reply retry to make it again." > /tmp/why; rm -f token-youtube.json; exit 1; }
+          python pipeline/publish.py --job "$JOB"; rc=$?; rm -f token-youtube.json; exit $rc
+      - name: Save what went wrong
+        if: failure() && (startsWith(steps.cmd.outputs.out, 'Picked') || startsWith(steps.cmd.outputs.out, 'Approved'))
+        run: python tools/fail.py "$JOB" "The robot" "$RUN_URL"
+      - name: Save and reply on the issue
         if: always() && steps.cmd.outputs.out != '' && !startsWith(steps.cmd.outputs.out, 'ignored')
         env: { OUT: "${{ steps.cmd.outputs.out }}" }
         run: |
-          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
-          git add jobs data scripts assets 2>/dev/null; git commit -m "$JOB: $OUT [skip ci]" && { git pull --rebase -q origin main; git push; } || true
+          rm -f token-youtube.json
+          tools/save.sh "$JOB: $OUT" jobs data scripts assets || true
           STATE=$(python -c "import json;j=json.load(open('jobs/$JOB.json'));print(j['stage'],'/',j['status'])")
-          RUNURL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          WHY=$(python -c "import json;j=json.load(open('jobs/$JOB.json'));print((j.get('logs') or [{}])[-1].get('msg',''))")
           case "$STATE" in
-            *failed*) MSG="$OUT, but the build failed ($RUNURL). Reply **retry** to try again." ;;
-            *awaiting*) MSG="$OUT. Video ready to watch: $RUNURL (artifact). Reply **approve** or **reject**." ;;
-            *) MSG="$OUT. Now: $STATE. Run: $RUNURL" ;;
+            *failed*) MSG="$OUT, but it stopped: $WHY Reply **retry** (or tap Try again on the dashboard)." ;;
+            "review / awaiting") MSG="$OUT. The video is ready to watch: $RUN_URL (Artifacts). Reply **approve** or **reject**." ;;
+            *) MSG="$OUT. Now: $STATE. Run: $RUN_URL" ;;
           esac
           gh issue comment ${{ github.event.issue.number }} --body "$MSG"

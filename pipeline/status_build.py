@@ -8,6 +8,7 @@ The page itself does no thinking: "where we are" and "what to do next" are decid
 from __future__ import annotations
 
 import argparse
+import re
 import html
 import json
 import os
@@ -163,23 +164,34 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
     issue = job.get("outputs", {}).get("issue_url") or f"{GH}/issues"
     if state == "fail":
         log = (job.get("logs") or [{}])[-1].get("msg", "")
-        if step == 6:
-            return {"step": 6, "who": "you", "title": "Posting failed", "why": log, "fix": "Fix the problem below, then reply approve on the issue again.",
-                    "links": [["Open the issue", issue], ["See the error", f"{GH}/actions"]]}
+        m = re.search(r"Run: (https://\S+)", log)
+        run = m.group(1) if m else f"{GH}/actions"
+        why = log[: m.start()].strip() if m else log
         if "robot key" in log.lower():
             return {"step": step, "who": "you", "title": "Fix the robot key", "why": "The robot key saved in GitHub is not a Claude key, so the robot can't log in.",
                     "fix": "On your computer run: claude setup-token. Copy the line it prints (starts with sk-ant-oat01-) and save it as the AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN secret (Update). Then tap Try again.",
-                    "links": [["Open the secrets page", f"{GH}/settings/secrets/actions"], ["How to get the key", "https://code.claude.com/docs/en/github-actions"]]}
-        return {"step": step, "who": "you", "title": f"{FLOW[step]['name']} failed", "why": log,
-                "fix": "Open the run to see the error, then reply retry on the issue (or press Re-run).",
-                "links": [["See the error", f"{GH}/actions"], ["Open the issue", issue]]}
+                    "links": [["Open the secrets page", f"{GH}/settings/secrets/actions"], ["See the error", run]]}
+        if "youtube" in log.lower() and "connect" in log.lower():
+            return {"step": 6, "who": "you", "title": "Connect YouTube to post", "why": "Your video is approved, but the robot can't post until YouTube is connected.",
+                    "fix": "Follow the YouTube steps (about 10 minutes, once), save the YOUTUBE_TOKEN_JSON secret, then tap Approve again.",
+                    "links": [["YouTube steps", f"{GH}/blob/main/docs/setup.md#youtube"], ["Open the secrets page", f"{GH}/settings/secrets/actions"]]}
+        if step == 6:
+            return {"step": 6, "who": "you", "title": "Posting failed", "why": why or "The upload stopped with an error.",
+                    "fix": "Open the error to see what YouTube said. When it's fixed, tap Approve again.",
+                    "links": [["See the error", run], ["Open the issue", issue]]}
+        return {"step": step, "who": "you", "title": f"{FLOW[step]['name']} failed", "why": why or "The robot stopped with an error.",
+                "fix": "Tap Try again. If it fails twice in a row, open the error and send it to Claude.",
+                "links": [["See the error", run], ["Open the issue", issue]]}
     if step == 2:
         rec = next((i + 1 for i, c in enumerate((cands or {}).get("candidates", [])) if c.get("recommended")), None)
         return {"step": 2, "who": "you", "title": "Pick an idea", "why": f"{job['id']} has 10 ideas ready" + (f"; the robot suggests #{rec}." if rec else "."),
-                "fix": "Reply pick N on the issue (for example: pick 3).", "links": [["Open the issue", issue]]}
+                "fix": "Tap Pick this on an idea below (or reply pick N on the issue).", "links": [["Open the issue", issue]]}
     if step == 5:
+        rid = job.get("outputs", {}).get("build_run_id")
+        watch = f"{GH}/actions/runs/{rid}#artifacts" if rid else issue
         return {"step": 5, "who": "you", "title": "Watch and approve", "why": f"The video for {job['id']} is ready and passed the checks.",
-                "fix": "Watch it. Reply approve to post it, or reject to drop it.", "links": [["Open the issue", issue]]}
+                "fix": f"Tap Watch the video, download {job['id']}-video under Artifacts (sign in to GitHub) and watch it. Then Approve or Reject.",
+                "links": [["Watch the video", watch], ["Open the issue", issue]]}
     return {"step": step, "who": "robot", "title": FLOW[step]["name"] + "…", "why": f"The robot is working on {job['id']}. Nothing to do.",
             "fix": "", "links": []}
 

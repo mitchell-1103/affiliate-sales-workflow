@@ -151,3 +151,40 @@ def test_publish_body_flags():
 def test_fx_parse():
     from pipeline.fx import parse
     assert parse({"observations": [{"d": "2026-12-17", "FXUSDCAD": {"v": "1.3790"}}]}) == (1.379, "2026-12-17")
+
+
+def test_second_pick_and_retry(root, capsys):
+    """A second pick is ignored (no second build); a failed build can be retried, a healthy one can't."""
+    from pipeline import issuebot
+    _candidates(root)
+    job = jobrecord.create("", root)
+    jobrecord.set_status(job, "research", "awaiting")
+    jobrecord.save(job, root)
+    assert handle(job["id"], "pick 1", "mitchell-1103", "mitchell-1103", "OWNER", root).startswith("Picked")
+    issuebot.ROOT = root
+    import dashboard.server as srv
+    old = srv.ROOT
+    srv.ROOT = root
+    try:
+        args = ["--job", job["id"], "--body", "pick 1", "--author", "mitchell-1103", "--approver", "mitchell-1103", "--association", "OWNER"]
+        assert issuebot.main(args) == 0
+        assert capsys.readouterr().out.startswith("ignored")
+    finally:
+        srv.ROOT = old
+    with pytest.raises(ValueError):
+        handle(job["id"], "retry", "mitchell-1103", "mitchell-1103", "OWNER", root)
+    j = jobrecord.load(job["id"], root)
+    jobrecord.set_status(j, "video", "failed", "The video maker finished without rendering a video. Run: https://github.com/x/actions/runs/1")
+    jobrecord.save(j, root)
+    assert handle(job["id"], "retry", "mitchell-1103", "mitchell-1103", "OWNER", root).startswith("Picked (retry)")
+    assert jobrecord.load(job["id"], root)["stage"] == "script"
+
+
+def test_failure_shows_exact_run(root, monkeypatch):
+    monkeypatch.setattr(status_build, "checks", lambda *a, **k: [])
+    job = jobrecord.create("", root)
+    jobrecord.set_status(job, "video", "failed", "The video maker finished without rendering a video. Run: https://github.com/x/actions/runs/7")
+    n = status_build.next_action([], job, None)
+    assert n["title"] == "Make the video failed" and ["See the error", "https://github.com/x/actions/runs/7"] in n["links"]
+    jobrecord.set_status(job, "script", "failed", "The robot key saved in GitHub is not a Claude key. Run: https://github.com/x/actions/runs/8")
+    assert status_build.next_action([], job, None)["title"] == "Fix the robot key"

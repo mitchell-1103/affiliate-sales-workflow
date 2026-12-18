@@ -44,3 +44,20 @@ data/research/<date>/candidates.json · data/<id>/topic.json · scripts/<id>.jso
 ## Secrets
 .env locally, GitHub secrets in Actions: CLAUDE_CODE_OAUTH_TOKEN, AFFILIATE_LINK, ELEVENLABS_API_KEY (optional),
 SCRAPECREATORS_API_KEY (optional, more last30days sources). Never print or commit them.
+
+## No conflicts (Mitch, 2026-12-18, permanent)
+- Research runs one at a time (job group affiliate-research); each issue's commands run one at a time (affiliate-issue-N).
+  Only the approver's own pick/approve/reject/retry comments enter that queue. Reply runs check out the newest main,
+  so a second "pick" is ignored. State is saved with tools/save.sh (rebase + 4 retries), failures with tools/fail.py
+  (plain reason + run link). Every build step is its own named step: the dashboard reads them live.
+- Commands: pick N, retry (re-runs a failed build), approve (also re-tries a failed post), reject.
+
+## Dashboard robots (Mitch, 2026-12-18)
+Helper (tools), Scout (ideas), Writer (script), Director (voice + video), Checker (review), Poster (YouTube), Counter (sales).
+Each has its own colour and tool and moves only while it is really working. The page updates by itself (6 s while a
+run is going); it never needs a refresh. Every problem names the cause and links to the exact failing step.
+Unapproved videos never go anywhere public: the page plays the private build artifact with Mitch's token.
+
+## Voice (Mitch, 2026-12-18)
+ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), slightly faster: speed 1.08 (ffmpeg atempo, pitch kept), 0.2 s
+between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.

@@ -32,7 +32,10 @@
       "eleven_v4",
       "eleven_multilingual_v2"
     ],
-    "pause_s": 0.35,
-    "_note": "Premade ElevenLabs library voice. Change voice_id to another library voice or Mitch's own clone only."
+    "pause_s": 0.2,
+    "_note": "Premade ElevenLabs library voice. Change voice_id to another library voice or Mitch's own clone only.",
+    "name": "George (ElevenLabs premade library voice)",
+    "speed": 1.08,
+    "_speed_note": "Mitch, 2026-12-18: video #1 felt a bit slow; speak slightly faster. speed is applied with ffmpeg atempo (pitch kept), so it works with every model. Scenes last as long as the voice plus pause_s, no padding to the script's planned seconds."
   }
 }

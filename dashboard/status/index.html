@@ -10,7 +10,8 @@
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
 body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 520px at 50% -220px,#221c48,var(--bg));color:var(--tx);min-height:100vh;overflow-x:clip}
 main{max-width:1240px;margin:auto;padding:18px 16px 28px}
-h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}h2{font-size:17px;margin:0 0 12px}
+::selection{background:#7c5cff66}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .chip{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px}
 button.chip{cursor:pointer;color:var(--tx);font:inherit;font-size:13px;min-height:32px}
@@ -19,34 +20,63 @@ body.example .ex{display:block}
 .niche{color:#c3c8d6;font-size:14px;margin:-6px 0 14px}
 
 /* Do this next */
-.next{border-radius:20px;padding:20px 22px;margin-bottom:16px;background:#12182a;border:2px solid var(--robot);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}
-.next.you{border-color:var(--you);background:#221d08}.next.fail{border-color:var(--fail);background:#2a1216}
-.big{grid-row:span 3;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;background:var(--robot);color:#fff}
-.you .big{background:var(--you);color:#2a2100}.fail .big{background:var(--fail)}
-.next .lab{font-size:13px;font-weight:700;color:var(--mut)}
-.next .t{font-size:clamp(22px,3vw,30px);font-weight:850;line-height:1.1}
-.next .why{color:#d5dae6}.next .fix{grid-column:2;background:#ffffff14;border-radius:12px;padding:10px 14px;font-weight:600}
-.next .btns{grid-column:2;display:flex;gap:10px;flex-wrap:wrap}
+.next{border-radius:20px;padding:22px 24px;margin-bottom:24px;background:#121a2c;border:2px solid var(--robot);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;align-items:start}
+.next.you{border-color:var(--you);background:#211c0b}.next.fail{border-color:var(--fail);background:#2a1317}
+.next>.av{grid-row:span 8;width:84px;height:84px}
+.next .t{font-size:clamp(22px,3vw,30px);font-weight:850;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.next .meta{font-size:14px;font-weight:650;color:#aab3c8;margin-top:-4px}
+.next.you .meta{color:#e6cf7a}.next.fail .meta{color:#ffb1b3}
+.next .why{color:#d5dae6;max-width:70ch}.next .fix{background:#ffffff12;border-radius:12px;padding:10px 14px;font-weight:600;max-width:80ch}
+.next .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.next .note{font-size:14px;color:#c3c8d6}.next .note a{color:#9fc4ff}
 a.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#2f6feb;color:#fff;font-weight:750;text-decoration:none;font-size:15px}
 a.b:first-child{background:var(--ok);color:#05200f}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(max-width:600px){.next{grid-template-columns:minmax(0,1fr)}.big{grid-row:auto;width:56px;height:56px;font-size:26px}.next .fix,.next .btns{grid-column:1}}
+@media(max-width:600px){.next{grid-template-columns:minmax(0,1fr);padding:18px}.next>.av{grid-row:auto;width:64px;height:64px}}
+
+/* Robots: each one has its own colour and tool; they only move while they are really working */
+.bot{display:block;width:100%;height:100%;overflow:visible}
+.bot .eyes circle,.bot .tip{opacity:.45;transition:opacity .3s}
+.bot.on .eyes circle,.bot.on .tip,.bot.done .eyes circle{opacity:1}
+.bot.on .eyes{animation:look 2.6s cubic-bezier(.45,0,.2,1) infinite}
+.bot.on .tip{animation:ping 1.3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.bot.on .mouth{animation:talk .9s steps(2) infinite;transform-box:fill-box;transform-origin:center}
+.bot.on .body{animation:bob 2.6s ease-in-out infinite}
+.bot.on .prop{animation:tool 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
+@keyframes ping{0%{transform:scale(1);opacity:1}70%{transform:scale(1.9);opacity:.35}100%{transform:scale(1);opacity:1}}
+@keyframes talk{50%{transform:scaleX(.45)}}
+@keyframes bob{50%{transform:translateY(-1.5px)}}
+@keyframes tool{50%{transform:rotate(-12deg) scale(1.08)}}
+.bot.sleep{opacity:.55;filter:saturate(.35)}
+@media(prefers-reduced-motion:reduce){.bot *{animation:none!important}}
+
+/* The live crew: which robot is doing what right now */
+.crew{display:grid;gap:4px;background:#0c1220;border:1px solid #24304d;border-radius:14px;padding:10px 12px;max-width:640px}
+.crew .r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:42px}
+.crew .r .av{width:34px;height:34px}.crew .r b{font-size:15px}.crew .r .s{font-size:13.5px;color:#aab3c8;margin-left:6px}
+.crew .r .tm{font-size:13.5px;font-variant-numeric:tabular-nums;color:#aab3c8;white-space:nowrap}
+.crew .r.on .tm{color:#9fc4ff;font-weight:700}
+.crew .r.wait{opacity:.5}.crew .r.bad b,.crew .r.bad .tm{color:#ffb1b3}
+.crew .r .tm a{color:#ffb1b3;font-weight:700}
+.ic{width:15px;height:15px;vertical-align:-2px;flex:none}
+#modal .box.vid{max-width:420px}#modal video{display:block;width:100%;max-height:72vh;border-radius:12px;background:#000;aspect-ratio:9/16}
 
 /* Busy: after a tap, everything you could tap twice is greyed out until the robot is done */
 .busyline{display:flex;align-items:center;gap:10px}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#fff;animation:spin 1s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-body.busy .next .big{animation:breathe 1.6s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.spin,body.busy .next .big{animation:none}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 body.busy .idea,body.busy #apr2,body.busy #rej,body.busy #startnow,body.busy #retry{opacity:.38;filter:grayscale(1);pointer-events:none;cursor:not-allowed}
 body.busy .idea .go::after{content:" · paused"}
 
 /* The 8 steps */
-.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:14px}
 @media(max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px}
-.st .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:850;background:#232a3d;color:var(--mut)}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.st .top2{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.st .av{width:40px;height:40px}
+.st .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:13px;background:#232a3d;color:var(--mut)}
 .st b{font-size:15px;line-height:1.2}.st p{margin:0;color:var(--mut);font-size:13px;line-height:1.35}
 .who{align-self:flex-start;font-size:12px;font-weight:750;border-radius:6px;padding:1px 7px;background:#142a44;color:#8cc0ff}
 .who.you{background:#3a3110;color:var(--you)}
@@ -55,7 +85,7 @@ body.busy .idea .go::after{content:" · paused"}
 .st.here.you{border-color:var(--you);background:#221d08}.st.here.you .n{background:var(--you);color:#2a2100}
 .st.here.fail{border-color:var(--fail);background:#2a1216}.st.here.fail .n{background:var(--fail);color:#fff}
 .st{cursor:pointer;font:inherit;color:inherit;text-align:left}.st:hover{border-color:#4b5676}.st.sel{outline:2px solid #fff;outline-offset:2px}
-.detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:-8px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
 .detail b{font-size:16px}.detail p{margin:2px 0 0;color:#d5dae6}.detail .l{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}}
 .idea{cursor:pointer;text-decoration:none;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;width:100%}.idea:hover b{text-decoration:underline}
@@ -71,9 +101,9 @@ button.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px
 .st.you .tag{background:var(--you);color:#2a2100}.st.fail .tag{background:var(--fail)}
 
 /* Two balanced columns */
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:stretch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:24px;align-items:stretch}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
 .ck:first-of-type{border-top:0}
 .dot{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--ok)}
@@ -117,7 +147,7 @@ section{margin-bottom:16px}
  <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span class="chip" id="snap">loading…</span></div></div>
  <div class="niche" id="niche"></div>
  <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
- <div id="next" class="next"><div class="big">…</div><div class="t">Loading</div></div>
+ <div id="next" class="next"><div class="t">Loading…</div></div>
  <h2>The 8 steps <span class="chip">tap a step to see what happens</span></h2>
  <div class="flow" id="flow"></div>
  <div class="detail" id="detail"></div>
@@ -126,7 +156,7 @@ section{margin-bottom:16px}
   <div class="box"><h2>Money</h2><div class="fun" id="fun"></div><div id="funnote"></div><div class="prog" id="program"></div><div class="prog" id="jobsBox" hidden><h2>Videos</h2><div style="overflow-x:auto"><table id="jobs"></table></div></div></div>
  </div>
  <section class="box" id="ideasBox" hidden><h2 id="ideasH">Today's ideas</h2><div class="ideas" id="ideas"></div></section>
- <div class="foot">Yellow = your turn. Blue = the robot is working. Red = something is broken, and the fix is right under it. Money numbers only come from your real exports; nothing is made up.</div>
+ <div class="foot">Yellow = your turn. Blue = a robot is working (it moves only while it works). Red = something is broken, and the fix is right under it. Money numbers only come from your real exports; nothing is made up.</div>
 </main>
 <div id="toast" role="status"></div>
 <div id="modal"></div>
@@ -141,22 +171,66 @@ const ISS=()=>(S.current&&S.current.issue_url)||(S.repo?S.repo+"/issues":"");
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",4000)}
 async function copyOpen(text){try{await navigator.clipboard.writeText(text);toast(`Copied "${text}". Paste it as a comment on the issue that just opened.`)}catch(e){toast(`Reply "${text}" on the issue that just opened.`)}}
 function ago(t){if(!t)return"";const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
+// ---------- The robot crew ----------
+const BOTS={helper:{name:"Helper",c:"#94a3b8",tool:"wrench",job:"gets the tools ready"},scout:{name:"Scout",c:"#2dd4bf",tool:"search",job:"finds video ideas"},
+ writer:{name:"Writer",c:"#fb7185",tool:"pen",job:"writes the script"},director:{name:"Director",c:"#a78bfa",tool:"play",job:"makes the voice and the video"},
+ checker:{name:"Checker",c:"#4ade80",tool:"check",job:"checks the video against the rules"},poster:{name:"Poster",c:"#38bdf8",tool:"up",job:"posts it to YouTube"},
+ counter:{name:"Counter",c:"#a3e635",tool:"chart",job:"counts views, clicks and sales"}};
+const STEP_BOT=[null,"scout",null,"writer","director",null,"poster","counter"];
+const TOOL={search:'<circle cx="7" cy="7" r="3.6" fill="none"/><path d="M9.7 9.7 13 13"/>',pen:'<path d="M3.5 12.5 4.4 9.6 10.6 3.4 12.6 5.4 6.4 11.6Z" fill="none"/>',
+ play:'<path d="M6 4.2 12.2 8 6 11.8Z" fill="#0b0d12" stroke="none"/>',check:'<path d="M3.8 8.4 6.8 11.2 12.2 4.8" fill="none"/>',
+ up:'<path d="M8 12.5V3.8M4.6 7.2 8 3.8l3.4 3.4" fill="none"/>',chart:'<path d="M4 12.5V9.5M8 12.5V4.5M12 12.5V7" fill="none"/>',
+ wrench:'<path d="M10.5 3.2a3 3 0 0 0-3.6 3.9L3.4 10.6l2 2 3.5-3.5a3 3 0 0 0 3.9-3.6l-1.8 1.8-1.7-.5-.5-1.7Z" fill="none"/>'};
+function bot(id,state){const b=BOTS[id]||BOTS.helper;
+ return `<svg class="bot ${state||""}" viewBox="0 0 64 64" role="img" aria-label="${b.name} robot${state==="on"?", working":""}" style="--c:${b.c}"><g class="body">
+ <path d="M32 7v7" stroke="${b.c}" stroke-width="2.5" stroke-linecap="round"/><circle class="tip" cx="32" cy="6" r="3.3" fill="${b.c}"/>
+ <rect x="3" y="27" width="5" height="13" rx="2.5" fill="${b.c}" opacity=".6"/><rect x="56" y="27" width="5" height="13" rx="2.5" fill="${b.c}" opacity=".6"/>
+ <rect x="8" y="14" width="48" height="40" rx="13" fill="#1a2134" stroke="${b.c}" stroke-width="2.5"/>
+ <rect x="14" y="22" width="36" height="17" rx="8.5" fill="#080b13"/>
+ <g class="eyes"><circle cx="25" cy="30.5" r="3.8" fill="${b.c}"/><circle cx="39" cy="30.5" r="3.8" fill="${b.c}"/></g>
+ <rect class="mouth" x="25" y="44" width="14" height="3.2" rx="1.6" fill="${b.c}" opacity=".7"/></g>
+ <g class="prop" transform="translate(42 40)"><circle cx="9" cy="9" r="11" fill="${b.c}" stroke="#0b0d12" stroke-width="2.5"/><g transform="translate(1 1)" stroke="#0b0d12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TOOL[b.tool]}</g></g></svg>`}
+function person(on){return `<svg class="bot ${on?"done":"sleep"}" viewBox="0 0 64 64" role="img" aria-label="You"><circle cx="32" cy="32" r="29" fill="#2a2410" stroke="#f5c518" stroke-width="2.5"/><circle cx="32" cy="25" r="9" fill="#f5c518"/><path d="M15 50c3-9 9.5-13 17-13s14 4 17 13" fill="#f5c518"/></svg>`}
+const ICON={ok:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ warn:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 15 14H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6.5v3.2M8 11.8v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};
 const btns=l=>(l||[]).map(([t,u])=>`<a class="b" href="${href(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
 
 function renderNext(){
- const n=S.next||{},broken=/fail/i.test(n.title||"");
+ const n=S.next||{},broken=/fail|problem|broken|fix the/i.test(n.title||"")&&n.who==="you";
  const cls=broken?"fail":n.who==="you"?"you":"";
- const lab=n.who==="you"?"Your turn":"The robot is on it";
- const showRetry=tok()&&!S.busy&&(n.retry||(n.who==="you"&&S.current&&S.current.state==="fail"&&[3,4,5].includes(S.current.step)));
+ const botId=n.bot||STEP_BOT[n.step];
+ const av=n.who==="you"?person(true):bot(botId,S.busy||S.live&&S.live.active?"on":"");
+ const who=n.who==="you"?(broken?"Needs you: something stopped":"Your turn"):`${(BOTS[botId]||BOTS.helper).name} robot · nothing for you to do`;
+ const cmd=n.step===6?"approve":"retry";
+ const showRetry=tok()&&!S.busy&&(n.retry||(n.who==="you"&&S.current&&S.current.state==="fail"&&[1,3,4,5,6].includes(S.current.step)));
  const more=n.left>1?` · ${n.left-1} more setup item${n.left>2?"s":""} after this`:"";
+ const yt=(S.checks||[]).find(c=>c.id==="youtube");
+ const watch=href((n.links&&n.links[0]||[])[1]);
+ let act="";
+ if(n.step===5&&n.who==="you")act=tok()?`<div class="btns"><button class="b" id="watch" style="background:#2f6feb;color:#fff">Watch the video</button><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`
+   :`<div class="btns"><a class="b" id="apr" href="${watch}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${watch}" target="_blank" rel="noopener">Watch first</a></div>`;
+ else if(showRetry)act=`<div class="btns"><button class="b" id="retry" data-cmd="${cmd}">${cmd==="approve"?"Approve again":"Try again"}</button>${btns(n.links)}</div>`;
+ else if(n.step===1&&!S.current&&tok()&&!S.busy)act=`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`;
+ else if(n.links&&n.links.length)act=`<div class="btns">${btns(n.links)}</div>`;
+ const ytNote=n.step===5&&n.who==="you"&&yt&&yt.state!=="ok"?`<div class="note">Heads-up: posting also needs YouTube connected. <a href="${href((yt.links[0]||[])[1])}" target="_blank" rel="noopener">Connect YouTube</a> before or after you approve.</div>`:"";
  $("#next").className="next "+cls;
- $("#next").innerHTML=`<div class="big">${esc(n.step)}</div><div class="lab">DO THIS NEXT · step ${esc(n.step)} of 7 · ${lab}${more}</div>
- <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${S.busy?`<div class="fix busyline"><span class="spin"></span><span>In progress for <b id="elapsed">${clock(Date.now()-S.busy.since)}</b> · buttons are paused until it's done</span></div>`:""}${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.step===5&&n.who==="you"?(tok()?`<div class="btns"><a class="b" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch the video</a><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`:`<div class="btns"><a class="b" id="apr" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch first</a></div>`):showRetry?`<div class="btns"><button class="b" id="retry">Try again</button>${btns(n.links)}</div>`:n.step===1&&!S.current&&tok()?`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`:n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
+ $("#next").innerHTML=`<div class="av">${av}</div><div class="t">${esc(n.title)}</div><div class="meta">Step ${esc(n.step)} of 7 · ${who}${more}</div>
+ <div class="why">${esc(n.why)}</div>${S.busy?`<div class="fix busyline"><span class="spin" aria-hidden="true"></span><span>In progress for <b id="elapsed">${clock(Date.now()-S.busy.since)}</b> · buttons are paused until it's done</span></div>`:""}${crewHtml()}${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${act}${ytNote}`;
  const apr=$("#apr");if(apr)apr.onclick=()=>copyOpen("approve");
+ const wv=$("#watch");if(wv)wv.onclick=()=>playVideo(watch);
  const a2=$("#apr2");if(a2)a2.onclick=()=>confirmTap(a2,"Tap again to approve",()=>say("approve"));
  const rj=$("#rej");if(rj)rj.onclick=()=>confirmTap(rj,"Tap again to reject",()=>say("reject"));
- const sn=$("#startnow");if(sn)sn.onclick=startNow;
- const rt=$("#retry");if(rt)rt.onclick=()=>confirmTap(rt,"Tap again to retry",()=>say("retry"));
+ const sn=$("#startnow");if(sn)sn.onclick=()=>confirmTap(sn,"Tap again to start",startNow);
+ const rt=$("#retry");if(rt)rt.onclick=()=>confirmTap(rt,"Tap again to confirm",()=>say(rt.dataset.cmd));
+}
+// One row per robot step of the newest run: done, working (with a live timer), waiting, or stopped (with the exact error link).
+const STEP_OF_RUN={"Get the tools ready":"helper","Find ideas":"scout","Write the script":"writer","Make the video":"director","Check the video":"checker","Post to YouTube":"poster"};
+function crewHtml(){
+ const C=S.live&&S.live.crew;if(!C||!C.steps.length)return"";
+ return `<div class="crew" aria-live="polite">${C.steps.map(x=>{const b=BOTS[x.bot];const t0=x.started_at?Date.parse(x.started_at):0,t1=x.completed_at?Date.parse(x.completed_at):Date.now();
+  const st=x.status!=="completed"?(x.status==="in_progress"?"on":"wait"):x.conclusion==="success"?"done":x.conclusion==="skipped"?"wait":"bad";
+  const tm=st==="on"?`<span class="tm" data-since="${t0}">${clock(Date.now()-t0)}</span>`:st==="done"?`<span class="tm">${ICON.ok} ${clock(t1-t0)}</span>`:st==="bad"?`<span class="tm"><a href="${href(x.url)}" target="_blank" rel="noopener">${ICON.warn} Open the exact error</a></span>`:`<span class="tm">waiting</span>`;
+  return `<div class="r ${st}"><div class="av">${bot(x.bot,st==="on"?"on":st==="done"?"done":"sleep")}</div><div><b>${esc(b.name)}</b><span class="s">${esc(b.job)}</span></div>${tm}</div>`}).join("")}</div>`;
 }
 function renderFlow(){
  const c=S.current, setupOk=!(S.checks||[]).some(x=>x.state==="fail");
@@ -165,10 +239,12 @@ function renderFlow(){
   if(i===0) st=setupOk?"done":"here you";
   else if(setupOk&&c){ if(i<c.step) st="done"; else if(i===c.step) st="here "+(c.state==="fail"?"fail":c.state==="you"?"you":""); }
   else if(setupOk&&i===1) st="here";
-  const tag=st.startsWith("here")?`<span class="tag">${st.includes("fail")?"BROKEN":st.includes("you")?"YOU ARE HERE":"WORKING"}</span>`:"";
-  return `<button class="st ${st} ${i===SEL?"sel":""}" data-i="${i}" aria-pressed="${i===SEL}">${tag}<div class="n">${st==="done"?"✓":i}</div><b>${esc(f.name)}</b><span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":"Robot"}</span><p>${esc(f.what)}</p></button>`}).join("");
- const f=(S.flow||[])[SEL]||{};
- $("#detail").innerHTML=`<div><b>Step ${SEL}: ${esc(f.name)}</b> <span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":"Robot"}</span><p>${esc(f.detail||f.what)}</p></div><div class="l">${btns(f.links)}</div>`;
+  const working=st.trim()==="here"&&!!(S.live&&S.live.active);
+  const tag=st.startsWith("here")?`<span class="tag">${st.includes("fail")?"STOPPED":st.includes("you")?"YOU ARE HERE":working?"WORKING":"NEXT"}</span>`:"";
+  const id=STEP_BOT[i],av=f.who==="you"?person(st.includes("you")||st==="done"):bot(id,working?"on":st==="done"?"done":"sleep");
+  return `<button class="st ${st} ${i===SEL?"sel":""}" data-i="${i}" aria-pressed="${i===SEL}">${tag}<div class="top2"><div class="av">${av}</div><div class="n">${st==="done"?ICON.ok:i}</div></div><b>${esc(f.name)}</b><span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":esc(BOTS[id].name)}</span><p>${esc(f.what)}</p></button>`}).join("");
+ const f=(S.flow||[])[SEL]||{};const id=STEP_BOT[SEL];
+ $("#detail").innerHTML=`<div><b>Step ${SEL}: ${esc(f.name)}</b> <span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":esc(BOTS[id].name)+" robot"}</span><p>${esc(f.detail||f.what)}</p></div><div class="l">${btns(f.links)}</div>`;
 }
 function renderChecks(){
  const order={fail:0,warn:1,ok:2};
@@ -178,7 +254,7 @@ function renderChecks(){
  const first=(S.next||{}).step===0?(S.next||{}).title:null;
  $("#checks").innerHTML=todo.map(c=>c.name===first?`<div class="ck fail"><span class="dot"></span><div><b>${esc(c.name)}</b><div class="s">${esc(c.says)} The steps are in the yellow box at the top.</div></div></div>`:`<div class="ck ${c.state}"><span class="dot"></span><div><b>${esc(c.name)}</b>${c.required?"":' <span class="s">(optional)</span>'}<div class="s">${esc(c.says)}</div></div>
  <div class="f">${esc(c.fix)}</div><div class="l">${(c.links||[]).map(([t,u])=>`<a href="${href(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div></div>`).join("")
-  +(done.length?`<div class="greens">${done.map(c=>`<span title="${esc(c.says)}">✓ ${esc(c.name)}</span>`).join("")}</div>`:"");
+  +(done.length?`<div class="greens">${done.map(c=>`<span title="${esc(c.says)}">${ICON.ok} ${esc(c.name)}</span>`).join("")}</div>`:"");
 }
 function renderMoney(){
  const m=S.metrics||{},fmt=v=>v==null?"—":Math.round(v).toLocaleString();
@@ -205,7 +281,7 @@ function renderIdeas(){
 function renderJobs(){
  const J=S.jobs||[];$("#jobsBox").hidden=!J.length;
  const name=i=>((S.flow||[])[i]||{}).name||"";
- $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?"⚠ ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
+ $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?ICON.warn+" ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
 }
 function render(){document.body.classList.toggle("busy",!!(S&&S.busy)||!!say.busy);if(!render.user)SEL=(S.next||{}).step??0;$("#snap").textContent=S.live&&S.live.at?"live · checked "+ago(S.live.at):"updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
 function show(ex){render.user=false;S=ex?window.__EXAMPLE__:(typeof applyLive==="function"?applyLive(REAL):REAL);document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
@@ -220,7 +296,7 @@ $("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b
 // ---------- Live layer (GitHub Pages only): your token lives only in this browser; no Claude tokens are used ----------
 const OWNER="mitchell-1103",REPO="mitchell-1103/affiliate-sales-workflow",API="https://api.github.com/repos/"+REPO,KEY="aff_gh_token";
 const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
-const LIVE={secrets:null,comments:[],runs:[],at:null,err:null,secErr:null};
+const LIVE={secrets:null,comments:[],runs:[],at:null,err:null,secErr:null,crew:null,job:null,secAt:0};
 const SECRET_OF={claude:["CLAUDE_CODE_OAUTH_TOKEN","AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN"],youtube:["YOUTUBE_TOKEN_JSON"],voice:["ELEVENLABS_API_KEY"],datacamp:["AFFILIATE_LINK_DATACAMP"],join:["AFFILIATE_LINK"]};
 const hdr=()=>tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
@@ -230,53 +306,94 @@ function pend(){try{return JSON.parse(localStorage.getItem(PEND)||"null")}catch(
 function setPend(v){try{v?localStorage.setItem(PEND,JSON.stringify(v)):localStorage.removeItem(PEND)}catch(e){}}
 const sig=c=>c?`${c.id}/${c.step}/${c.state}/${c.updated}`:"";
 function clock(ms){const t=Math.max(0,Math.round(ms/1000)),m=Math.floor(t/60),x=t%60;return m?`${m} min ${String(x).padStart(2,"0")} s`:`${x} s`}
-setInterval(()=>{const e=document.getElementById("elapsed");if(e&&S&&S.busy)e.textContent=clock(Date.now()-S.busy.since)},1000);
+setInterval(()=>{const e=document.getElementById("elapsed");if(e&&S&&S.busy)e.textContent=clock(Date.now()-S.busy.since);document.querySelectorAll(".crew .tm[data-since]").forEach(x=>x.textContent=clock(Date.now()-+x.dataset.since))},1000);
 function cmdOf(body){const t=String(body||"").trim().toLowerCase();const m=t.match(/^pick\s+(\d{1,2})\b/);return m?{kind:"pick",n:+m[1]}:/^approve\b/.test(t)?{kind:"approve"}:/^retry\b/.test(t)?{kind:"retry"}:/^reject\b/.test(t)?{kind:"reject"}:null}
+// The same step rules as pipeline/status_build.py, so a fresh job record shows at once (no waiting for the snapshot).
+function stepOf(j){const st=j.stage,x=j.status;
+ if(x==="failed")return[{research:1,script:3,video:4,review:4,publish:6,track:7}[st],"fail"];
+ if(st==="research")return x==="awaiting"?[2,"you"]:[1,"now"];if(st==="script")return[3,"now"];if(st==="video")return[4,"now"];
+ if(st==="review")return x==="awaiting"?[5,"you"]:x==="approved"?[6,"now"]:x==="rejected"?[5,"done"]:[4,"now"];
+ if(st==="publish")return[6,x==="done"?"done":"now"];return[7,"now"]}
+function nextOf(s,cur,j){const R=s.repo,issue=cur.issue_url||R+"/issues";
+ if(cur.state==="fail"){const log=((j.logs||[]).slice(-1)[0]||{}).msg||"",m=log.match(/Run: (https:\/\/\S+)/),run=m?m[1]:R+"/actions",why=m?log.slice(0,m.index).trim():log;
+  if(/robot key/i.test(log))return{step:cur.step,who:"you",title:"Fix the robot key",why:"The robot key saved in GitHub is not a Claude key, so the robot can't log in.",fix:"On your computer run: claude setup-token. Copy the line it prints (starts with sk-ant-oat01-) and save it as the AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN secret (Update). Then tap Try again.",links:[["Open the secrets page",R+"/settings/secrets/actions"],["See the error",run]]};
+  if(/youtube/i.test(log)&&/connect/i.test(log))return{step:6,who:"you",title:"Connect YouTube to post",why:"Your video is approved, but the robot can't post until YouTube is connected.",fix:"Follow the YouTube steps (about 10 minutes, once), save the YOUTUBE_TOKEN_JSON secret, then tap Approve again.",links:[["YouTube steps",R+"/blob/main/docs/setup.md#youtube"],["Open the secrets page",R+"/settings/secrets/actions"]]};
+  return{step:cur.step,who:"you",title:cur.step===6?"Posting failed":`${(s.flow[cur.step]||{}).name} failed`,why:why||"The robot stopped with an error.",fix:cur.step===6?"Open the error to see what YouTube said. When it's fixed, tap Approve again.":"Tap Try again. If it fails twice in a row, open the error and send it to Claude.",links:[["See the error",run],["Open the issue",issue]]}}
+ if(cur.step===2)return{step:2,who:"you",title:"Pick an idea",why:"Ideas are ready below.",fix:"Tap Pick this on an idea below (or reply pick N on the issue).",links:[["Open the issue",issue]]};
+ if(cur.step===5){const rid=(j.outputs||{}).build_run_id;return{step:5,who:"you",title:"Watch and approve",why:`The video for ${cur.id} is ready and passed the checks.`,fix:`Tap Watch the video, download ${cur.id}-video under Artifacts (sign in to GitHub) and watch it. Then Approve or Reject.`,links:[["Watch the video",rid?`${R}/actions/runs/${rid}#artifacts`:issue],["Open the issue",issue]]}}
+ if(cur.state==="done")return{step:cur.step,who:"robot",title:cur.step===5?"Rejected. Nothing was posted.":"Done",why:"The next ideas arrive at 8 AM.",fix:"",links:[]};
+ const b=BOTS[STEP_BOT[cur.step]]||BOTS.helper;return{step:cur.step,who:"robot",title:(s.flow[cur.step]||{}).name+"…",why:`The ${b.name} robot ${b.job} for ${cur.id}. This page updates by itself.`,fix:"",links:[]}}
+const runCmd=r=>{const t=(r.display_title||"").toLowerCase();return /·\s*approve/.test(t)?"approve":/·\s*reject/.test(t)?"reject":/·\s*(pick|retry)/.test(t)?"build":r.event==="issue_comment"?"other":"research"};
 function applyLive(base){
  if(!base)return base;const s=JSON.parse(JSON.stringify(base));
  if(LIVE.secrets)for(const c of s.checks||[]){const n=SECRET_OF[c.id];if(n&&n.some(x=>LIVE.secrets.has(x))&&c.state!=="ok"){c.ok=true;c.state="ok";c.says="Saved. (Seen live just now.)"}}
  const bad=(s.checks||[]).filter(c=>c.state==="fail");
- const cur=s.current,runs=LIVE.runs||[],run=runs.find(r=>r.status!=="completed");
- s.live={run,at:LIVE.at};
+ const runs=(LIVE.runs||[]).filter(r=>runCmd(r)!=="other"),active=runs.find(r=>r.status!=="completed");
+ let cur=s.current;
+ // A newer job record from GitHub wins over the snapshot.
+ const J=LIVE.job;
+ if(J&&cur&&J.id===cur.id&&Date.parse(J.timestamps.updated)>Date.parse(cur.updated)){const [st,state]=stepOf(J);cur.step=st;cur.state=state;cur.updated=J.timestamps.updated;cur.topic=J.topic||cur.topic;s.next=nextOf(s,cur,J);
+  const row=(s.jobs||[]).find(x=>x.id===J.id);if(row){row.step=st;row.status=J.status;row.topic=J.topic||row.topic;row.timestamps=J.timestamps}}
+ s.live={active,at:LIVE.at,crew:LIVE.crew};
  if(bad.length){const c=bad[0];s.next={step:0,who:"you",title:c.name,why:c.says,fix:c.fix,links:c.links,left:bad.length};return s}
- // A tap you made (here or as a comment anywhere) stays "in progress" until the snapshot moves on or the run fails.
+ // A tap you made (here or as a comment anywhere) counts as "in progress" until the job moves on or the run stops.
  let p=pend();
  if(p&&(!cur||p.job!==cur.id||p.sig!==sig(cur)||Date.now()-p.at>90*60000)){setPend(null);p=null}
  if(!p&&cur){const c=LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000&&cmdOf(c.body)).pop();
   if(c)p={...cmdOf(c.body),at:Date.parse(c.created_at),job:cur.id,sig:sig(cur)}}
+ const failedCrew=LIVE.crew&&LIVE.crew.run.status==="completed"&&LIVE.crew.run.conclusion!=="success"&&LIVE.crew.run.conclusion!=="cancelled";
  if(p&&cur){
   const last=runs.filter(r=>r.event==="issue_comment"&&Date.parse(r.created_at)>=p.at-30000)[0];
   if(last&&last.status==="completed"&&last.conclusion!=="success"){
-   s.next={step:cur.step===2?2:cur.step,who:"you",title:"The robot hit a problem",why:"The run stopped with an error, so nothing changed. You can try again.",
-    fix:cur.step===2?"Tap your idea again below.":"Tap Try again. If it fails twice, open the error and tell Claude.",links:[["See the error",last.html_url]],retry:cur.step!==2};return s}
-  const to=p.kind==="pick"?3:p.kind==="approve"?6:p.kind==="retry"?Math.max(3,cur.step):5;
-  s.busy={since:last&&last.run_started_at?Date.parse(last.run_started_at):p.at,started:!!last};
-  s.next={step:to,who:"robot",title:p.kind==="pick"?`Got it: idea #${p.n}. The robot is writing and making the video…`:p.kind==="retry"?"Trying again. The robot is making the video…":p.kind==="approve"?"Approved. The robot is posting it…":"Rejected. Nothing goes out.",
-   why:!last?"Waiting for GitHub to start the robot. This usually takes under a minute.":last.status==="completed"?"The robot finished. Updating this page…":"The robot is working right now. A video takes about 10 to 20 minutes.",
-   fix:"",links:last?[["Watch the robot work",last.html_url]]:[]};
+   const st=LIVE.crew&&LIVE.crew.run.id===last.id&&LIVE.crew.steps.find(x=>x.conclusion==="failure");
+   s.next={step:cur.step,who:"you",bot:st?st.bot:null,title:st?`The ${BOTS[st.bot].name} robot stopped`:"The robot hit a problem",why:"Nothing changed, so you can safely try again.",
+    fix:cur.step===2?"Tap your idea again below.":"Tap Try again. If it stops twice in a row, open the exact error and send it to Claude.",links:[["Open the exact error",st?st.url:last.html_url]],retry:cur.step!==2};return s}
+  const to=p.kind==="pick"?3:p.kind==="approve"?6:p.kind==="retry"?Math.max(3,cur.step===6?3:cur.step):5;
+  s.busy={since:last&&last.run_started_at?Date.parse(last.run_started_at):p.at};
+  s.next={step:to,who:"robot",title:p.kind==="pick"?`Got it: idea #${p.n}. The robots are making your video…`:p.kind==="retry"?"Trying again. The robots are making your video…":p.kind==="approve"?"Approved. The Poster robot is posting it…":"Rejected. Nothing goes out.",
+   why:!last?"Waiting for GitHub to start the robots. This usually takes under a minute.":last.status==="completed"?"The robots finished. Updating this page…":p.kind==="approve"?"This takes a minute or two.":"A video takes about 10 to 20 minutes. Watch each robot below.",
+   fix:"",links:last?[["Watch on GitHub",last.html_url]]:[]};
   if(p.kind!=="reject"){cur.step=to;cur.state="now"}return s}
- if(s.next&&s.next.step===0){const st=cur?cur.step:1;const issue=(cur&&cur.issue_url)||s.repo+"/issues";
-  s.next=!cur?{step:1,who:"robot",title:"Wait for the 8 AM ideas",why:"Nothing is in progress.",fix:"",links:[]}:
-   cur.state==="fail"?{step:st,who:"you",title:`${(s.flow[st]||{}).name} failed`,why:"See the error in the run.",fix:"",links:[["See the error",s.repo+"/actions"]]}:
-   st===2?{step:2,who:"you",title:"Pick an idea",why:"Ideas are ready below. Tap the one you like.",fix:"",links:[["Open the issue",issue]]}:
-   st===5?{step:5,who:"you",title:"Watch and approve",why:"The video is ready and passed the checks.",fix:"",links:[["Open the issue",issue]]}:
-   {step:st,who:"robot",title:(s.flow[st]||{}).name+"…",why:"The robot is working. Nothing to do.",fix:"",links:[]}}
- if(run&&s.next&&s.next.who==="robot"&&!(s.next.links||[]).length)s.next.links=[["Watch the robot work",run.html_url]];
+ if(active){const k=runCmd(active);s.busy={since:Date.parse(active.run_started_at||active.created_at)};
+  if(k==="research"&&!(cur&&cur.state==="now"&&cur.step!==1))s.next={step:1,who:"robot",bot:"scout",title:"The Scout robot is finding today's ideas…",why:"About 5 to 10 minutes. The ideas show up below when it's done.",fix:"",links:[["Watch on GitHub",active.html_url]]};
+  else if(s.next&&s.next.who==="robot"&&!(s.next.links||[]).length)s.next.links=[["Watch on GitHub",active.html_url]];
+  return s}
+ if(failedCrew&&cur&&cur.state!=="fail"&&Date.now()-Date.parse(LIVE.crew.run.updated_at)<30*60000){const st=LIVE.crew.steps.find(x=>x.conclusion==="failure");
+  if(st&&runCmd(LIVE.crew.run)==="research"){s.next={step:1,who:"you",bot:"scout",title:"The Scout robot stopped",why:"Today's ideas weren't made. Nothing else changed.",fix:"Tap Get ideas now to try again. If it stops twice in a row, open the exact error and send it to Claude.",links:[["Open the exact error",st.url]]};s.next.retryIdeas=true;return s}}
+ if(s.next&&s.next.step===0){const st=cur?cur.step:1;
+  s.next=!cur?{step:1,who:"robot",bot:"scout",title:"Wait for the 8 AM ideas",why:"Nothing is in progress. The Scout robot finds 10 new ideas every morning at 8 AM.",fix:"",links:[]}:nextOf(s,cur,{logs:[],outputs:{}})}
  return s;
 }
+async function crewOf(run){
+ const r=await gh(`/actions/runs/${run.id}/jobs?per_page=10`);if(!r.ok)return null;const j=await r.json();
+ const k=runCmd(run),want=k==="approve"?["poster"]:k==="research"?["helper","scout"]:k==="build"?["helper","writer","director","checker"]:[];
+ const steps=[];for(const job of j.jobs||[])for(const x of job.steps||[]){const bot=STEP_OF_RUN[x.name];if(bot&&want.includes(bot))steps.push({...x,bot,url:`${job.html_url}#step:${x.number}:1`})}
+ return{run,steps};
+}
+let wasActive=false,timer=null;
 async function poll(){
- if(window.__STATUS__||document.hidden||document.body.classList.contains("example"))return;
+ clearTimeout(timer);
+ if(window.__STATUS__||document.body.classList.contains("example"))return;
+ if(document.hidden){timer=setTimeout(poll,30000);return}
  try{
-  const jobs=[gh("/actions/workflows/daily-affiliate.yml/runs?per_page=5").then(r=>r.ok?r.json():{workflow_runs:[]}).then(j=>LIVE.runs=j.workflow_runs||[])];
-  const num=REAL&&REAL.current&&REAL.current.issue_url&&REAL.current.issue_url.split("/").pop();
-  if(num)jobs.push(gh(`/issues/${num}/comments?per_page=100`).then(r=>r.ok?r.json():[]).then(j=>LIVE.comments=Array.isArray(j)?j:[]));
-  if(tok())jobs.push(gh("/actions/secrets?per_page=100").then(async r=>{if(!r.ok){LIVE.secErr=r.status;return}LIVE.secErr=null;const j=await r.json();LIVE.secrets=new Set((j.secrets||[]).map(x=>x.name))}));
+  const r=await gh("/actions/workflows/daily-affiliate.yml/runs?per_page=6");LIVE.runs=r.ok?((await r.json()).workflow_runs||[]):LIVE.runs;
+  const runs=LIVE.runs.filter(x=>runCmd(x)!=="other"),active=runs.find(x=>x.status!=="completed");
+  const recent=runs[0]&&Date.now()-Date.parse(runs[0].updated_at)<30*60000?runs[0]:null,crewRun=active||recent;
+  const cur=REAL&&REAL.current,num=cur&&cur.issue_url&&cur.issue_url.split("/").pop();
+  const jobs=[crewRun?crewOf(crewRun).then(c=>LIVE.crew=c):Promise.resolve(LIVE.crew=null)];
+  if(num&&(pend()||[2,5,6].includes(cur.step)||active))jobs.push(gh(`/issues/${num}/comments?per_page=100`).then(r=>r.ok?r.json():[]).then(j=>LIVE.comments=Array.isArray(j)?j:[]));
+  if(cur&&(active||recent||pend()))jobs.push(gh(`/contents/jobs/${cur.id}.json?ref=main`,{headers:{Accept:"application/vnd.github.raw+json"}}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.timestamps)LIVE.job=j}).catch(()=>{}));
+  if(tok()&&Date.now()-LIVE.secAt>60000){LIVE.secAt=Date.now();jobs.push(gh("/actions/secrets?per_page=100").then(async r=>{if(!r.ok){LIVE.secErr=r.status;return}LIVE.secErr=null;const j=await r.json();LIVE.secrets=new Set((j.secrets||[]).map(x=>x.name))}))}
   // the snapshot is rebuilt every 10 min, but GitHub often drops timer runs: ask for one when it is over 12 min old (at most every 8 min)
   if(tok()&&REAL&&Date.now()-Date.parse(REAL.generated)>12*60000){let last=0;try{last=+localStorage.getItem("aff_kick")||0}catch(e){}
    if(Date.now()-last>8*60000){try{localStorage.setItem("aff_kick",String(Date.now()))}catch(e){}jobs.push(rebuild())}}
   await Promise.all(jobs);LIVE.at=new Date().toISOString();LIVE.err=null;
+  // a run just finished: fetch the new snapshot a few times while GitHub rebuilds it
+  if(wasActive&&!active){[45,90,150].forEach(t=>setTimeout(load,t*1000))}wasActive=!!active;
  }catch(e){LIVE.err=e.message}
  keyChip();if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}
+ const fast=wasActive||pend()||say.busy;
+ timer=setTimeout(poll,fast?6000:tok()?20000:90000);
 }
 async function rebuild(){try{await gh("/actions/workflows/status.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})}catch(e){}}
 async function say(text){
@@ -289,13 +406,38 @@ async function say2(text){
  if(!num){toast("No open issue for this video.");return false}
  try{const r=await gh(`/issues/${num}/comments`,{method:"POST",body:JSON.stringify({body:text})});
   if(!r.ok){toast(`Not sent: GitHub said ${r.status}. Your token needs Issues: Read and write.`);return false}
-  LIVE.comments.push(await r.json());setPend({...cmdOf(text),at:Date.now(),job:REAL.current.id,sig:sig(REAL.current)});toast(`Sent "${text}". The robot starts within a minute.`);rebuild();setTimeout(poll,8000);setTimeout(poll,30000);return true}
+  LIVE.comments.push(await r.json());setPend({...cmdOf(text),at:Date.now(),job:REAL.current.id,sig:sig(applyLive(REAL).current||REAL.current)});toast(`Sent "${text}". The robots start within a minute.`);setTimeout(poll,4000);return true}
  catch(e){toast(e.message);return false}
+}
+// Plays the finished video right here: the page downloads the private build artifact with your token and unzips it.
+async function playVideo(fallback){
+ const m=$("#modal"),cur=S.current||{},rid=((LIVE.job&&LIVE.job.id===cur.id&&LIVE.job.outputs)||{}).build_run_id||(String(fallback).match(/runs\/(\d+)/)||[])[1];
+ m.innerHTML=`<div class="box vid" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh">${esc(cur.topic||cur.id||"Your video")}</h3><div id="vbody" class="busyline"><span class="spin" aria-hidden="true"></span><span>Loading the video…</span></div><div class="row2"><button class="b no" id="kclose">Close</button></div></div>`;
+ m.classList.add("on");const close=()=>{const v=m.querySelector("video");if(v){v.pause();URL.revokeObjectURL(v.src)}m.classList.remove("on")};$("#kclose").onclick=close;
+ const fail=msg=>{$("#vbody").outerHTML=`<p>${esc(msg)} <a href="${href(fallback)}" target="_blank" rel="noopener">Open it on GitHub instead</a> (download it under Artifacts).</p>`};
+ try{
+  if(!rid)throw new Error("This video has no build yet.");
+  const a=await gh(`/actions/runs/${rid}/artifacts`);if(!a.ok)throw new Error(`GitHub said ${a.status}.`);
+  const art=((await a.json()).artifacts||[]).find(x=>x.name===`${cur.id}-video`);if(!art)throw new Error("The video file isn't in that build.");
+  if(art.expired)throw new Error("This video file has expired (GitHub keeps it 90 days). Tap Try again to make it again.");
+  const z=await fetch(`${API}/actions/artifacts/${art.id}/zip`,{headers:hdr()});if(!z.ok)throw new Error(`GitHub said ${z.status}.`);
+  const mp4=await unzipFirst(new Uint8Array(await z.arrayBuffer()));
+  const url=URL.createObjectURL(new Blob([mp4],{type:"video/mp4"}));
+  $("#vbody").outerHTML=`<video controls autoplay playsinline src="${url}"></video>`;
+ }catch(e){fail(e.message==="Failed to fetch"?"Your browser couldn't download it here.":e.message)}
+}
+// Reads the first file of a zip (stored or deflated) using the central directory.
+async function unzipFirst(b){
+ const dv=new DataView(b.buffer);let e=b.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("The download wasn't a zip.");
+ const cd=dv.getUint32(e+16,true),method=dv.getUint16(cd+10,true),size=dv.getUint32(cd+20,true),off=dv.getUint32(cd+42,true);
+ const start=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),data=b.subarray(start,start+size);
+ if(method===0)return data;if(method!==8||typeof DecompressionStream==="undefined")throw new Error("This browser can't unpack the video.");
+ return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
 }
 async function startNow(){
  if(!tok())return;
  try{const r=await gh("/actions/workflows/daily-affiliate.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
-  toast(r.status===204?"Started. New ideas in about 10 minutes.":`Not started: GitHub said ${r.status}. Your token needs Actions: Read and write.`);if(r.status===204)setTimeout(poll,10000)}catch(e){toast(e.message)}
+  toast(r.status===204?"Started. The Scout robot is finding ideas (about 10 minutes).":`Not started: GitHub said ${r.status}. Your token needs Actions: Read and write.`);if(r.status===204){say.busy=true;render();setTimeout(()=>{say.busy=false;poll()},5000)}}catch(e){toast(e.message)}
 }
 function keyChip(){const k=$("#keychip");if(!k)return;k.hidden=!!window.__STATUS__;const warn=tok()&&LIVE.secErr;k.textContent=!tok()?"Buttons: off · turn on":warn?"Buttons: on · can't see secrets":"Buttons: on";k.classList.toggle("on",!!tok()&&!warn);k.classList.toggle("warn",!!warn)}
 function connectPanel(){
@@ -320,8 +462,8 @@ function connectPanel(){
    m.classList.remove("on");keyChip();toast("Buttons are on.");poll()}catch(e){err.textContent=e.message}};
 }
 $("#keychip").addEventListener("click",connectPanel);keyChip();
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.classList.remove("on")});
-load().then(poll);if(!window.__STATUS__){setInterval(load,60000);setInterval(poll,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();poll()}})}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){const v=e.target.querySelector("video");if(v)v.pause();e.target.classList.remove("on")}});
+load().then(poll);if(!window.__STATUS__){setInterval(load,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();poll()}})}
 }
 </script>
 </body></html>

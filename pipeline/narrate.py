@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128"
 
 
-def tts(text: str, voice: str, models: list[str], key: str) -> bytes:
+def tts(text: str, voice: str, models: list[str], key: str) -> tuple[bytes, str]:
     last = None
     for model in models:
         req = urllib.request.Request(API.format(voice=voice), method="POST",
@@ -28,7 +28,7 @@ def tts(text: str, voice: str, models: list[str], key: str) -> bytes:
                                      headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read()
+                return r.read(), model
         except urllib.error.HTTPError as e:
             last = f"{model}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
             if e.code in (401, 403) and "model" not in last.lower():
@@ -52,16 +52,23 @@ def main(argv=None) -> int:
         return 2
     brand = json.loads((ROOT / "templates" / "brand.json").read_text())
     v = brand.get("voice", {})
-    voice, models, pause = v.get("voice_id", "JBFqnCBsd6RMkjVDRZzb"), v.get("models", ["eleven_v4", "eleven_multilingual_v2"]), v.get("pause_s", 0.35)
+    voice, models, pause = v.get("voice_id", "JBFqnCBsd6RMkjVDRZzb"), v.get("models", ["eleven_v4", "eleven_multilingual_v2"]), v.get("pause_s", 0.2)
+    speed = float(v.get("speed", 1.0))
     script = json.loads((ROOT / "scripts" / f"{a.job}.json").read_text())
     out = ROOT / "assets" / a.job
     out.mkdir(parents=True, exist_ok=True)
     clips, timing = [], []
     for i, s in enumerate(script["scenes"]):
-        clip = out / f"voice-{i:02d}.mp3"
-        clip.write_bytes(tts(s["say"], voice, models, key))
+        raw = out / f"voice-{i:02d}-raw.mp3"
+        audio, used = tts(s["say"], voice, models, key)
+        raw.write_bytes(audio)
+        clip = out / f"voice-{i:02d}.wav"
+        # slightly faster, same pitch (Mitch, 2026-12-18)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"atempo={speed}", str(clip)], check=True)
+        raw.unlink()
         dur = seconds(clip)
-        timing.append(round(max(float(s["seconds"]), dur + pause), 2))
+        # the voice sets the pace: a scene lasts as long as its line plus a short pause (never padded to the planned length)
+        timing.append(round(max(1.5, dur + pause), 2))
         clips.append((clip, timing[-1]))
     # pad each clip to its scene length, then join them into one track
     parts = []
@@ -75,10 +82,10 @@ def main(argv=None) -> int:
                     str(out / "voice.mp3")], check=True, cwd=out)
     for p in parts + [c for c, _ in clips] + [lst]:
         p.unlink()
-    (out / "timing.json").write_text(json.dumps({"scene_seconds": timing, "voice_id": voice}, indent=1) + "\n")
+    (out / "timing.json").write_text(json.dumps({"scene_seconds": timing, "voice_id": voice, "model": used, "speed": speed, "pause_s": pause}, indent=1) + "\n")
     src = out / "sources.json"
     log = json.loads(src.read_text()) if src.exists() else []
-    log.append({"file": "voice.mp3", "source": "ElevenLabs text to speech (premade library voice)", "voice_id": voice,
+    log.append({"file": "voice.mp3", "source": "ElevenLabs text to speech (premade library voice)", "voice_id": voice, "model": used, "speed": speed,
                 "license": "ElevenLabs terms for the account's plan", "credit_required": False})
     src.write_text(json.dumps(log, indent=1) + "\n")
     print(f"voice.mp3 {sum(timing):.1f}s over {len(timing)} scenes")
