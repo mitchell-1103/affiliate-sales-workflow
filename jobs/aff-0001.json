@@ -68,7 +68,7 @@
       "at": "2026-12-18T19:26:27Z",
       "stage": "script",
       "status": "failed",
-      "msg": "build failed: https://github.com/mitchell-1103/affiliate-sales-workflow/actions/runs/50371194656"
+      "msg": "The robot key saved in GitHub is not a Claude key (it does not start with sk-ant-oat01-). Run: https://github.com/mitchell-1103/affiliate-sales-workflow/actions/runs/50371194656"
     }
   ],
   "timestamps": {

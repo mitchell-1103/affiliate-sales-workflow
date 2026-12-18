@@ -108,6 +108,7 @@ jobs:
           # A pasted key often carries a space or line break; drop them. Then say (without showing it) whether it looks right.
           CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')"; export CLAUDE_CODE_OAUTH_TOKEN
           case "$CLAUDE_CODE_OAUTH_TOKEN" in sk-ant-oat01-*) echo "Robot key looks right (${#CLAUDE_CODE_OAUTH_TOKEN} characters)";; "") echo "Robot key is empty";; *) echo "Robot key does not start with sk-ant-oat01- (it should be the output of claude setup-token)";; esac
+          case "$CLAUDE_CODE_OAUTH_TOKEN" in sk-ant-oat01-*) ;; *) echo "The robot key saved in GitHub is not a Claude key. On your computer run: claude setup-token, then save the sk-ant-oat01-... line it prints as the AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN secret (and delete CLAUDE_CODE_OAUTH_TOKEN if you have one). Then reply retry." > /tmp/why; exit 1;; esac
           npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
           npx -y hyperframes@0.10.46 browser ensure
           claude -p "Unattended GitHub Actions run; nobody can answer. Mitch picked the topic for $JOB (data/$JOB/topic.json). Follow CLAUDE.md and, in order, the script-writer, video-maker and reviewer agents in .claude/agents. Run everything in the foreground. Update the job record at every stage. Never set approved or rejected, never publish, never print secrets." \
@@ -121,7 +122,9 @@ jobs:
           from pipeline import jobrecord as J
           j = J.load('$JOB')
           if j['status'] != 'failed':
-              J.set_status(j, j['stage'], 'failed', 'build failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')
+              import os
+              why = open('/tmp/why').read().strip() if os.path.exists('/tmp/why') else 'build failed'
+              J.set_status(j, j['stage'], 'failed', why + ' Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')
           J.save(j)
           PY
       - uses: actions/upload-artifact@v4

@@ -166,6 +166,10 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
         if step == 6:
             return {"step": 6, "who": "you", "title": "Posting failed", "why": log, "fix": "Fix the problem below, then reply approve on the issue again.",
                     "links": [["Open the issue", issue], ["See the error", f"{GH}/actions"]]}
+        if "robot key" in log.lower():
+            return {"step": step, "who": "you", "title": "Fix the robot key", "why": "The robot key saved in GitHub is not a Claude key, so the robot can't log in.",
+                    "fix": "On your computer run: claude setup-token. Copy the line it prints (starts with sk-ant-oat01-) and save it as the AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN secret (Update). Then tap Try again.",
+                    "links": [["Open the secrets page", f"{GH}/settings/secrets/actions"], ["How to get the key", "https://code.claude.com/docs/en/github-actions"]]}
         return {"step": step, "who": "you", "title": f"{FLOW[step]['name']} failed", "why": log,
                 "fix": "Open the run to see the error, then reply retry on the issue (or press Re-run).",
                 "links": [["See the error", f"{GH}/actions"], ["Open the issue", issue]]}
