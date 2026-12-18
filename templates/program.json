@@ -1,0 +1,47 @@
+{
+  "_note": "The affiliate program this workflow sells. Terms come only from the source pages below; re-check them monthly (pipeline/program_check.py warns after 30 days). Never quote a commission or price on screen that is not in this file.",
+  "checked_on": "2026-12-18",
+  "chosen": {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "product": "AI voice generator (text to speech, voice cloning, dubbing, sound effects)",
+    "network": "PartnerStack",
+    "commission": "22% of all payments for the first 12 months",
+    "commission_rate": 0.22,
+    "commission_months": 12,
+    "cookie": "not published (ask PartnerStack after approval and fill in here)",
+    "who_can_join": "creators, publishers, bloggers and influencers; 18+, natural person, active ElevenLabs account, tax forms",
+    "payout": "PartnerStack, end of the third month after the commission is earned; Canada supported by direct deposit (Airwallex) and PayPal",
+    "rules": [
+      "No self-referrals and no second referral account",
+      "Never imply you are ElevenLabs or officially partnered beyond being an affiliate",
+      "Never promise coupons or discounts the program does not offer",
+      "Paid ads are restricted: no paid ads or brand-name keyword bidding without written OK"
+    ],
+    "affiliate_link_env": "AFFILIATE_LINK",
+    "sources": [
+      "https://elevenlabs.io/affiliate",
+      "https://awisee.com/blog/elevenlabs-creator-affiliate-program/",
+      "https://support.partnerstack.com/hc/it/articles/360009377934"
+    ],
+    "why": [
+      "Software with a monthly subscription: 22% of every payment for 12 months, so one referral pays up to 12 times, not once.",
+      "It sells itself in a Short: the viewer HEARS the product in the first 3 seconds (a cloned or generated voice), no screen recording needed.",
+      "Fits the AI tools / productivity / creator audience in the master prompt, and the niche is growing (AI voice, faceless channels, dubbing, audiobooks).",
+      "Open to creators with no follower minimum stated, unlike HeyGen (5K followers) or Notion and Canva (closed to new affiliates).",
+      "Pays Canadians through PartnerStack (direct deposit to a Canadian bank, or PayPal).",
+      "Low entry price, so viewers try it on impulse; a free tier lets them test first."
+    ]
+  },
+  "runners_up": [
+    {"id": "shopify", "name": "Shopify", "terms": "Flat 150 USD per referred merchant in the US, Canada and other tier-1 countries who pays full price after the trial (25 USD elsewhere), via Impact", "why_not_first": "Big one-time payout and a Canadian company, but only for viewers ready to start a store; harder to show in 30 seconds. Good second offer for a 'start a side business' series.", "source": "https://help.shopify.com/en/affiliates/earnings"},
+    {"id": "hubspot", "name": "HubSpot", "terms": "30% recurring up to 1 year (Starter), 180-day cookie, via Impact", "why_not_first": "Great cookie and rate, but a business CRM is a hard sell to a 15-30 Shorts audience.", "source": "https://crawlraven.com/blog/saas-affiliate-programs"},
+    {"id": "synthesia", "name": "Synthesia", "terms": "25% of net payments on Starter and Creator plans, 60-day cookie", "why_not_first": "Very visual (AI avatars) but pricier plans; good later as a paired 'AI video' offer.", "source": "https://awisee.com/blog/ai-video-tool-affiliate-programs/"},
+    {"id": "datacamp", "name": "DataCamp", "terms": "7.5-25% of first-year yearly plan or 15-80% of first month, up to 30-day cookie, via Impact", "why_not_first": "Fits a 'learn data' series, but pays once and courses are a slower decision than trying a voice tool.", "source": "https://www.datacamp.com/affiliates/terms-and-conditions"}
+  ],
+  "ruled_out": [
+    {"name": "Notion", "reason": "Affiliate page says it is not accepting new affiliates (checked 2026-12-18)", "source": "https://www.notion.com/en-gb/affiliates"},
+    {"name": "Canva", "reason": "Canvassador program closed for applications (checked 2026-12-18)", "source": "https://www.canva.com/en_gb/help/canva-affiliate-marketing-program/"},
+    {"name": "HeyGen", "reason": "Needs 5K+ followers on one platform before joining", "source": "https://awisee.com/blog/ai-video-tool-affiliate-programs/"}
+  ]
+}

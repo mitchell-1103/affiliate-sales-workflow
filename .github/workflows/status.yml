@@ -1,0 +1,24 @@
+# The read-only status page on GitHub Pages. One-time setup: Settings > Pages > Source: GitHub Actions.
+name: Status page
+on:
+  schedule: [{ cron: "7,37 * * * *" }]
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: status-pages, cancel-in-progress: true }
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          mkdir -p _site && cp dashboard/status/index.html _site/
+          python pipeline/status_build.py --out _site/status.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

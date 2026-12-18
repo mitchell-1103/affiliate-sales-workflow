@@ -1,0 +1,5 @@
+{
+  "_note": "Exchange rate for showing USD commissions in CAD. Fill in from the Bank of Canada daily rate (bankofcanada.ca/rates/exchange/daily-exchange-rates) and its date; null means the dashboard shows USD only.",
+  "usd_to_cad": null,
+  "date": null
+}

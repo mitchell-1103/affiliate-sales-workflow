@@ -1,0 +1,12 @@
+{
+  "_note": "Short-form formats for an AI-voice affiliate channel. All start 'unvalidated' until this channel's own YouTube Studio numbers (performance) prove them. Never call a format proven without that evidence.",
+  "formats": [
+    {"id": "A01", "name": "Guess the voice", "hook": "Is this voice real or AI?", "beats": ["play 3 s clip", "reveal: made in ElevenLabs", "how in 2 steps", "comment your guess"], "intent": "reach", "status": "unvalidated"},
+    {"id": "A02", "name": "Before / after", "hook": "Same script, robot voice vs ElevenLabs", "beats": ["flat TTS clip", "ElevenLabs clip", "the one setting that changed it", "link"], "intent": "consideration", "status": "unvalidated"},
+    {"id": "A03", "name": "30-second tutorial", "hook": "Clone your own voice in 30 seconds", "beats": ["result first", "step 1", "step 2", "step 3", "use case"], "intent": "buyer", "status": "unvalidated"},
+    {"id": "A04", "name": "One tool, five jobs", "hook": "5 things you can do with one AI voice tool", "beats": ["audiobook", "dubbing", "faceless video", "podcast fix", "sound effects"], "intent": "consideration", "status": "unvalidated"},
+    {"id": "A05", "name": "Translate yourself", "hook": "Hear me speak Japanese (I don't)", "beats": ["English clip", "dubbed clip", "how", "languages count from source"], "intent": "reach", "status": "unvalidated"},
+    {"id": "A06", "name": "Price honesty", "hook": "Is ElevenLabs worth it? The free plan vs paid", "beats": ["what free gives you", "when paid makes sense", "who should skip it"], "intent": "buyer", "status": "unvalidated"}
+  ],
+  "mix_rule": "Per 7 videos: about 3 reach, 2 consideration, 2 buyer. Buyer videos convert, reach videos grow the audience (master prompt flaw 1: views are not sales)."
+}

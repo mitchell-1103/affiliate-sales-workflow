@@ -1,0 +1,23 @@
+{
+  "_note": "Canadian disclosure rules for affiliate content (Competition Act, Ad Standards Influencer Marketing Disclosure Guidelines, Oct 2025). Enforced by pipeline/compliance.py. Only Mitch changes this file.",
+  "sources": [
+    "https://adstandards.ca/wp-content/uploads/Ad-Standards-Influencer-Marketing-Disclosure-Guidelines-2025-10-08.pdf",
+    "https://gowlingwlg.com/en/insights-resources/articles/2025/updated-influencer-marketing-disclosure-guidelines-in-canada"
+  ],
+  "description_first_line": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.",
+  "on_screen_text": "#ad · affiliate link",
+  "on_screen_min_seconds": 3,
+  "required_description_tags": ["#ad", "#affiliate"],
+  "ai_content_tag": "#MadeWithAI",
+  "platform_toggles": {
+    "youtube": "Tick 'Includes paid promotion' in Studio (publish.py sets it).",
+    "tiktok": "Turn on 'Content disclosure > Your brand / Branded content'.",
+    "instagram": "Use the 'Paid partnership' label or #ad in the first line."
+  },
+  "banned_claims": [
+    "guaranteed", "get rich", "passive income", "make \\$?\\d[\\d,]* (a|per) (day|week|month)",
+    "free forever", "best in the world", "100% (human|undetectable)", "nobody will know",
+    "officially (partnered|sponsored) by elevenlabs", "elevenlabs (employee|team member)"
+  ],
+  "voice_clone_rule": "Only clone Mitch's own voice or a voice from ElevenLabs' library. Never clone or imitate a real person, celebrity or another creator."
+}

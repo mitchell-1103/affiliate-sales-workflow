@@ -1,0 +1,109 @@
+import copy
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from pipeline import compliance, compose, funnel, jobrecord, status_build  # noqa: E402
+from pipeline.issuebot import handle  # noqa: E402
+
+SAMPLE = json.loads((ROOT / "scripts" / "aff-0000.json").read_text())
+
+
+@pytest.fixture
+def root(tmp_path):
+    shutil.copytree(ROOT / "templates", tmp_path / "templates")
+    (tmp_path / "jobs").mkdir()
+    return tmp_path
+
+
+def test_sample_script_passes():
+    assert compliance.check(SAMPLE)["ok"]
+
+
+@pytest.mark.parametrize("mutate,needle", [
+    (lambda s: s.update(description="Try it: {{AFFILIATE_LINK}}"), "#ad"),
+    (lambda s: s.update(disclosure_seconds=1), "on-screen disclosure"),
+    (lambda s: s["scenes"].append({"text": "Make $500 a day", "say": "x", "seconds": 3}), "banned claim"),
+    (lambda s: s["scenes"].append({"text": "Plans from $5", "say": "x", "seconds": 3}), "not in a sourced fact"),
+    (lambda s: s.update(hook="So, is this voice real?"), "filler"),
+    (lambda s: s.update(scenes=s["scenes"][:2]), "must be 20-45s"),
+    (lambda s: s.update(description=s["description"].replace("#MadeWithAI", "")), "#MadeWithAI"),
+])
+def test_compliance_blocks(mutate, needle):
+    s = copy.deepcopy(SAMPLE)
+    mutate(s)
+    r = compliance.check(s)
+    assert not r["ok"] and any(needle in e for e in r["errors"]), r["errors"]
+
+
+def test_compose_disclosure_and_safe_zone():
+    h = compose.build(SAMPLE)
+    assert "#ad · affiliate link" in h and 'data-duration="4.00"' in h
+    assert "top:250px" in h and "bottom:538px" in h and 'data-duration="25.5"' in h
+
+
+def test_agents_cannot_approve(root):
+    job = jobrecord.create("x", root)
+    jobrecord.set_status(job, "review", "awaiting")
+    with pytest.raises(PermissionError):
+        jobrecord.set_status(job, "review", "approved")
+
+
+def _candidates(root, sample=False):
+    d = root / "data" / "research" / "2026-12-18"
+    d.mkdir(parents=True)
+    (d / "candidates.json").write_text(json.dumps({"sample": sample, "candidates": [
+        {"title": "Guess the voice", "intent": "reach", "format": "A01"},
+        {"title": "Bad", "rejected": True}]}))
+
+
+def test_issue_reply_flow(root):
+    _candidates(root)
+    job = jobrecord.create("", root)
+    jobrecord.set_status(job, "research", "awaiting")
+    jobrecord.save(job, root)
+    assert handle(job["id"], "pick 1", "someone", "mitchell-1103", "OWNER", root).startswith("ignored")
+    assert handle(job["id"], "pick 1", "Mitchell-1103", "mitchell-1103", "CONTRIBUTOR", root).startswith("ignored")
+    with pytest.raises(ValueError):
+        handle(job["id"], "pick 2", "mitchell-1103", "mitchell-1103", "OWNER", root)
+    assert handle(job["id"], "pick 1", "mitchell-1103", "mitchell-1103", "OWNER", root).startswith("Picked")
+    j = jobrecord.load(job["id"], root)
+    assert (j["stage"], j["status"]) == ("script", "queued")
+    assert (root / "data" / job["id"] / "topic.json").exists()
+    with pytest.raises(ValueError):
+        handle(job["id"], "approve", "mitchell-1103", "mitchell-1103", "OWNER", root)
+    jobrecord.set_status(j, "review", "awaiting")
+    jobrecord.save(j, root)
+    assert handle(job["id"], "Approve!", "mitchell-1103", "mitchell-1103", "OWNER", root).startswith("Approved")
+
+
+def test_sample_candidates_cannot_be_picked(root):
+    _candidates(root, sample=True)
+    job = jobrecord.create("", root)
+    jobrecord.set_status(job, "research", "awaiting")
+    jobrecord.save(job, root)
+    with pytest.raises(ValueError):
+        handle(job["id"], "pick 1", "mitchell-1103", "mitchell-1103", "OWNER", root)
+
+
+def test_funnel_only_real_numbers(root):
+    m = funnel.build(root)
+    assert m["views"] is None and m["click_rate"] is None and m["commission_cad"] is None
+    imp = root / "data" / "imports"
+    imp.mkdir(parents=True)
+    (imp / "youtube-2026-12-18.csv").write_text("Content,Video title,Views\nTotal,,\nabc,Guess,12000\ndef,Clone,8000\n")
+    (imp / "partnerstack-2026-12-18.csv").write_text("Date,Clicks,Leads,Customers,Commission\n2026-12-01,200,20,4,\"$26.40\"\n")
+    (root / "templates" / "money.json").write_text(json.dumps({"usd_to_cad": 1.4, "date": "2026-12-18"}))
+    m = funnel.build(root)
+    assert m["views"] == 20000 and m["clicks"] == 200 and m["signups"] == 20 and m["customers"] == 4
+    assert m["click_rate"] == 0.01 and m["paid_rate"] == 0.2 and m["commission_cad"] == 36.96
+
+
+def test_status_build(root):
+    s = status_build.build(root)
+    assert s["program"]["chosen"]["id"] == "elevenlabs" and s["jobs"] == [] and s["metrics"] is None

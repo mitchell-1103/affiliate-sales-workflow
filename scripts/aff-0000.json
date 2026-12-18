@@ -1,0 +1,24 @@
+{
+  "_sample": "SAMPLE script for tests and the format guide. Not a real job.",
+  "job": "aff-0000",
+  "format": "A01",
+  "title": "Real voice or AI? Most people guess wrong",
+  "hook": "Is this voice real or AI?",
+  "scenes": [
+    {"text": "Is this voice real or AI?", "say": "Is this voice real or AI?", "seconds": 3},
+    {"text": "Listen closely", "say": "Listen closely to the breathing and the pauses.", "seconds": 3.5},
+    {"text": "It's AI", "sub": "Made in ElevenLabs", "say": "It's AI. I made it in ElevenLabs in under a minute.", "seconds": 3.5},
+    {"text": "Step 1: paste your script", "say": "Paste your script.", "seconds": 3},
+    {"text": "Step 2: pick a voice", "say": "Pick a voice, or clone your own.", "seconds": 3},
+    {"text": "Step 3: generate", "say": "Hit generate. That's it.", "seconds": 3},
+    {"text": "Free plan to try it", "sub": "Link in description", "say": "There's a free plan to try it, link in the description.", "seconds": 3.5},
+    {"text": "Did you guess right?", "say": "So, did you guess right? Tell me in the comments.", "seconds": 3}
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": ["#ai", "#elevenlabs", "#aivoice", "#shorts"],
+  "facts": [
+    {"claim": "ElevenLabs has a free plan", "source": "https://elevenlabs.io/pricing"}
+  ]
+}

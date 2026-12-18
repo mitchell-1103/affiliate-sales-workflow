@@ -1,0 +1,18 @@
+.env
+__pycache__/
+*.pyc
+output/
+video/*/
+!video/.keep
+.hyperframes/
+node_modules/
+# third-party skills: restored from skills-lock.json by tools/install-skills.sh
+.claude/skills/last30days/
+.claude/skills/hyperframes*/
+.claude/skills/impeccable/
+.claude/skills/media-use/
+.claude/skills/slideshow/
+.claude/skills/style-sampling/
+data/imports/
+dashboard/status/status.json
+.agents/

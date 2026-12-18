@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Affiliate sales</title>
+<meta name="theme-color" content="#0b0d12"><meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%237c5cff'/%3E%3C/svg%3E">
+<style>
+/* Same look as the Shorts status page (dark cards, coloured top bars, step pills, agent crew). */
+:root{--bg:#0b0d12;--card:#151922;--tx:#eef0f6;--mut:#8b93a7;--ok:#2ecc71;--unk:#f5d90a;--warn:#ff9f1a;--fail:#ff4d4f;--ac:#7c5cff}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.35 system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 520px at 50% -200px,#1f1a40,var(--bg));color:var(--tx);
+ padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1400px;margin:auto;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}
+.chip{font-size:12.5px;color:var(--mut);background:var(--card);border-radius:20px;padding:4px 12px}
+.banner{border-radius:16px;padding:14px 16px;background:var(--card);border:1px solid #2a3042;border-left:7px solid var(--unk);margin-bottom:14px}
+.banner b{font-size:19px;display:block}.banner span{display:block;color:#c3c8d6;font-size:14px;margin-top:3px}
+.banner.ok{border-left-color:var(--ok)}.banner.warn{border-left-color:var(--warn)}.banner.fail{border-left-color:var(--fail)}
+.cur{border-radius:16px;padding:12px 16px;margin-bottom:12px;background:#12182a;border:2px solid var(--ac)}
+.cur.you{border-color:var(--ok);background:#0f2a1c}.cur.failed{border-color:var(--fail);background:#2a1216}.cur.idle{border-color:#2a3042;background:var(--card)}
+.curtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.curtop b{font-size:18px}.curtop small{color:var(--mut);font-size:12px}
+.steps{display:flex;gap:4px;margin:8px 0}
+.pill{flex:1;min-width:0;text-align:center;border-radius:8px;background:#1d2335;padding:4px 2px;color:#6f7893;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.done{background:#12391f;color:var(--ok)}.pill.now{background:#f5c518;color:#2a2100;font-weight:800}.pill.bad{background:var(--fail);color:#fff;font-weight:700}
+.next{margin:6px 0;background:#ffffff14;border-radius:10px;padding:7px 12px;font-size:14.5px;font-weight:600}
+.err{color:#ffb4b4;margin:4px 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.tile{position:relative;background:var(--card);border:1px solid #262c3d;border-radius:16px;padding:12px 12px 10px;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:#3a4155}
+.tile.ok::before{background:var(--ok)}.tile.warn::before{background:var(--warn)}.tile.fail::before{background:var(--fail)}.tile.ac::before{background:var(--ac)}
+.tile.none{background:repeating-linear-gradient(45deg,var(--card),var(--card) 8px,#12151d 8px,#12151d 16px)}
+.name{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.word{font-size:26px;font-weight:800;margin:3px 0 2px;line-height:1.1;font-variant-numeric:tabular-nums}
+.none .word{color:#6f7893;font-size:18px}
+.det{color:#c3c8d6;font-size:13px}.det.mut{color:var(--mut)}
+.arrow{color:var(--mut);font-size:12px;margin-top:4px}
+.crew{background:var(--card);border:1px solid #262c3d;border-radius:16px;padding:10px 12px 8px;margin-bottom:14px}
+.agents{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-around;margin-top:6px}
+.ag{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#7d879f;opacity:.55}.ag.on{opacity:1;color:#e8ecf6}
+.ag svg .bf{fill:#4b5676}.ag.on svg .bf{fill:var(--ac)}.ag svg .eye{fill:#0b0d12}
+@media (prefers-reduced-motion:no-preference){.ag.on svg{animation:bob 1.2s ease-in-out infinite}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.act{background:#1a1f2e;border:1px solid #34406a;border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.act .meta{color:var(--mut);font-size:13px;margin-bottom:6px}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:0 22px}
+.cand{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #2a3042}
+.cand .t{flex:1;min-width:0}.cand b{font-size:14px}.cand .why{display:block;color:#aab3c8;font-size:12.5px}
+.rec{background:#12391f;color:var(--ok);font-size:10.5px;border-radius:5px;padding:1px 6px;font-weight:700;margin-left:6px}
+.tag{font-size:10.5px;border-radius:5px;padding:2px 6px;font-weight:700;white-space:nowrap;background:#2a2f3a;color:#aab}
+.tag.reach{background:#142a44;color:#6cb6ff}.tag.consideration{background:#3a2f12;color:#e6b84d}.tag.buyer{background:#12391f;color:var(--ok)}
+button.b{border:0;border-radius:10px;padding:7px 16px;font-weight:700;font-size:14px;cursor:pointer;color:#fff;background:#2f6feb;min-height:36px}
+button.b.go{background:#1f9d55}button.b.no{background:#3a3f4f}button.b:disabled{opacity:.38;cursor:not-allowed}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.cands{grid-template-columns:minmax(0,1fr)}}
+ul{margin:6px 0 0;padding-left:18px;color:#c3c8d6;font-size:13.5px}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:5px 6px;border-top:1px solid #2a3042}th{color:var(--mut);font-weight:600}
+a{color:#6cb6ff}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;display:none;z-index:10}
+.legend{color:var(--mut);font-size:12px;margin-top:10px}
+</style></head>
+<body>
+<div class="top"><h1>Affiliate sales · <span id="prog">…</span></h1><span class="chip" id="snap">loading</span></div>
+<div id="banner" class="banner"><b>Loading…</b></div>
+<div id="cur"></div>
+<h2>Sales funnel <span class="chip" id="fsrc"></span></h2>
+<div class="grid" id="funnel"></div>
+<div class="crew"><h2>Agents</h2><div class="agents" id="crew"></div></div>
+<div class="act" id="cands"></div>
+<div class="two">
+ <div class="act" id="jobs"></div>
+ <div class="act" id="program"></div>
+</div>
+<div class="grid" id="tools"></div>
+<div class="legend">Grey striped = no real data yet (we never show made-up numbers). Buttons work only on your own computer (<code>python dashboard/server.py</code>); the hosted page is read-only.</div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let API=false, S=null;
+const AGENTS=[["researcher","Researcher","research"],["script-writer","Writer","script"],["video-maker","Video maker","video"],["reviewer","Reviewer","review"],["publisher","Publisher","publish"],["analyst","Analyst","track"]];
+const fmt=(v,kind)=>v==null?null:kind==="usd"?"$"+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):kind==="pct"?(v*100).toFixed(v<.01?2:1)+"%":Math.round(v).toLocaleString();
+function ago(t){if(!t)return"";const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
+function bot(){return `<svg width="44" height="44" viewBox="0 0 44 44"><rect class="bf" x="9" y="12" width="26" height="22" rx="7"/><rect class="bf" x="20.5" y="5" width="3" height="7" rx="1.5"/><circle class="eye" cx="17" cy="22" r="3"/><circle class="eye" cx="27" cy="22" r="3"/><rect class="eye" x="16" y="28" width="12" height="2.5" rx="1.2"/></svg>`}
+function needs(j){
+ if(j.status==="failed")return["failed",`Failed at ${j.stage}`, j.stage==="publish"?"Approve again to retry the upload.":"The pipeline reruns this stage; see the log."];
+ if(j.stage==="research"&&j.status==="awaiting")return["you","Pick a topic","Pick one of the candidates below."];
+ if(j.stage==="review"&&j.status==="awaiting")return["you","Watch and approve","Watch the video, check the #ad disclosure and link, then Approve or Reject."];
+ if(j.status==="approved")return["","Uploading","The publisher posts it with the disclosure and your link."];
+ if(j.status==="rejected")return["idle","Rejected","Nothing goes out."];
+ if(j.stage==="track")return["idle","Live, tracking sales","Import exports to update the funnel."];
+ return["",`${j.stage}: ${j.status}`,"Working on it."];
+}
+function renderCur(){
+ const j=(S.jobs||[]).find(j=>!["rejected"].includes(j.status)&&!(j.stage==="track"&&j.status==="done"));
+ if(!j){$("#cur").innerHTML=`<div class="cur idle"><div class="curtop"><b>No video in progress</b></div><div class="next">The daily run researches topics at 8:00 AM Toronto time. ${API?'<button class="b" onclick="act(\'new\')">Start research now</button>':""}</div></div>`;return}
+ const [cls,title,next]=needs(j), si=S.stages.indexOf(j.stage);
+ const pills=S.stages.map((s,i)=>`<div class="pill ${i<si||(i===si&&j.status==="done")?"done":i===si?(j.status==="failed"?"bad":"now"):""}">${i+1} ${s}</div>`).join("");
+ const btns=API&&j.stage==="review"&&j.status==="awaiting"?`<div class="row2"><button class="b go" onclick="act('approve','${j.id}')">Approve</button><button class="b no" onclick="act('reject','${j.id}')">Reject</button></div>`:
+  API&&j.stage==="publish"&&j.status==="failed"?`<div class="row2"><button class="b go" onclick="act('approve','${j.id}')">Approve again</button></div>`:"";
+ const vid=j.outputs&&j.outputs.youtube_url?` · <a href="${esc(j.outputs.youtube_url)}">on YouTube</a>`:"";
+ $("#cur").innerHTML=`<div class="cur ${cls}"><div class="curtop"><b>${esc(j.id)} · ${esc(j.topic||"topic not picked yet")}</b><small>updated ${ago(j.timestamps&&j.timestamps.updated)}${vid}</small></div>
+ <div class="steps">${pills}</div><div class="next">${esc(title)}<div class="det">${esc(next)}</div></div>${j.last_log?`<div class="${j.status==="failed"?"err":"det mut"}">${esc(j.last_log)}</div>`:""}${btns}</div>`;
+ document.querySelectorAll(".ag").forEach(a=>a.classList.toggle("on",a.dataset.stage===j.stage&&["running","queued"].includes(j.status)));
+}
+function renderFunnel(){
+ const m=S.metrics||{};
+ const T=[["Views","views","n",null],["Link clicks","clicks","n",["click_rate","of views"]],["Sign-ups","signups","n",["signup_rate","of clicks"]],["Paying customers","customers","n",["paid_rate","of sign-ups"]],
+  ["Commission (USD)","commission_usd","usd",["earnings_per_click_usd","per click","usd"]]];
+ let h=T.map(([n,k,kind,r])=>{const v=fmt(m[k],kind);const rr=r&&m[r[0]]!=null?`<div class="arrow">${fmt(m[r[0]],r[2]||"pct")} ${r[1]}</div>`:r?`<div class="arrow">— ${r[1]}</div>`:"";
+  return `<div class="tile ${v==null?"none":k==="commission_usd"?"ok":"ac"}"><div class="name">${n}</div><div class="word">${v??"no data yet"}</div>${rr}</div>`}).join("");
+ h+=`<div class="tile ${m.commission_cad==null?"none":"ok"}"><div class="name">Commission (CAD)</div><div class="word">${m.commission_cad==null?"no data yet":"$"+m.commission_cad.toFixed(2)}</div><div class="arrow">${m.usd_to_cad?"at "+m.usd_to_cad+" ("+esc(m.usd_to_cad_date)+")":"set templates/money.json"}</div></div>`;
+ $("#funnel").innerHTML=h;
+ $("#fsrc").textContent=m.sources&&m.sources.length?"from "+m.sources.join(", "):"no exports imported yet";
+}
+function renderCands(){
+ const c=S.candidates, waiting=(S.jobs||[]).find(j=>j.stage==="research"&&j.status==="awaiting");
+ if(!c){$("#cands").innerHTML=`<h2>Topic candidates</h2><div class="meta">None yet. The researcher writes data/research/&lt;date&gt;/candidates.json using Last 30 Days.</div>`;return}
+ const rows=(c.candidates||[]).map((x,i)=>{const dis=!API||!waiting||x.rejected||c.sample;
+  return `<div class="cand"><div class="t"><b>${i+1}. ${esc(x.title)}</b>${x.recommended?'<span class="rec">RECOMMENDED</span>':""} <span class="tag ${esc(x.intent)}">${esc(x.intent||"")}</span> <span class="tag">${esc(x.format||"")}</span>
+  <span class="why">${esc(x.why||"")}${x.score!=null?" · score "+x.score:""}</span></div><button class="b" ${dis?"disabled":""} onclick="act('pick','${waiting?waiting.id:""}',${i})">Pick</button></div>`}).join("");
+ $("#cands").innerHTML=`<h2>Topic candidates · ${esc(c.date)}${c.sample?' <span class="tag">SAMPLE</span>':""}</h2><div class="meta">${waiting?"Waiting for your pick for "+esc(waiting.id):"No video is waiting for a pick."}</div><div class="cands">${rows}</div>`;
+}
+function renderJobs(){
+ const r=(S.jobs||[]).map(j=>`<tr><td>${esc(j.id)}</td><td>${esc(j.topic||"")}</td><td>${esc(j.stage)} / ${esc(j.status)}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
+ $("#jobs").innerHTML=`<h2>Videos</h2>${r?`<table><tr><th>Job</th><th>Topic</th><th>Stage</th><th>Updated</th></tr>${r}</table>`:'<div class="meta">No videos yet.</div>'}`;
+}
+function renderProgram(){
+ const p=S.program||{},c=p.chosen||{};
+ $("#prog").textContent=c.name||"no program";
+ const stale=p.age_days!=null&&p.age_days>30;
+ $("#program").innerHTML=`<h2>Program: ${esc(c.name)} <span class="tag ${stale?"":"buyer"}">checked ${esc(p.checked_on)}${stale?" · re-check":""}</span></h2>
+ <div class="det"><b>${esc(c.commission)}</b> · ${esc(c.network)} · cookie: ${esc(c.cookie)}</div><div class="det mut">Payout: ${esc(c.payout)}</div>
+ <ul>${(c.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+ <div class="det mut" style="margin-top:8px">Next best: ${(p.runners_up||[]).map(r=>esc(r.name)).join(", ")}</div>`;
+}
+function renderTools(){
+ $("#tools").innerHTML=Object.entries(S.skills||{}).map(([k,v])=>`<div class="tile ${v.installed?"ok":"warn"}"><div class="name">Skill</div><div class="word" style="font-size:18px">${esc(v.label)}</div><div class="det">${v.installed?"installed":"run tools/install-skills.sh"}</div></div>`).join("");
+}
+function render(){
+ const jobs=S.jobs||[], f=jobs.find(j=>j.status==="failed"), you=jobs.find(j=>j.status==="awaiting");
+ const b=$("#banner");
+ b.className="banner "+(f?"fail":you?"warn":"ok");
+ b.innerHTML=f?`<b>${esc(f.id)} failed at ${esc(f.stage)}</b><span>${esc(f.last_log)}</span>`:you?`<b>Your turn: ${you.stage==="research"?"pick a topic":"approve a video"}</b><span>${esc(you.id)} is waiting for you.</span>`:`<b>All good</b><span>Nothing needs you right now.</span>`;
+ $("#snap").textContent="snapshot "+ago(S.generated);
+ renderCur();renderFunnel();renderCands();renderJobs();renderProgram();renderTools();
+}
+function toast(t,bad){const e=$("#toast");e.textContent=t;e.style.background=bad?"#d63638":"#1f9d55";e.style.display="block";setTimeout(()=>e.style.display="none",3500)}
+async function act(kind,id,idx){
+ try{const r=await fetch("/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,index:idx})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);toast(j.message||"Done");load()}catch(e){toast(String(e.message||e),true)}
+}
+async function load(){
+ try{S=await (await fetch("status.json?t="+Date.now())).json();render()}catch(e){$("#banner").innerHTML="<b>No status.json yet</b><span>Run python pipeline/status_build.py</span>"}
+}
+$("#crew").innerHTML=AGENTS.map(([id,n,st])=>`<div class="ag" data-stage="${st}">${bot()}${n}</div>`).join("");
+fetch("/api/ping").then(r=>{API=r.ok}).catch(()=>{}).finally(load);
+setInterval(load,30000);
+</script>
+</body></html>

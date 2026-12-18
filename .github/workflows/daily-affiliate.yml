@@ -1,0 +1,106 @@
+# The daily affiliate run.
+#   8:00 AM Toronto (13:00 UTC)   research with Last 30 Days -> an issue "aff-NNNN · Pick today's topic"
+#   Mitch replies "pick N"        script -> compliance -> video (HyperFrames) -> review -> comment with the video
+#   Mitch replies "approve"       the publisher posts it (or "reject")
+# Only replies from APPROVER_LOGIN (repo variable; default the repo owner) with owner rights count.
+# State (jobs/, data/, scripts/) is committed to main with [skip ci]. Claude's loop is not used.
+name: Daily affiliate
+run-name: "${{ github.event_name == 'issue_comment' && github.event.issue.title || 'Daily affiliate' }}"
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  APPROVER_LOGIN: ${{ vars.APPROVER_LOGIN || github.repository_owner }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  ANTHROPIC_MODEL: claude-sonnet-5-5
+  LAST30DAYS_ALLOW_ENGINE_PLAN: "1"
+  SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+  ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+  TOOLS: "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Agent"
+
+concurrency: { group: "affiliate-${{ github.event.issue.number || github.run_id }}", cancel-in-progress: false }
+
+jobs:
+  research:
+    if: github.event_name != 'issue_comment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
+      - name: Research
+        run: |
+          JOB=$(python -c "import sys; sys.path.insert(0,'.'); from pipeline import jobrecord as j; print(j.create()['id'])")
+          echo "JOB=$JOB" >> $GITHUB_ENV
+          claude -p "Unattended GitHub Actions run; nobody can answer. Follow CLAUDE.md. Use the researcher agent (.claude/agents/researcher.md) for $JOB. Do not pick. Never print secrets." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
+      - name: Save state and open the pick issue
+        run: |
+          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
+          git add jobs data && git commit -m "$JOB research [skip ci]" && git push
+          BODY=$(python - <<'PY'
+          import json,glob
+          p=sorted(glob.glob("data/research/*/candidates.json"))[-1]
+          c=json.load(open(p))["candidates"]
+          print("Reply **pick N** to make the video.\n")
+          for i,x in enumerate(c,1):
+              flag=" (recommended)" if x.get("recommended") else (" (rejected)" if x.get("rejected") else "")
+              print(f"{i}. **{x['title']}**{flag} · {x.get('intent','')} · {x.get('format','')}\n   {x.get('why','')}")
+          PY
+          )
+          gh issue create --title "$JOB · Pick today's topic" --body "$BODY"
+
+  reply:
+    if: github.event_name == 'issue_comment' && startsWith(github.event.issue.title, 'aff-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Read the reply
+        id: cmd
+        env:
+          BODY: ${{ github.event.comment.body }}
+          AUTHOR: ${{ github.event.comment.user.login }}
+          ASSOC: ${{ github.event.comment.author_association }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          JOB="${TITLE%% *}"; echo "JOB=$JOB" >> $GITHUB_ENV
+          OUT=$(python pipeline/issuebot.py --job "$JOB" --body "$BODY" --author "$AUTHOR" --approver "$APPROVER_LOGIN" --association "$ASSOC")
+          echo "$OUT"; echo "out=$OUT" >> $GITHUB_OUTPUT
+      - if: startsWith(steps.cmd.outputs.out, 'Picked')
+        uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Build the video
+        if: startsWith(steps.cmd.outputs.out, 'Picked')
+        run: |
+          npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
+          npx -y hyperframes@0.10.46 browser ensure
+          claude -p "Unattended GitHub Actions run; nobody can answer. Mitch picked the topic for $JOB (data/$JOB/topic.json). Follow CLAUDE.md and, in order, the script-writer, video-maker and reviewer agents in .claude/agents. Run everything in the foreground. Update the job record at every stage. Never set approved or rejected, never publish, never print secrets." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
+      - uses: actions/upload-artifact@v4
+        if: startsWith(steps.cmd.outputs.out, 'Picked')
+        with: { name: "${{ env.JOB }}-video", path: "output/${{ env.JOB }}.mp4", if-no-files-found: warn }
+      - name: Save state and reply
+        if: "!startsWith(steps.cmd.outputs.out, 'ignored')"
+        env: { OUT: "${{ steps.cmd.outputs.out }}" }
+        run: |
+          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
+          git add jobs data scripts assets 2>/dev/null; git commit -m "$JOB: $OUT [skip ci]" && git push || true
+          STATE=$(python -c "import json;j=json.load(open('jobs/$JOB.json'));print(j['stage'],'/',j['status'])")
+          gh issue comment ${{ github.event.issue.number }} --body "$OUT. Now: $STATE. Video: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (artifact). Reply **approve** or **reject**."

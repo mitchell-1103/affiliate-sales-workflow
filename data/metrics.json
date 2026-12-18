@@ -1,0 +1,17 @@
+{
+  "views": null,
+  "clicks": null,
+  "signups": null,
+  "customers": null,
+  "commission_usd": null,
+  "click_rate": null,
+  "signup_rate": null,
+  "paid_rate": null,
+  "earnings_per_click_usd": null,
+  "commission_per_1000_views_usd": null,
+  "commission_cad": null,
+  "usd_to_cad": null,
+  "usd_to_cad_date": null,
+  "sources": [],
+  "updated": "2026-12-18T14:12:18Z"
+}
