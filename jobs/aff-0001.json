@@ -1,0 +1,30 @@
+{
+  "id": "aff-0001",
+  "topic": "",
+  "program": "elevenlabs",
+  "stage": "research",
+  "status": "awaiting",
+  "inputs": {},
+  "outputs": {
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/1"
+  },
+  "checks": {},
+  "logs": [
+    {
+      "at": "2026-12-18T15:17:23Z",
+      "stage": "research",
+      "status": "running",
+      "msg": "Researcher (run by Claude in the project thread)"
+    },
+    {
+      "at": "2026-12-18T15:17:23Z",
+      "stage": "research",
+      "status": "awaiting",
+      "msg": "10 ideas ready; robot suggests #1"
+    }
+  ],
+  "timestamps": {
+    "created": "2026-12-18T15:17:23Z",
+    "updated": "2026-12-18T15:17:30Z"
+  }
+}
