@@ -16,3 +16,5 @@ node_modules/
 data/imports/
 dashboard/status/status.json
 .agents/
+client_secret.json
+token-youtube.json

@@ -106,4 +106,47 @@ def test_funnel_only_real_numbers(root):
 
 def test_status_build(root):
     s = status_build.build(root)
-    assert s["program"]["chosen"]["id"] == "elevenlabs" and s["jobs"] == [] and s["metrics"] is None
+    assert s["program"]["offers"][0]["id"] == "elevenlabs" and s["jobs"] == [] and s["metrics"] is None
+
+
+def test_next_action_setup_first(root, monkeypatch):
+    for k in ("AFFILIATE_LINK", "CLAUDE_CODE_OAUTH_TOKEN", "YOUTUBE_TOKEN_JSON"):
+        monkeypatch.delenv(k, raising=False)
+        monkeypatch.delenv("HAS_" + k, raising=False)
+    s = status_build.build(root)
+    assert s["next"]["step"] == 0 and s["next"]["title"] == "Join ElevenLabs affiliates"
+    assert all(c["links"] for c in s["checks"] if c["state"] != "ok")
+    assert s["next"]["left"] == 3
+
+
+def test_next_action_follows_job(root, monkeypatch):
+    for k in ("AFFILIATE_LINK", "CLAUDE_CODE_OAUTH_TOKEN", "YOUTUBE_TOKEN_JSON"):
+        monkeypatch.setenv("HAS_" + k, "true")
+    s = status_build.build(root)
+    assert s["next"]["step"] == 1 and s["next"]["who"] == "robot"
+    _candidates(root)
+    job = jobrecord.create("", root)
+    jobrecord.set_status(job, "research", "awaiting")
+    job["outputs"]["issue_url"] = "https://github.com/x/y/issues/1"
+    jobrecord.save(job, root)
+    s = status_build.build(root)
+    assert (s["next"]["step"], s["next"]["who"]) == (2, "you") and s["next"]["links"][0][1].endswith("/issues/1")
+    jobrecord.set_status(job, "video", "failed", "render crashed")
+    jobrecord.save(job, root)
+    s = status_build.build(root)
+    assert s["current"]["state"] == "fail" and "render crashed" in s["next"]["why"]
+
+
+def test_publish_body_flags():
+    from pipeline.publish import build_body
+    b = build_body(SAMPLE, "https://try.elevenlabs.io/abc")
+    assert b["paidProductPlacementDetails"]["hasPaidProductPlacement"] is True
+    assert b["status"]["containsSyntheticMedia"] is True
+    assert "https://try.elevenlabs.io/abc" in b["snippet"]["description"]
+    with pytest.raises(ValueError):
+        build_body(SAMPLE, "")
+
+
+def test_fx_parse():
+    from pipeline.fx import parse
+    assert parse({"observations": [{"d": "2026-12-17", "FXUSDCAD": {"v": "1.3790"}}]}) == (1.379, "2026-12-17")

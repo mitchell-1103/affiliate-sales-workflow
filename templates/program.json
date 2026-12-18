@@ -34,14 +34,69 @@
     ]
   },
   "runners_up": [
-    {"id": "shopify", "name": "Shopify", "terms": "Flat 150 USD per referred merchant in the US, Canada and other tier-1 countries who pays full price after the trial (25 USD elsewhere), via Impact", "why_not_first": "Big one-time payout and a Canadian company, but only for viewers ready to start a store; harder to show in 30 seconds. Good second offer for a 'start a side business' series.", "source": "https://help.shopify.com/en/affiliates/earnings"},
-    {"id": "hubspot", "name": "HubSpot", "terms": "30% recurring up to 1 year (Starter), 180-day cookie, via Impact", "why_not_first": "Great cookie and rate, but a business CRM is a hard sell to a 15-30 Shorts audience.", "source": "https://crawlraven.com/blog/saas-affiliate-programs"},
-    {"id": "synthesia", "name": "Synthesia", "terms": "25% of net payments on Starter and Creator plans, 60-day cookie", "why_not_first": "Very visual (AI avatars) but pricier plans; good later as a paired 'AI video' offer.", "source": "https://awisee.com/blog/ai-video-tool-affiliate-programs/"},
-    {"id": "datacamp", "name": "DataCamp", "terms": "7.5-25% of first-year yearly plan or 15-80% of first month, up to 30-day cookie, via Impact", "why_not_first": "Fits a 'learn data' series, but pays once and courses are a slower decision than trying a voice tool.", "source": "https://www.datacamp.com/affiliates/terms-and-conditions"}
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "terms": "Flat 150 USD per referred merchant in the US, Canada and other tier-1 countries who pays full price after the trial (25 USD elsewhere), via Impact",
+      "why_not_first": "Big one-time payout and a Canadian company, but only for viewers ready to start a store; harder to show in 30 seconds. Good second offer for a 'start a side business' series.",
+      "source": "https://help.shopify.com/en/affiliates/earnings"
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "terms": "30% recurring up to 1 year (Starter), 180-day cookie, via Impact",
+      "why_not_first": "Great cookie and rate, but a business CRM is a hard sell to a 15-30 Shorts audience.",
+      "source": "https://crawlraven.com/blog/saas-affiliate-programs"
+    },
+    {
+      "id": "synthesia",
+      "name": "Synthesia",
+      "terms": "25% of net payments on Starter and Creator plans, 60-day cookie",
+      "why_not_first": "Very visual (AI avatars) but pricier plans; good later as a paired 'AI video' offer.",
+      "source": "https://awisee.com/blog/ai-video-tool-affiliate-programs/"
+    }
   ],
   "ruled_out": [
-    {"name": "Notion", "reason": "Affiliate page says it is not accepting new affiliates (checked 2026-12-18)", "source": "https://www.notion.com/en-gb/affiliates"},
-    {"name": "Canva", "reason": "Canvassador program closed for applications (checked 2026-12-18)", "source": "https://www.canva.com/en_gb/help/canva-affiliate-marketing-program/"},
-    {"name": "HeyGen", "reason": "Needs 5K+ followers on one platform before joining", "source": "https://awisee.com/blog/ai-video-tool-affiliate-programs/"}
+    {
+      "name": "Notion",
+      "reason": "Affiliate page says it is not accepting new affiliates (checked 2026-12-18)",
+      "source": "https://www.notion.com/en-gb/affiliates"
+    },
+    {
+      "name": "Canva",
+      "reason": "Canvassador program closed for applications (checked 2026-12-18)",
+      "source": "https://www.canva.com/en_gb/help/canva-affiliate-marketing-program/"
+    },
+    {
+      "name": "HeyGen",
+      "reason": "Needs 5K+ followers on one platform before joining",
+      "source": "https://awisee.com/blog/ai-video-tool-affiliate-programs/"
+    }
+  ],
+  "niche": {
+    "name": "AI tools for students and creators",
+    "audience": "15-30 year olds who want to learn AI and use it to make things",
+    "why": [
+      "Same audience as the viability report's 'learning data science and AI as a student' niche, so the report's plan still applies.",
+      "Tool videos (ElevenLabs) are fully automatable and demo themselves; learning videos (DataCamp) build trust and a student series.",
+      "Two offers from one audience: recurring 12-month commission plus a learning offer, so one program changing its terms doesn't stop the money.",
+      "AI tools is a crowded niche: the edge is honest, useful demos (YouTube demonetizes mass-produced AI content), never volume alone."
+    ]
+  },
+  "offers": [
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "role": "main offer, tool videos (about 5 of 7)",
+      "commission": "22% of every payment for 12 months",
+      "link_env": "AFFILIATE_LINK"
+    },
+    {
+      "id": "datacamp",
+      "name": "DataCamp",
+      "role": "second offer, learn-AI videos (about 2 of 7), add once approved",
+      "commission": "7.5-25% of a first-year plan or 15-80% of a first month",
+      "link_env": "AFFILIATE_LINK_DATACAMP"
+    }
   ]
 }

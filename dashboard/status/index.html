@@ -1,158 +1,183 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Affiliate sales</title>
-<meta name="theme-color" content="#0b0d12"><meta name="color-scheme" content="dark">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affiliate sales workflow</title>
+<meta name="claude:search" content="A dark dashboard for an automated affiliate video workflow. It shows the 8 steps from finding video ideas to counting sales, marks where things are now, and gives one clear next action with a link to fix it. It also lists setup checks with fixes and a money funnel from views to commission. Similar to a status page or a pipeline tracker.">
+<meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%237c5cff'/%3E%3C/svg%3E">
 <style>
-/* Same look as the Shorts status page (dark cards, coloured top bars, step pills, agent crew). */
-:root{--bg:#0b0d12;--card:#151922;--tx:#eef0f6;--mut:#8b93a7;--ok:#2ecc71;--unk:#f5d90a;--warn:#ff9f1a;--fail:#ff4d4f;--ac:#7c5cff}
-*{box-sizing:border-box}html,body{margin:0}
-body{font:15px/1.35 system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 520px at 50% -200px,#1f1a40,var(--bg));color:var(--tx);
- padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1400px;margin:auto;min-height:100vh}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}
-.chip{font-size:12.5px;color:var(--mut);background:var(--card);border-radius:20px;padding:4px 12px}
-.banner{border-radius:16px;padding:14px 16px;background:var(--card);border:1px solid #2a3042;border-left:7px solid var(--unk);margin-bottom:14px}
-.banner b{font-size:19px;display:block}.banner span{display:block;color:#c3c8d6;font-size:14px;margin-top:3px}
-.banner.ok{border-left-color:var(--ok)}.banner.warn{border-left-color:var(--warn)}.banner.fail{border-left-color:var(--fail)}
-.cur{border-radius:16px;padding:12px 16px;margin-bottom:12px;background:#12182a;border:2px solid var(--ac)}
-.cur.you{border-color:var(--ok);background:#0f2a1c}.cur.failed{border-color:var(--fail);background:#2a1216}.cur.idle{border-color:#2a3042;background:var(--card)}
-.curtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.curtop b{font-size:18px}.curtop small{color:var(--mut);font-size:12px}
-.steps{display:flex;gap:4px;margin:8px 0}
-.pill{flex:1;min-width:0;text-align:center;border-radius:8px;background:#1d2335;padding:4px 2px;color:#6f7893;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill.done{background:#12391f;color:var(--ok)}.pill.now{background:#f5c518;color:#2a2100;font-weight:800}.pill.bad{background:var(--fail);color:#fff;font-weight:700}
-.next{margin:6px 0;background:#ffffff14;border-radius:10px;padding:7px 12px;font-size:14.5px;font-weight:600}
-.err{color:#ffb4b4;margin:4px 0;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.tile{position:relative;background:var(--card);border:1px solid #262c3d;border-radius:16px;padding:12px 12px 10px;overflow:hidden}
-.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:#3a4155}
-.tile.ok::before{background:var(--ok)}.tile.warn::before{background:var(--warn)}.tile.fail::before{background:var(--fail)}.tile.ac::before{background:var(--ac)}
-.tile.none{background:repeating-linear-gradient(45deg,var(--card),var(--card) 8px,#12151d 8px,#12151d 16px)}
-.name{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-.word{font-size:26px;font-weight:800;margin:3px 0 2px;line-height:1.1;font-variant-numeric:tabular-nums}
-.none .word{color:#6f7893;font-size:18px}
-.det{color:#c3c8d6;font-size:13px}.det.mut{color:var(--mut)}
-.arrow{color:var(--mut);font-size:12px;margin-top:4px}
-.crew{background:var(--card);border:1px solid #262c3d;border-radius:16px;padding:10px 12px 8px;margin-bottom:14px}
-.agents{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-around;margin-top:6px}
-.ag{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#7d879f;opacity:.55}.ag.on{opacity:1;color:#e8ecf6}
-.ag svg .bf{fill:#4b5676}.ag.on svg .bf{fill:var(--ac)}.ag svg .eye{fill:#0b0d12}
-@media (prefers-reduced-motion:no-preference){.ag.on svg{animation:bob 1.2s ease-in-out infinite}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-.act{background:#1a1f2e;border:1px solid #34406a;border-radius:16px;padding:12px 14px;margin-bottom:14px}
-.act .meta{color:var(--mut);font-size:13px;margin-bottom:6px}
-.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:0 22px}
-.cand{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #2a3042}
-.cand .t{flex:1;min-width:0}.cand b{font-size:14px}.cand .why{display:block;color:#aab3c8;font-size:12.5px}
-.rec{background:#12391f;color:var(--ok);font-size:10.5px;border-radius:5px;padding:1px 6px;font-weight:700;margin-left:6px}
-.tag{font-size:10.5px;border-radius:5px;padding:2px 6px;font-weight:700;white-space:nowrap;background:#2a2f3a;color:#aab}
-.tag.reach{background:#142a44;color:#6cb6ff}.tag.consideration{background:#3a2f12;color:#e6b84d}.tag.buyer{background:#12391f;color:var(--ok)}
-button.b{border:0;border-radius:10px;padding:7px 16px;font-weight:700;font-size:14px;cursor:pointer;color:#fff;background:#2f6feb;min-height:36px}
-button.b.go{background:#1f9d55}button.b.no{background:#3a3f4f}button.b:disabled{opacity:.38;cursor:not-allowed}
-.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.cands{grid-template-columns:minmax(0,1fr)}}
-ul{margin:6px 0 0;padding-left:18px;color:#c3c8d6;font-size:13.5px}li{margin:2px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:5px 6px;border-top:1px solid #2a3042}th{color:var(--mut);font-weight:600}
-a{color:#6cb6ff}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;display:none;z-index:10}
-.legend{color:var(--mut);font-size:12px;margin-top:10px}
+/* Same family as the Shorts status page: dark cards, coloured states, one obvious next action. */
+:root{color-scheme:dark;--bg:#0b0d12;--card:#151922;--line:#262c3d;--tx:#eef0f6;--mut:#9aa3b8;--ok:#2ecc71;--you:#f5c518;--fail:#ff4d4f;--warn:#ff9f1a;--ac:#7c5cff;--robot:#4d8dff}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 520px at 50% -220px,#221c48,var(--bg));color:var(--tx);min-height:100vh;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:18px 16px 28px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px}
+button.chip{cursor:pointer;color:var(--tx);font:inherit;font-size:13px;min-height:32px}
+.ex{display:none;background:#3a2c0a;border:1px solid #e8a317;color:#ffd47a;border-radius:12px;padding:8px 14px;margin-bottom:12px;font-size:14px}
+body.example .ex{display:block}
+.niche{color:#c3c8d6;font-size:14px;margin:-6px 0 14px}
+
+/* Do this next */
+.next{border-radius:20px;padding:20px 22px;margin-bottom:16px;background:#12182a;border:2px solid var(--robot);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}
+.next.you{border-color:var(--you);background:#221d08}.next.fail{border-color:var(--fail);background:#2a1216}
+.big{grid-row:span 3;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;background:var(--robot);color:#fff}
+.you .big{background:var(--you);color:#2a2100}.fail .big{background:var(--fail)}
+.next .lab{font-size:13px;font-weight:700;color:var(--mut)}
+.next .t{font-size:clamp(22px,3vw,30px);font-weight:850;line-height:1.1}
+.next .why{color:#d5dae6}.next .fix{grid-column:2;background:#ffffff14;border-radius:12px;padding:10px 14px;font-weight:600}
+.next .btns{grid-column:2;display:flex;gap:10px;flex-wrap:wrap}
+a.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#2f6feb;color:#fff;font-weight:750;text-decoration:none;font-size:15px}
+a.b:first-child{background:var(--ok);color:#05200f}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:600px){.next{grid-template-columns:minmax(0,1fr)}.big{grid-row:auto;width:56px;height:56px;font-size:26px}.next .fix,.next .btns{grid-column:1}}
+
+/* The 8 steps */
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:18px}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px}
+.st .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:850;background:#232a3d;color:var(--mut)}
+.st b{font-size:15px;line-height:1.2}.st p{margin:0;color:var(--mut);font-size:13px;line-height:1.35}
+.who{align-self:flex-start;font-size:12px;font-weight:750;border-radius:6px;padding:1px 7px;background:#142a44;color:#8cc0ff}
+.who.you{background:#3a3110;color:var(--you)}
+.st.done .n{background:#12391f;color:var(--ok)}.st.done{opacity:.75}
+.st.here{border:2px solid var(--robot);background:#12182a}.st.here .n{background:var(--robot);color:#fff}
+.st.here.you{border-color:var(--you);background:#221d08}.st.here.you .n{background:var(--you);color:#2a2100}
+.st.here.fail{border-color:var(--fail);background:#2a1216}.st.here.fail .n{background:var(--fail);color:#fff}
+.st .tag{position:absolute;top:-10px;right:10px;font-size:11px;font-weight:850;border-radius:6px;padding:1px 8px;background:var(--robot);color:#fff}
+.st.you .tag{background:var(--you);color:#2a2100}.st.fail .tag{background:var(--fail)}
+
+/* Two balanced columns */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:stretch}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.ck:first-of-type{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--ok)}
+.ck.fail .dot{background:var(--fail);box-shadow:0 0 8px var(--fail)}.ck.warn .dot{background:var(--warn)}
+.ck b{font-size:15px}.ck .s{color:#c3c8d6;font-size:14px}.ck .f{grid-column:2;font-size:14px;background:#ffffff10;border-radius:10px;padding:8px 10px;margin-top:4px}
+.ck .l{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ck .l a{font-size:14px;font-weight:700;color:#9fc4ff;border:1px solid #34406a;border-radius:10px;padding:6px 10px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.ck.warn .f{display:none}
+.greens{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}.greens span{font-size:13px;background:#12391f;color:var(--ok);border-radius:8px;padding:3px 9px}
+.sum{font-size:14px;color:var(--mut);margin:-4px 0 8px}
+
+.fun{display:flex;flex-direction:column;gap:10px}
+.fr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7em;gap:4px 10px;align-items:center}
+.fr .k{font-size:14px;color:#c3c8d6}.fr .v{font-weight:850;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:22px;border-radius:7px;background:#1d2335;overflow:hidden}.bar span{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#5b3df0,var(--ac))}
+.fr.money .bar span{background:linear-gradient(90deg,#1f9d55,var(--ok))}
+.fr .r{grid-column:2/4;font-size:12.5px;color:var(--mut);margin-top:-4px}
+@media(max-width:420px){.fr{grid-template-columns:7em minmax(0,1fr) 5.5em}.fr .v{font-size:15px}}
+.empty{color:var(--mut);font-size:14px;background:#ffffff08;border-radius:10px;padding:10px 12px;margin-top:10px}
+.prog{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.prog p{margin:4px 0;font-size:14px;color:#c3c8d6}.prog strong{color:var(--tx)}
+details{margin-top:6px}summary{cursor:pointer;color:#9fc4ff;font-size:14px;font-weight:700;min-height:32px}
+details ul{margin:6px 0;padding-left:18px;font-size:14px;color:#c3c8d6}
+
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+@media(max-width:860px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.idea{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.idea .num{font-weight:900;font-size:18px;color:var(--mut);width:1.6em;flex:none}
+.idea.rec .num{color:var(--ok)}.idea b{font-size:15px}.idea .w{display:block;font-size:13.5px;color:var(--mut)}
+.idea.no{opacity:.45}
+.pill{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;background:#12391f;color:var(--ok);white-space:nowrap}
+.pill.o{background:#2a2146;color:#c4b5ff}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}th{color:var(--mut);font-weight:600;border-top:0}
+td a{color:#9fc4ff}
+.foot{color:var(--mut);font-size:13px;margin-top:8px}
+section{margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
-<div class="top"><h1>Affiliate sales · <span id="prog">…</span></h1><span class="chip" id="snap">loading</span></div>
-<div id="banner" class="banner"><b>Loading…</b></div>
-<div id="cur"></div>
-<h2>Sales funnel <span class="chip" id="fsrc"></span></h2>
-<div class="grid" id="funnel"></div>
-<div class="crew"><h2>Agents</h2><div class="agents" id="crew"></div></div>
-<div class="act" id="cands"></div>
-<div class="two">
- <div class="act" id="jobs"></div>
- <div class="act" id="program"></div>
-</div>
-<div class="grid" id="tools"></div>
-<div class="legend">Grey striped = no real data yet (we never show made-up numbers). Buttons work only on your own computer (<code>python dashboard/server.py</code>); the hosted page is read-only.</div>
-<div id="toast"></div>
+<main>
+ <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <span class="chip" id="snap">loading…</span></div></div>
+ <div class="niche" id="niche"></div>
+ <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
+ <div id="next" class="next"><div class="big">…</div><div class="t">Loading</div></div>
+ <h2>The 8 steps</h2>
+ <div class="flow" id="flow"></div>
+ <div class="cols">
+  <div class="box"><h2>Setup checklist</h2><div class="sum" id="cksum"></div><div id="checks"></div></div>
+  <div class="box"><h2>Money</h2><div class="fun" id="fun"></div><div id="funnote"></div><div class="prog" id="program"></div><div class="prog" id="jobsBox" hidden><h2>Videos</h2><div style="overflow-x:auto"><table id="jobs"></table></div></div></div>
+ </div>
+ <section class="box" id="ideasBox" hidden><h2 id="ideasH">Today's ideas</h2><div class="ideas" id="ideas"></div></section>
+ <div class="foot">Yellow = your turn. Blue = the robot is working. Red = something is broken, and the fix is right under it. Money numbers only come from your real exports; nothing is made up.</div>
+</main>
 <script>
-const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let API=false, S=null;
-const AGENTS=[["researcher","Researcher","research"],["script-writer","Writer","script"],["video-maker","Video maker","video"],["reviewer","Reviewer","review"],["publisher","Publisher","publish"],["analyst","Analyst","track"]];
-const fmt=(v,kind)=>v==null?null:kind==="usd"?"$"+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):kind==="pct"?(v*100).toFixed(v<.01?2:1)+"%":Math.round(v).toLocaleString();
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const href=u=>/^https:\/\//.test(u||"")?esc(u):"#";
+let REAL=null,S=null;
 function ago(t){if(!t)return"";const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
-function bot(){return `<svg width="44" height="44" viewBox="0 0 44 44"><rect class="bf" x="9" y="12" width="26" height="22" rx="7"/><rect class="bf" x="20.5" y="5" width="3" height="7" rx="1.5"/><circle class="eye" cx="17" cy="22" r="3"/><circle class="eye" cx="27" cy="22" r="3"/><rect class="eye" x="16" y="28" width="12" height="2.5" rx="1.2"/></svg>`}
-function needs(j){
- if(j.status==="failed")return["failed",`Failed at ${j.stage}`, j.stage==="publish"?"Approve again to retry the upload.":"The pipeline reruns this stage; see the log."];
- if(j.stage==="research"&&j.status==="awaiting")return["you","Pick a topic","Pick one of the candidates below."];
- if(j.stage==="review"&&j.status==="awaiting")return["you","Watch and approve","Watch the video, check the #ad disclosure and link, then Approve or Reject."];
- if(j.status==="approved")return["","Uploading","The publisher posts it with the disclosure and your link."];
- if(j.status==="rejected")return["idle","Rejected","Nothing goes out."];
- if(j.stage==="track")return["idle","Live, tracking sales","Import exports to update the funnel."];
- return["",`${j.stage}: ${j.status}`,"Working on it."];
+const btns=l=>(l||[]).map(([t,u])=>`<a class="b" href="${href(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
+
+function renderNext(){
+ const n=S.next||{},broken=/fail/i.test(n.title||"");
+ const cls=broken?"fail":n.who==="you"?"you":"";
+ const lab=n.who==="you"?"Your turn":"The robot is on it";
+ const more=n.left>1?` · ${n.left-1} more setup item${n.left>2?"s":""} after this`:"";
+ $("#next").className="next "+cls;
+ $("#next").innerHTML=`<div class="big">${esc(n.step)}</div><div class="lab">DO THIS NEXT · step ${esc(n.step)} of 7 · ${lab}${more}</div>
+ <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
 }
-function renderCur(){
- const j=(S.jobs||[]).find(j=>!["rejected"].includes(j.status)&&!(j.stage==="track"&&j.status==="done"));
- if(!j){$("#cur").innerHTML=`<div class="cur idle"><div class="curtop"><b>No video in progress</b></div><div class="next">The daily run researches topics at 8:00 AM Toronto time. ${API?'<button class="b" onclick="act(\'new\')">Start research now</button>':""}</div></div>`;return}
- const [cls,title,next]=needs(j), si=S.stages.indexOf(j.stage);
- const pills=S.stages.map((s,i)=>`<div class="pill ${i<si||(i===si&&j.status==="done")?"done":i===si?(j.status==="failed"?"bad":"now"):""}">${i+1} ${s}</div>`).join("");
- const btns=API&&j.stage==="review"&&j.status==="awaiting"?`<div class="row2"><button class="b go" onclick="act('approve','${j.id}')">Approve</button><button class="b no" onclick="act('reject','${j.id}')">Reject</button></div>`:
-  API&&j.stage==="publish"&&j.status==="failed"?`<div class="row2"><button class="b go" onclick="act('approve','${j.id}')">Approve again</button></div>`:"";
- const vid=j.outputs&&j.outputs.youtube_url?` · <a href="${esc(j.outputs.youtube_url)}">on YouTube</a>`:"";
- $("#cur").innerHTML=`<div class="cur ${cls}"><div class="curtop"><b>${esc(j.id)} · ${esc(j.topic||"topic not picked yet")}</b><small>updated ${ago(j.timestamps&&j.timestamps.updated)}${vid}</small></div>
- <div class="steps">${pills}</div><div class="next">${esc(title)}<div class="det">${esc(next)}</div></div>${j.last_log?`<div class="${j.status==="failed"?"err":"det mut"}">${esc(j.last_log)}</div>`:""}${btns}</div>`;
- document.querySelectorAll(".ag").forEach(a=>a.classList.toggle("on",a.dataset.stage===j.stage&&["running","queued"].includes(j.status)));
+function renderFlow(){
+ const c=S.current, setupOk=!(S.checks||[]).some(x=>x.state==="fail");
+ $("#flow").innerHTML=(S.flow||[]).map((f,i)=>{
+  let st="";
+  if(i===0) st=setupOk?"done":"here you";
+  else if(setupOk&&c){ if(i<c.step) st="done"; else if(i===c.step) st="here "+(c.state==="fail"?"fail":c.state==="you"?"you":""); }
+  else if(setupOk&&i===1) st="here";
+  const tag=st.startsWith("here")?`<span class="tag">${st.includes("fail")?"BROKEN":st.includes("you")?"YOU ARE HERE":"WORKING"}</span>`:"";
+  return `<div class="st ${st}">${tag}<div class="n">${st==="done"?"✓":i}</div><b>${esc(f.name)}</b><span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":"Robot"}</span><p>${esc(f.what)}</p></div>`}).join("");
 }
-function renderFunnel(){
- const m=S.metrics||{};
- const T=[["Views","views","n",null],["Link clicks","clicks","n",["click_rate","of views"]],["Sign-ups","signups","n",["signup_rate","of clicks"]],["Paying customers","customers","n",["paid_rate","of sign-ups"]],
-  ["Commission (USD)","commission_usd","usd",["earnings_per_click_usd","per click","usd"]]];
- let h=T.map(([n,k,kind,r])=>{const v=fmt(m[k],kind);const rr=r&&m[r[0]]!=null?`<div class="arrow">${fmt(m[r[0]],r[2]||"pct")} ${r[1]}</div>`:r?`<div class="arrow">— ${r[1]}</div>`:"";
-  return `<div class="tile ${v==null?"none":k==="commission_usd"?"ok":"ac"}"><div class="name">${n}</div><div class="word">${v??"no data yet"}</div>${rr}</div>`}).join("");
- h+=`<div class="tile ${m.commission_cad==null?"none":"ok"}"><div class="name">Commission (CAD)</div><div class="word">${m.commission_cad==null?"no data yet":"$"+m.commission_cad.toFixed(2)}</div><div class="arrow">${m.usd_to_cad?"at "+m.usd_to_cad+" ("+esc(m.usd_to_cad_date)+")":"set templates/money.json"}</div></div>`;
- $("#funnel").innerHTML=h;
- $("#fsrc").textContent=m.sources&&m.sources.length?"from "+m.sources.join(", "):"no exports imported yet";
+function renderChecks(){
+ const order={fail:0,warn:1,ok:2};
+ const C=S.checks||[],bad=C.filter(c=>c.state==="fail").length,ok=C.filter(c=>c.state==="ok").length;
+ $("#cksum").textContent=bad?`${bad} thing${bad>1?"s":""} to do before the first video. ${ok} of ${C.length} done.`:`All required setup is done. ${ok} of ${C.length} green.`;
+ const todo=C.filter(c=>c.state!=="ok").sort((a,b)=>order[a.state]-order[b.state]),done=C.filter(c=>c.state==="ok");
+ const first=(S.next||{}).step===0?(S.next||{}).title:null;
+ $("#checks").innerHTML=todo.map(c=>c.name===first?`<div class="ck fail"><span class="dot"></span><div><b>${esc(c.name)}</b><div class="s">${esc(c.says)} The steps are in the yellow box at the top.</div></div></div>`:`<div class="ck ${c.state}"><span class="dot"></span><div><b>${esc(c.name)}</b>${c.required?"":' <span class="s">(optional)</span>'}<div class="s">${esc(c.says)}</div></div>
+ <div class="f">${esc(c.fix)}</div><div class="l">${(c.links||[]).map(([t,u])=>`<a href="${href(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div></div>`).join("")
+  +(done.length?`<div class="greens">${done.map(c=>`<span title="${esc(c.says)}">✓ ${esc(c.name)}</span>`).join("")}</div>`:"");
 }
-function renderCands(){
- const c=S.candidates, waiting=(S.jobs||[]).find(j=>j.stage==="research"&&j.status==="awaiting");
- if(!c){$("#cands").innerHTML=`<h2>Topic candidates</h2><div class="meta">None yet. The researcher writes data/research/&lt;date&gt;/candidates.json using Last 30 Days.</div>`;return}
- const rows=(c.candidates||[]).map((x,i)=>{const dis=!API||!waiting||x.rejected||c.sample;
-  return `<div class="cand"><div class="t"><b>${i+1}. ${esc(x.title)}</b>${x.recommended?'<span class="rec">RECOMMENDED</span>':""} <span class="tag ${esc(x.intent)}">${esc(x.intent||"")}</span> <span class="tag">${esc(x.format||"")}</span>
-  <span class="why">${esc(x.why||"")}${x.score!=null?" · score "+x.score:""}</span></div><button class="b" ${dis?"disabled":""} onclick="act('pick','${waiting?waiting.id:""}',${i})">Pick</button></div>`}).join("");
- $("#cands").innerHTML=`<h2>Topic candidates · ${esc(c.date)}${c.sample?' <span class="tag">SAMPLE</span>':""}</h2><div class="meta">${waiting?"Waiting for your pick for "+esc(waiting.id):"No video is waiting for a pick."}</div><div class="cands">${rows}</div>`;
+function renderMoney(){
+ const m=S.metrics||{},fmt=v=>v==null?"—":Math.round(v).toLocaleString();
+ const pct=v=>(v*100).toFixed(v<.01?2:1)+"%";
+ const rows=[["Views",m.views,""],["Link clicks",m.clicks,m.click_rate!=null?pct(m.click_rate)+" of viewers clicked":""],["Sign-ups",m.signups,m.signup_rate!=null?pct(m.signup_rate)+" of clickers signed up":""],["Paying customers",m.customers,m.paid_rate!=null?pct(m.paid_rate)+" of sign-ups paid":""]];
+ const top=Math.max(1,...rows.map(r=>r[1]||0));
+ let h=rows.map(([k,v,r])=>`<div class="fr"><span class="k">${k}</span><div class="bar"><span style="width:${v?Math.max(3,Math.sqrt(v/top)*100):0}%"></span></div><span class="v">${fmt(v)}</span>${r?`<span class="r">${esc(r)}</span>`:""}</div>`).join("");
+ const usd=m.commission_usd,cad=m.commission_cad;
+ h+=`<div class="fr money"><span class="k">Money earned</span><div class="bar"><span style="width:${usd?100:0}%"></span></div><span class="v">${usd==null?"—":cad!=null?"$"+cad.toFixed(2)+" CAD":"$"+usd.toFixed(2)+" USD"}</span>${usd!=null?`<span class="r">${cad!=null?"$"+usd.toFixed(2)+" USD from PartnerStack":"exchange rate missing"}${m.earnings_per_click_usd!=null?" · $"+m.earnings_per_click_usd.toFixed(2)+" per click":""}</span>`:""}</div>`;
+ $("#fun").innerHTML=h;
+ $("#funnote").innerHTML=m.sources&&m.sources.length?"":`<div class="empty">No numbers yet. They appear after your first video is live and you upload the weekly exports (see the checklist).</div>`;
+ const p=S.program||{},offers=p.offers||[];
+ $("#program").innerHTML=`<h2>What we sell</h2>${offers.map(o=>`<p><strong>${esc(o.name)}</strong> · ${esc(o.role)}: ${esc(o.commission)}</p>`).join("")}
+ <details><summary>Why these, and the backups</summary><ul>${((p.chosen||{}).why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+ <p style="font-size:14px;color:#c3c8d6">Backups: ${(p.runners_up||[]).map(r=>esc(r.name)).join(", ")}. Terms checked ${esc(p.checked_on)}.</p></details>`;
+ const n=p.niche||{};
+ $("#niche").innerHTML=n.name?`Niche: <b>${esc(n.name)}</b> · ${esc(n.audience||"")}`:"";
+}
+function renderIdeas(){
+ const c=S.candidates;$("#ideasBox").hidden=!c;if(!c)return;
+ $("#ideasH").textContent=`Ideas for ${c.date}`;
+ $("#ideas").innerHTML=(c.candidates||[]).map((x,i)=>`<div class="idea ${x.recommended?"rec":""} ${x.rejected?"no":""}"><span class="num">${i+1}</span><div><b>${esc(x.title)}</b>${x.recommended?'<span class="pill">ROBOT SUGGESTS</span>':""}${x.offer?`<span class="pill o">${esc(x.offer)}</span>`:""}<span class="w">${esc(x.why||"")}${x.rejected?" · skipped: "+esc(x.rejected_reason||"breaks a rule"):""}</span></div></div>`).join("");
 }
 function renderJobs(){
- const r=(S.jobs||[]).map(j=>`<tr><td>${esc(j.id)}</td><td>${esc(j.topic||"")}</td><td>${esc(j.stage)} / ${esc(j.status)}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
- $("#jobs").innerHTML=`<h2>Videos</h2>${r?`<table><tr><th>Job</th><th>Topic</th><th>Stage</th><th>Updated</th></tr>${r}</table>`:'<div class="meta">No videos yet.</div>'}`;
+ const J=S.jobs||[];$("#jobsBox").hidden=!J.length;
+ const name=i=>((S.flow||[])[i]||{}).name||"";
+ $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?"⚠ ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
 }
-function renderProgram(){
- const p=S.program||{},c=p.chosen||{};
- $("#prog").textContent=c.name||"no program";
- const stale=p.age_days!=null&&p.age_days>30;
- $("#program").innerHTML=`<h2>Program: ${esc(c.name)} <span class="tag ${stale?"":"buyer"}">checked ${esc(p.checked_on)}${stale?" · re-check":""}</span></h2>
- <div class="det"><b>${esc(c.commission)}</b> · ${esc(c.network)} · cookie: ${esc(c.cookie)}</div><div class="det mut">Payout: ${esc(c.payout)}</div>
- <ul>${(c.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
- <div class="det mut" style="margin-top:8px">Next best: ${(p.runners_up||[]).map(r=>esc(r.name)).join(", ")}</div>`;
-}
-function renderTools(){
- $("#tools").innerHTML=Object.entries(S.skills||{}).map(([k,v])=>`<div class="tile ${v.installed?"ok":"warn"}"><div class="name">Skill</div><div class="word" style="font-size:18px">${esc(v.label)}</div><div class="det">${v.installed?"installed":"run tools/install-skills.sh"}</div></div>`).join("");
-}
-function render(){
- const jobs=S.jobs||[], f=jobs.find(j=>j.status==="failed"), you=jobs.find(j=>j.status==="awaiting");
- const b=$("#banner");
- b.className="banner "+(f?"fail":you?"warn":"ok");
- b.innerHTML=f?`<b>${esc(f.id)} failed at ${esc(f.stage)}</b><span>${esc(f.last_log)}</span>`:you?`<b>Your turn: ${you.stage==="research"?"pick a topic":"approve a video"}</b><span>${esc(you.id)} is waiting for you.</span>`:`<b>All good</b><span>Nothing needs you right now.</span>`;
- $("#snap").textContent="snapshot "+ago(S.generated);
- renderCur();renderFunnel();renderCands();renderJobs();renderProgram();renderTools();
-}
-function toast(t,bad){const e=$("#toast");e.textContent=t;e.style.background=bad?"#d63638":"#1f9d55";e.style.display="block";setTimeout(()=>e.style.display="none",3500)}
-async function act(kind,id,idx){
- try{const r=await fetch("/api/"+kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,index:idx})});
-  const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);toast(j.message||"Done");load()}catch(e){toast(String(e.message||e),true)}
-}
+function render(){$("#snap").textContent="updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
+function show(ex){S=ex?window.__EXAMPLE__:REAL;document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
 async function load(){
- try{S=await (await fetch("status.json?t="+Date.now())).json();render()}catch(e){$("#banner").innerHTML="<b>No status.json yet</b><span>Run python pipeline/status_build.py</span>"}
+ if(window.__STATUS__){REAL=window.__STATUS__;return show(false)}
+ try{REAL=await (await fetch("status.json?t="+Date.now())).json();if(!document.body.classList.contains("example"))show(false)}
+ catch(e){$("#next").innerHTML='<div class="big">!</div><div class="t">No status yet</div><div class="why">Run: python pipeline/status_build.py</div>'}
 }
-$("#crew").innerHTML=AGENTS.map(([id,n,st])=>`<div class="ag" data-stage="${st}">${bot()}${n}</div>`).join("");
-fetch("/api/ping").then(r=>{API=r.ok}).catch(()=>{}).finally(load);
-setInterval(load,30000);
+$("#exb").addEventListener("click",()=>show(true));$("#exb2").addEventListener("click",()=>show(false));
+load();if(!window.__STATUS__)setInterval(load,60000);
+}
 </script>
 </body></html>

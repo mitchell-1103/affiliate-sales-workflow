@@ -5,9 +5,10 @@
 2. **Secrets** (repo Settings > Secrets and variables > Actions):
    - CLAUDE_CODE_OAUTH_TOKEN (same as the Shorts repo; `claude setup-token`)
    - AFFILIATE_LINK (your PartnerStack link)
+   - AFFILIATE_LINK_DATACAMP (optional, later: DataCamp second offer)
    - ELEVENLABS_API_KEY (optional: narration from the API; without it the video-maker leaves the voice for you)
    - SCRAPECREATORS_API_KEY (optional: TikTok, Instagram, YouTube in Last 30 Days; Reddit, HN, GitHub work free)
 3. **Pages**: Settings > Pages > Source: GitHub Actions. Run "Status page" once.
-4. **YouTube upload**: reuse the Shorts repo's Google project and `publish.py` setup (dashboard/README.md there) for a second channel, or post by hand at first.
+4. <a id="youtube"></a>**YouTube upload** (5 steps, once): in Google Cloud Console make a project, enable "YouTube Data API v3", set up the OAuth consent screen (External, add yourself as test user), create a Desktop OAuth client and save it as client_secret.json here, then run `pip install -r pipeline/requirements-publish.txt` and `python pipeline/publish.py --auth`. Save the contents of token-youtube.json as the secret YOUTUBE_TOKEN_JSON. (Same steps as the Shorts repo; you can reuse that Google project.)
 5. **Platform toggles**: YouTube "Includes paid promotion", TikTok "Branded content", Instagram "Paid partnership".
 6. **Weekly**: export PartnerStack report and YouTube Studio CSV into data/imports/ (partnerstack-YYYY-MM-DD.csv, youtube-YYYY-MM-DD.csv).
