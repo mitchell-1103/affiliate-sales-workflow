@@ -15,6 +15,8 @@ python pipeline/funnel.py               # after dropping exports into data/impor
 python -m pytest pipeline/tests -q
 ```
 
+Live dashboard: https://mitchell-1103.github.io/affiliate-sales-workflow/ (refreshes every 30 min and after every run).
+
 Dashboard: the same dark status page as the Shorts channel: current video with step pills, the sales funnel
 (views -> clicks -> sign-ups -> paying customers -> commission in USD and CAD), the agent crew, topic candidates with
 Pick, the video list, the program card and skill status. It is also built by .github/workflows/status.yml for GitHub Pages (read-only).
