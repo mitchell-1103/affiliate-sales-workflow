@@ -105,6 +105,9 @@ jobs:
         if: startsWith(steps.cmd.outputs.out, 'Picked')
         run: |
           set -o pipefail
+          # A pasted key often carries a space or line break; drop them. Then say (without showing it) whether it looks right.
+          CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')"; export CLAUDE_CODE_OAUTH_TOKEN
+          case "$CLAUDE_CODE_OAUTH_TOKEN" in sk-ant-oat01-*) echo "Robot key looks right (${#CLAUDE_CODE_OAUTH_TOKEN} characters)";; "") echo "Robot key is empty";; *) echo "Robot key does not start with sk-ant-oat01- (it should be the output of claude setup-token)";; esac
           npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
           npx -y hyperframes@0.10.46 browser ensure
           claude -p "Unattended GitHub Actions run; nobody can answer. Mitch picked the topic for $JOB (data/$JOB/topic.json). Follow CLAUDE.md and, in order, the script-writer, video-maker and reviewer agents in .claude/agents. Run everything in the foreground. Update the job record at every stage. Never set approved or rejected, never publish, never print secrets." \
