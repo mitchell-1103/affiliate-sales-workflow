@@ -3,7 +3,7 @@
   "topic": "Clone your own voice from 10 seconds of audio",
   "program": "elevenlabs",
   "stage": "script",
-  "status": "running",
+  "status": "failed",
   "inputs": {
     "candidate": {
       "date": "2026-12-18",
@@ -63,10 +63,16 @@
       "stage": "script",
       "status": "running",
       "msg": "build started"
+    },
+    {
+      "at": "2026-12-18T19:26:27Z",
+      "stage": "script",
+      "status": "failed",
+      "msg": "build failed: https://github.com/mitchell-1103/affiliate-sales-workflow/actions/runs/50371194656"
     }
   ],
   "timestamps": {
     "created": "2026-12-18T15:17:23Z",
-    "updated": "2026-12-18T19:25:58Z"
+    "updated": "2026-12-18T19:26:27Z"
   }
 }
