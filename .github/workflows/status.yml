@@ -1,11 +1,13 @@
 # The read-only status page on GitHub Pages. One-time setup: Settings > Pages > Source: GitHub Actions.
 name: Status page
 on:
-  schedule: [{ cron: "7,37 * * * *" }]
+  schedule: [{ cron: "3,13,23,33,43,53 * * * *" }]   # every 10 min (free on a public repo, no Claude tokens)
+  issue_comment: { types: [created] }   # right after you pick or approve
   workflow_dispatch:
   push: { branches: [main] }
   workflow_run: { workflows: ["Daily affiliate"], types: [completed] }
 permissions: { contents: read, pages: write, id-token: write }
+# the page also starts this run itself right after a button tap (needs your token with Actions: Read and write)
 concurrency: { group: status-pages, cancel-in-progress: true }
 jobs:
   status:

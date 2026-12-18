@@ -51,6 +51,11 @@ a.b:first-child{background:var(--ok);color:#05200f}a:focus-visible,button:focus-
 .idea{cursor:pointer;text-decoration:none;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;width:100%}.idea:hover b{text-decoration:underline}
 .idea .go{margin-left:auto;flex:none;font-size:13px;font-weight:750;color:#9fc4ff;align-self:center;white-space:nowrap}
 button.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--ok);color:#05200f;font:inherit;font-weight:750;font-size:15px;cursor:pointer}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}#modal.on{display:flex}
+#modal .box{max-width:480px;width:100%;background:#1a1f2e;border:1px solid #34406a}#modal h3{margin:0 0 8px}#modal p,#modal ol{color:#c3c8d6;font-size:14.5px}#modal ol{padding-left:20px}#modal a{color:#9fc4ff}
+#modal input{width:100%;padding:10px;border-radius:10px;border:1px solid #34406a;background:#0f1320;color:var(--tx);font-size:16px;margin:4px 0 6px}#modal .err{color:#ffb4b4;font-size:13.5px;min-height:1.2em}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}button.b.no{background:#3a3f4f;color:#fff}button.b.red{background:var(--fail);color:#fff}
+#keychip.on{color:var(--ok);border-color:#1f6b3d}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:92vw}
 .st .tag{position:absolute;top:-10px;right:10px;font-size:11px;font-weight:850;border-radius:6px;padding:1px 8px;background:var(--robot);color:#fff}
 .st.you .tag{background:var(--you);color:#2a2100}.st.fail .tag{background:var(--fail)}
@@ -99,7 +104,7 @@ section{margin-bottom:16px}
 </style></head>
 <body>
 <main>
- <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <span class="chip" id="snap">loading…</span></div></div>
+ <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span class="chip" id="snap">loading…</span></div></div>
  <div class="niche" id="niche"></div>
  <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
  <div id="next" class="next"><div class="big">…</div><div class="t">Loading</div></div>
@@ -114,12 +119,14 @@ section{margin-bottom:16px}
  <div class="foot">Yellow = your turn. Blue = the robot is working. Red = something is broken, and the fix is right under it. Money numbers only come from your real exports; nothing is made up.</div>
 </main>
 <div id="toast" role="status"></div>
+<div id="modal"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const href=u=>/^https:\/\//.test(u||"")?esc(u):"#";
 let REAL=null,S=null,SEL=null;
+function confirmTap(el,msg,fn){if(el.dataset.arm){delete el.dataset.arm;fn();return}const old=el.textContent;el.dataset.arm=1;el.textContent=msg;setTimeout(()=>{if(el.dataset.arm){delete el.dataset.arm;el.textContent=old}},4000)}
 const ISS=()=>(S.current&&S.current.issue_url)||(S.repo?S.repo+"/issues":"");
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",4000)}
 async function copyOpen(text){try{await navigator.clipboard.writeText(text);toast(`Copied "${text}". Paste it as a comment on the issue that just opened.`)}catch(e){toast(`Reply "${text}" on the issue that just opened.`)}}
@@ -133,8 +140,11 @@ function renderNext(){
  const more=n.left>1?` · ${n.left-1} more setup item${n.left>2?"s":""} after this`:"";
  $("#next").className="next "+cls;
  $("#next").innerHTML=`<div class="big">${esc(n.step)}</div><div class="lab">DO THIS NEXT · step ${esc(n.step)} of 7 · ${lab}${more}</div>
- <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.step===5?`<div class="btns"><a class="b" id="apr" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch first</a></div>`:n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
+ <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.step===5&&n.who==="you"?(tok()?`<div class="btns"><a class="b" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch the video</a><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`:`<div class="btns"><a class="b" id="apr" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch first</a></div>`):n.step===1&&!S.current&&tok()?`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`:n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
  const apr=$("#apr");if(apr)apr.onclick=()=>copyOpen("approve");
+ const a2=$("#apr2");if(a2)a2.onclick=()=>confirmTap(a2,"Tap again to approve",()=>say("approve"));
+ const rj=$("#rej");if(rj)rj.onclick=()=>confirmTap(rj,"Tap again to reject",()=>say("reject"));
+ const sn=$("#startnow");if(sn)sn.onclick=startNow;
 }
 function renderFlow(){
  const c=S.current, setupOk=!(S.checks||[]).some(x=>x.state==="fail");
@@ -185,17 +195,98 @@ function renderJobs(){
  const name=i=>((S.flow||[])[i]||{}).name||"";
  $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?"⚠ ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
 }
-function render(){if(SEL==null||!render.done)SEL=(S.next||{}).step??0;render.done=true;$("#snap").textContent="updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
-function show(ex){render.done=false;S=ex?window.__EXAMPLE__:REAL;document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
+function render(){if(!render.user)SEL=(S.next||{}).step??0;$("#snap").textContent=S.live&&S.live.at?"live · checked "+ago(S.live.at):"updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
+function show(ex){render.user=false;S=ex?window.__EXAMPLE__:(typeof applyLive==="function"?applyLive(REAL):REAL);document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
 async function load(){
  if(window.__STATUS__){REAL=window.__STATUS__;return show(false)}
- try{REAL=await (await fetch("status.json?t="+Date.now())).json();if(!document.body.classList.contains("example"))show(false)}
+ try{const first=!REAL;REAL=await (await fetch("status.json?t="+Date.now())).json();if(first)show(false);else if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}}
  catch(e){$("#next").innerHTML='<div class="big">!</div><div class="t">No status yet</div><div class="why">Run: python pipeline/status_build.py</div>'}
 }
 $("#exb").addEventListener("click",()=>show(true));
-$("#flow").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;SEL=+b.dataset.i;renderFlow()});
-$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||!b.href)return;copyOpen("pick "+b.dataset.pick)});$("#exb2").addEventListener("click",()=>show(false));
-load();if(!window.__STATUS__)setInterval(load,60000);
+$("#flow").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;SEL=+b.dataset.i;render.user=true;renderFlow()});
+$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||!b.href)return;if(tok()&&S.current&&S.current.step===2){e.preventDefault();const g=b.querySelector(".go");confirmTap(g,"Tap again to pick #"+b.dataset.pick,()=>say("pick "+b.dataset.pick));return}copyOpen("pick "+b.dataset.pick)});$("#exb2").addEventListener("click",()=>show(false));
+// ---------- Live layer (GitHub Pages only): your token lives only in this browser; no Claude tokens are used ----------
+const OWNER="mitchell-1103",REPO="mitchell-1103/affiliate-sales-workflow",API="https://api.github.com/repos/"+REPO,KEY="aff_gh_token";
+const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const LIVE={secrets:null,comments:[],runs:[],at:null,err:null};
+const SECRET_OF={claude:"CLAUDE_CODE_OAUTH_TOKEN",youtube:"YOUTUBE_TOKEN_JSON",voice:"ELEVENLABS_API_KEY",datacamp:"AFFILIATE_LINK_DATACAMP",join:"AFFILIATE_LINK"};
+const hdr=()=>tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
+async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
+ if(r.status===401){try{localStorage.removeItem(KEY)}catch(e){}keyChip();throw new Error("Your token stopped working. Tap Buttons to connect a new one.")}return r}
+function cmdOf(body){const t=String(body||"").trim().toLowerCase();const m=t.match(/^pick\s+(\d{1,2})\b/);return m?{kind:"pick",n:+m[1]}:/^approve\b/.test(t)?{kind:"approve"}:/^reject\b/.test(t)?{kind:"reject"}:null}
+function applyLive(base){
+ if(!base)return base;const s=JSON.parse(JSON.stringify(base));
+ if(LIVE.secrets)for(const c of s.checks||[]){const n=SECRET_OF[c.id];if(n&&LIVE.secrets.has(n)&&c.state!=="ok"){c.ok=true;c.state="ok";c.says="Saved. (Seen live just now.)"}}
+ const bad=(s.checks||[]).filter(c=>c.state==="fail");
+ const cur=s.current,run=LIVE.runs.find(r=>r.status!=="completed");
+ const sent=cur?LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000).map(c=>cmdOf(c.body)).filter(Boolean).pop():null;
+ s.live={sent,run,at:LIVE.at};
+ if(bad.length){const c=bad[0];s.next={step:0,who:"you",title:c.name,why:c.says,fix:c.fix,links:c.links,left:bad.length};return s}
+ if(sent&&cur&&((sent.kind==="pick"&&cur.step===2)||(sent.kind!=="pick"&&cur.step===5))){
+  const to=sent.kind==="pick"?3:sent.kind==="approve"?6:5;
+  s.next={step:to,who:"robot",title:sent.kind==="pick"?`Got it: idea #${sent.n}. The robot is writing and making the video…`:sent.kind==="approve"?"Approved. The robot is posting it…":"Rejected. Nothing goes out.",
+   why:run?"The robot run is going right now.":"The robot run starts within a minute.",fix:"",links:run?[["Watch the robot work",run.html_url]]:[]};
+  if(sent.kind!=="reject"){cur.step=to;cur.state="now"}return s}
+ if(s.next&&s.next.step===0){const st=cur?cur.step:1;const issue=(cur&&cur.issue_url)||s.repo+"/issues";
+  s.next=!cur?{step:1,who:"robot",title:"Wait for the 8 AM ideas",why:"Nothing is in progress.",fix:"",links:[]}:
+   cur.state==="fail"?{step:st,who:"you",title:`${(s.flow[st]||{}).name} failed`,why:"See the error in the run.",fix:"",links:[["See the error",s.repo+"/actions"]]}:
+   st===2?{step:2,who:"you",title:"Pick an idea",why:"Ideas are ready below. Tap the one you like.",fix:"",links:[["Open the issue",issue]]}:
+   st===5?{step:5,who:"you",title:"Watch and approve",why:"The video is ready and passed the checks.",fix:"",links:[["Open the issue",issue]]}:
+   {step:st,who:"robot",title:(s.flow[st]||{}).name+"…",why:"The robot is working. Nothing to do.",fix:"",links:[]}}
+ if(run&&s.next&&s.next.who==="robot"&&!(s.next.links||[]).length)s.next.links=[["Watch the robot work",run.html_url]];
+ return s;
+}
+async function poll(){
+ if(window.__STATUS__||document.hidden||document.body.classList.contains("example"))return;
+ try{
+  const jobs=[gh("/actions/workflows/daily-affiliate.yml/runs?per_page=5").then(r=>r.ok?r.json():{workflow_runs:[]}).then(j=>LIVE.runs=j.workflow_runs||[])];
+  const num=REAL&&REAL.current&&REAL.current.issue_url&&REAL.current.issue_url.split("/").pop();
+  if(num)jobs.push(gh(`/issues/${num}/comments?per_page=100`).then(r=>r.ok?r.json():[]).then(j=>LIVE.comments=Array.isArray(j)?j:[]));
+  if(tok())jobs.push(gh("/actions/secrets?per_page=100").then(r=>r.ok?r.json():null).then(j=>{if(j)LIVE.secrets=new Set((j.secrets||[]).map(x=>x.name))}));
+  await Promise.all(jobs);LIVE.at=new Date().toISOString();LIVE.err=null;
+ }catch(e){LIVE.err=e.message}
+ if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}
+}
+async function rebuild(){try{await gh("/actions/workflows/status.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})}catch(e){}}
+async function say(text){
+ const num=REAL&&REAL.current&&REAL.current.issue_url&&REAL.current.issue_url.split("/").pop();
+ if(!tok()){copyOpen(text);return false}
+ if(!num){toast("No open issue for this video.");return false}
+ try{const r=await gh(`/issues/${num}/comments`,{method:"POST",body:JSON.stringify({body:text})});
+  if(!r.ok){toast(`Not sent: GitHub said ${r.status}. Your token needs Issues: Read and write.`);return false}
+  LIVE.comments.push(await r.json());toast(`Sent "${text}". The robot starts within a minute.`);S=applyLive(REAL);render();rebuild();setTimeout(poll,15000);return true}
+ catch(e){toast(e.message);return false}
+}
+async function startNow(){
+ if(!tok())return;
+ try{const r=await gh("/actions/workflows/daily-affiliate.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
+  toast(r.status===204?"Started. New ideas in about 10 minutes.":`Not started: GitHub said ${r.status}. Your token needs Actions: Read and write.`);if(r.status===204)setTimeout(poll,10000)}catch(e){toast(e.message)}
+}
+function keyChip(){const k=$("#keychip");if(!k)return;k.hidden=!!window.__STATUS__;k.textContent=tok()?"Buttons: on":"Buttons: off · turn on";k.classList.toggle("on",!!tok())}
+function connectPanel(){
+ const on=!!tok(),m=$("#modal");
+ m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh">${on?"Buttons are on":"Turn on the buttons"}</h3>
+ ${on?`<p>A GitHub token is saved in this browser only. Your taps post the comments for you, and the page checks GitHub every 20 seconds.</p><div class="row2"><button class="b" id="kclose">Close</button><button class="b no" id="kdis">Disconnect</button></div>`:
+ `<p>One time, about 2 minutes. After this, Pick, Approve and Reject post the comment for you, and finished setup steps disappear within 20 seconds. The token stays in this browser only.</p>
+ <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub: new fine-grained token</a> (or edit your Shorts page token and add this repo).</li>
+ <li>Name: "Affiliate dashboard". Expiration: 90 days.</li>
+ <li>Repository access: <b>Only select repositories</b> → <b>affiliate-sales-workflow</b>.</li>
+ <li>Permissions: <b>Issues: Read and write</b>, <b>Actions: Read and write</b>, <b>Secrets: Read-only</b> (it only sees secret names, never values).</li>
+ <li>Generate, copy, paste here:</li></ol>
+ <input id="ktok" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><div class="err" id="kerr"></div>
+ <div class="row2"><button class="b" id="ksave">Save token</button><button class="b no" id="kclose">Cancel</button></div>`}</div>`;
+ m.classList.add("on");$("#kclose").onclick=()=>m.classList.remove("on");
+ if(on)$("#kdis").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}m.classList.remove("on");keyChip();LIVE.secrets=null;S=applyLive(REAL);render();toast("Disconnected. Token removed from this browser.")};
+ else $("#ksave").onclick=async()=>{const t=$("#ktok").value.trim(),err=$("#kerr");err.textContent="Checking…";
+  try{const u=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t}});if(!u.ok)throw new Error("GitHub rejected this token ("+u.status+").");
+   const who=(await u.json()).login;if(who.toLowerCase()!==OWNER)throw new Error(`This token is for ${who}, not ${OWNER}.`);
+   const r=await fetch(API+"/issues?per_page=1",{headers:{Authorization:"Bearer "+t}});if(!r.ok)throw new Error("It can't read this repo's issues. Pick this repo and Issues: Read and write.");
+   try{localStorage.setItem(KEY,t)}catch(e){throw new Error("This browser blocks saving it.")}
+   m.classList.remove("on");keyChip();toast("Buttons are on.");poll()}catch(e){err.textContent=e.message}};
+}
+$("#keychip").addEventListener("click",connectPanel);keyChip();
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.classList.remove("on")});
+load().then(poll);if(!window.__STATUS__){setInterval(load,60000);setInterval(poll,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();poll()}})}
 }
 </script>
 </body></html>
