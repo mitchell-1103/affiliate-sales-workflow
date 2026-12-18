@@ -1,0 +1,197 @@
+{
+  "job": "aff-0001",
+  "candidates": [
+    {
+      "title": "Clone your own voice from 10 seconds of audio",
+      "offer": "elevenlabs",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Eleven v4 needs only 10 s of audio to clone a voice; show it live with Mitch's own voice.",
+      "evidence": [
+        "https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/"
+      ],
+      "score": 8.2,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 9,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "recommended": true,
+      "rejected": false
+    },
+    {
+      "title": "Hear me speak Japanese (I don't)",
+      "offer": "elevenlabs",
+      "format": "A05",
+      "intent": "reach",
+      "why": "v4 made its biggest quality jump in Japanese; a dubbing reveal is a strong stranger-test hook.",
+      "evidence": [
+        "https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/"
+      ],
+      "score": 7.7,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 6,
+        "demo_ability": 10,
+        "originality": 7
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "Real voice or AI? Most people guess wrong",
+      "offer": "elevenlabs",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Guess-the-voice drives comments; the v4 expression tags make the AI read sound human.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.8,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 5,
+        "demo_ability": 10,
+        "originality": 5
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "The free AI voice plan: what you really get",
+      "offer": "elevenlabs",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Free plan is 2,500 credits a month with no commercial license; people ask if paid is worth it.",
+      "evidence": [
+        "https://devopscube.com/elevenlabs-review/"
+      ],
+      "score": 7.2,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 7,
+        "originality": 6
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "Turn your class notes into an audiobook",
+      "offer": "elevenlabs",
+      "format": "A03",
+      "intent": "consideration",
+      "why": "Study use case for students: paste notes, get audio to listen on the bus.",
+      "evidence": [
+        "https://devopscube.com/elevenlabs-review/"
+      ],
+      "score": 7.0,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 8,
+        "originality": 7
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "Same script: robot voice vs ElevenLabs v4",
+      "offer": "elevenlabs",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Before/after shows the product in 3 seconds; v4 adds stacked emotion tags.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 7.0,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 10,
+        "originality": 4
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "Change your voice into anyone's (legally)",
+      "offer": "elevenlabs",
+      "format": "A04",
+      "intent": "reach",
+      "why": "Voice Changer v2 launched Dec 14 for everyone; show your voice turned into a library voice.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/14"
+      ],
+      "score": 7.7,
+      "score_parts": {
+        "trend": 9,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "5 things one AI voice tool can do",
+      "offer": "elevenlabs",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "List format: audiobook, dubbing, voice changer, sound effects, narration.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "score": 5.9,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 4
+      },
+      "recommended": false,
+      "rejected": false
+    },
+    {
+      "title": "Make a celebrity say anything",
+      "offer": "elevenlabs",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Popular search, but cloning a real person breaks our rules.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "score": 6.0,
+      "score_parts": {
+        "trend": 9,
+        "buyer_intent": 3,
+        "demo_ability": 8,
+        "originality": 3
+      },
+      "recommended": false,
+      "rejected": true,
+      "rejected_reason": "clones a real person's voice"
+    },
+    {
+      "title": "I learned Python for 30 days with AI: honest result",
+      "offer": "datacamp",
+      "format": "A06",
+      "intent": "consideration",
+      "why": "Learn-AI series for the DataCamp offer; waits until DataCamp approves the link.",
+      "evidence": [
+        "https://www.datacamp.com/affiliates"
+      ],
+      "score": 6.1,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 5,
+        "originality": 6
+      },
+      "recommended": false,
+      "rejected": true,
+      "rejected_reason": "DataCamp link not approved yet"
+    }
+  ]
+}
