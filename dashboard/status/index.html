@@ -44,6 +44,14 @@ a.b:first-child{background:var(--ok);color:#05200f}a:focus-visible,button:focus-
 .st.here{border:2px solid var(--robot);background:#12182a}.st.here .n{background:var(--robot);color:#fff}
 .st.here.you{border-color:var(--you);background:#221d08}.st.here.you .n{background:var(--you);color:#2a2100}
 .st.here.fail{border-color:var(--fail);background:#2a1216}.st.here.fail .n{background:var(--fail);color:#fff}
+.st{cursor:pointer;font:inherit;color:inherit;text-align:left}.st:hover{border-color:#4b5676}.st.sel{outline:2px solid #fff;outline-offset:2px}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:-8px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.detail b{font-size:16px}.detail p{margin:2px 0 0;color:#d5dae6}.detail .l{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}}
+.idea{cursor:pointer;text-decoration:none;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;width:100%}.idea:hover b{text-decoration:underline}
+.idea .go{margin-left:auto;flex:none;font-size:13px;font-weight:750;color:#9fc4ff;align-self:center;white-space:nowrap}
+button.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--ok);color:#05200f;font:inherit;font-weight:750;font-size:15px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:92vw}
 .st .tag{position:absolute;top:-10px;right:10px;font-size:11px;font-weight:850;border-radius:6px;padding:1px 8px;background:var(--robot);color:#fff}
 .st.you .tag{background:var(--you);color:#2a2100}.st.fail .tag{background:var(--fail)}
 
@@ -95,8 +103,9 @@ section{margin-bottom:16px}
  <div class="niche" id="niche"></div>
  <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
  <div id="next" class="next"><div class="big">…</div><div class="t">Loading</div></div>
- <h2>The 8 steps</h2>
+ <h2>The 8 steps <span class="chip">tap a step to see what happens</span></h2>
  <div class="flow" id="flow"></div>
+ <div class="detail" id="detail"></div>
  <div class="cols">
   <div class="box"><h2>Setup checklist</h2><div class="sum" id="cksum"></div><div id="checks"></div></div>
   <div class="box"><h2>Money</h2><div class="fun" id="fun"></div><div id="funnote"></div><div class="prog" id="program"></div><div class="prog" id="jobsBox" hidden><h2>Videos</h2><div style="overflow-x:auto"><table id="jobs"></table></div></div></div>
@@ -104,12 +113,16 @@ section{margin-bottom:16px}
  <section class="box" id="ideasBox" hidden><h2 id="ideasH">Today's ideas</h2><div class="ideas" id="ideas"></div></section>
  <div class="foot">Yellow = your turn. Blue = the robot is working. Red = something is broken, and the fix is right under it. Money numbers only come from your real exports; nothing is made up.</div>
 </main>
+<div id="toast" role="status"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const href=u=>/^https:\/\//.test(u||"")?esc(u):"#";
-let REAL=null,S=null;
+let REAL=null,S=null,SEL=null;
+const ISS=()=>(S.current&&S.current.issue_url)||(S.repo?S.repo+"/issues":"");
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",4000)}
+async function copyOpen(text){try{await navigator.clipboard.writeText(text);toast(`Copied "${text}". Paste it as a comment on the issue that just opened.`)}catch(e){toast(`Reply "${text}" on the issue that just opened.`)}}
 function ago(t){if(!t)return"";const m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
 const btns=l=>(l||[]).map(([t,u])=>`<a class="b" href="${href(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
 
@@ -120,7 +133,8 @@ function renderNext(){
  const more=n.left>1?` · ${n.left-1} more setup item${n.left>2?"s":""} after this`:"";
  $("#next").className="next "+cls;
  $("#next").innerHTML=`<div class="big">${esc(n.step)}</div><div class="lab">DO THIS NEXT · step ${esc(n.step)} of 7 · ${lab}${more}</div>
- <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
+ <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.step===5?`<div class="btns"><a class="b" id="apr" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch first</a></div>`:n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
+ const apr=$("#apr");if(apr)apr.onclick=()=>copyOpen("approve");
 }
 function renderFlow(){
  const c=S.current, setupOk=!(S.checks||[]).some(x=>x.state==="fail");
@@ -130,7 +144,9 @@ function renderFlow(){
   else if(setupOk&&c){ if(i<c.step) st="done"; else if(i===c.step) st="here "+(c.state==="fail"?"fail":c.state==="you"?"you":""); }
   else if(setupOk&&i===1) st="here";
   const tag=st.startsWith("here")?`<span class="tag">${st.includes("fail")?"BROKEN":st.includes("you")?"YOU ARE HERE":"WORKING"}</span>`:"";
-  return `<div class="st ${st}">${tag}<div class="n">${st==="done"?"✓":i}</div><b>${esc(f.name)}</b><span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":"Robot"}</span><p>${esc(f.what)}</p></div>`}).join("");
+  return `<button class="st ${st} ${i===SEL?"sel":""}" data-i="${i}" aria-pressed="${i===SEL}">${tag}<div class="n">${st==="done"?"✓":i}</div><b>${esc(f.name)}</b><span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":"Robot"}</span><p>${esc(f.what)}</p></button>`}).join("");
+ const f=(S.flow||[])[SEL]||{};
+ $("#detail").innerHTML=`<div><b>Step ${SEL}: ${esc(f.name)}</b> <span class="who ${f.who==="you"?"you":""}">${f.who==="you"?"You":"Robot"}</span><p>${esc(f.detail||f.what)}</p></div><div class="l">${btns(f.links)}</div>`;
 }
 function renderChecks(){
  const order={fail:0,warn:1,ok:2};
@@ -162,21 +178,23 @@ function renderMoney(){
 function renderIdeas(){
  const c=S.candidates;$("#ideasBox").hidden=!c;if(!c)return;
  $("#ideasH").textContent=`Ideas for ${c.date}`;
- $("#ideas").innerHTML=(c.candidates||[]).map((x,i)=>`<div class="idea ${x.recommended?"rec":""} ${x.rejected?"no":""}"><span class="num">${i+1}</span><div><b>${esc(x.title)}</b>${x.recommended?'<span class="pill">ROBOT SUGGESTS</span>':""}${x.offer?`<span class="pill o">${esc(x.offer)}</span>`:""}<span class="w">${esc(x.why||"")}${x.rejected?" · skipped: "+esc(x.rejected_reason||"breaks a rule"):""}</span></div></div>`).join("");
+ $("#ideas").innerHTML=(c.candidates||[]).map((x,i)=>`<a class="idea ${x.recommended?"rec":""} ${x.rejected?"no":""}" data-pick="${i+1}" ${x.rejected?"":`href="${href(ISS())}" target="_blank" rel="noopener"`}><span class="num">${i+1}</span><div><b>${esc(x.title)}</b>${x.recommended?'<span class="pill">ROBOT SUGGESTS</span>':""}${x.offer?`<span class="pill o">${esc(x.offer)}</span>`:""}<span class="w">${esc(x.why||"")}${x.rejected?" · skipped: "+esc(x.rejected_reason||"breaks a rule"):""}</span></div>${x.rejected?"":'<span class="go">Pick this</span>'}</a>`).join("");
 }
 function renderJobs(){
  const J=S.jobs||[];$("#jobsBox").hidden=!J.length;
  const name=i=>((S.flow||[])[i]||{}).name||"";
  $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?"⚠ ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
 }
-function render(){$("#snap").textContent="updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
-function show(ex){S=ex?window.__EXAMPLE__:REAL;document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
+function render(){if(SEL==null||!render.done)SEL=(S.next||{}).step??0;render.done=true;$("#snap").textContent="updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
+function show(ex){render.done=false;S=ex?window.__EXAMPLE__:REAL;document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
 async function load(){
  if(window.__STATUS__){REAL=window.__STATUS__;return show(false)}
  try{REAL=await (await fetch("status.json?t="+Date.now())).json();if(!document.body.classList.contains("example"))show(false)}
  catch(e){$("#next").innerHTML='<div class="big">!</div><div class="t">No status yet</div><div class="why">Run: python pipeline/status_build.py</div>'}
 }
-$("#exb").addEventListener("click",()=>show(true));$("#exb2").addEventListener("click",()=>show(false));
+$("#exb").addEventListener("click",()=>show(true));
+$("#flow").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;SEL=+b.dataset.i;renderFlow()});
+$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||!b.href)return;copyOpen("pick "+b.dataset.pick)});$("#exb2").addEventListener("click",()=>show(false));
 load();if(!window.__STATUS__)setInterval(load,60000);
 }
 </script>

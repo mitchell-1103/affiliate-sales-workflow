@@ -20,14 +20,30 @@ GH = f"https://github.com/{REPO}"
 
 # The 8 steps of the process, in plain words. who: "you" or "robot".
 FLOW = [
-    {"key": "setup", "name": "Get ready", "who": "you", "what": "One-time setup: join the program and save your link."},
-    {"key": "ideas", "name": "Find ideas", "who": "robot", "what": "Every morning at 8 AM it finds 10 video ideas people care about."},
-    {"key": "pick", "name": "Pick an idea", "who": "you", "what": "You choose the idea you like best."},
-    {"key": "write", "name": "Write", "who": "robot", "what": "It writes the script, with the #ad note and no fake promises."},
-    {"key": "make", "name": "Make the video", "who": "robot", "what": "It makes the voice and the video, then checks it."},
-    {"key": "approve", "name": "Watch & approve", "who": "you", "what": "You watch it. Approve to post, or reject."},
-    {"key": "post", "name": "Post", "who": "robot", "what": "It posts to YouTube with your link and the paid-promotion box ticked."},
-    {"key": "sales", "name": "Count sales", "who": "robot", "what": "It counts views, clicks, sign-ups and money earned."},
+    {"key": "setup", "name": "Get ready", "who": "you", "what": "One-time setup: join the program and save your link.",
+     "detail": "You do this once. Follow the red items in the Setup checklist from top to bottom; each has its own buttons.",
+     "links": [["Repo settings: secrets", f"{GH}/settings/secrets/actions"], ["Setup guide", f"{GH}/blob/main/docs/setup.md"]]},
+    {"key": "ideas", "name": "Find ideas", "who": "robot", "what": "Every morning at 8 AM it finds 10 video ideas people care about.",
+     "detail": "The robot searches what people talked about in the last 30 days (Reddit, YouTube, TikTok and more), scores 10 ideas and opens a GitHub issue with the list.",
+     "links": [["See the robot's runs", f"{GH}/actions/workflows/daily-affiliate.yml"], ["Start one now", f"{GH}/actions/workflows/daily-affiliate.yml"]]},
+    {"key": "pick", "name": "Pick an idea", "who": "you", "what": "You choose the idea you like best.",
+     "detail": "Open the issue and reply pick 3 (any number). Or tap an idea below: it copies the reply for you.",
+     "links": [["Open issues", f"{GH}/issues"]]},
+    {"key": "write", "name": "Write", "who": "robot", "what": "It writes the script, with the #ad note and no fake promises.",
+     "detail": "The robot writes the hook, scenes, title and description. A checker blocks it if the #ad line is missing, a number has no source, or it promises money.",
+     "links": [["Scripts folder", f"{GH}/tree/main/scripts"], ["The rules it follows", f"{GH}/blob/main/CLAUDE.md"]]},
+    {"key": "make", "name": "Make the video", "who": "robot", "what": "It makes the voice and the video, then checks it.",
+     "detail": "ElevenLabs makes the voice, HyperFrames turns the scenes into a 1080x1920 video, and a reviewer robot checks every frame.",
+     "links": [["See the run and video file", f"{GH}/actions/workflows/daily-affiliate.yml"]]},
+    {"key": "approve", "name": "Watch & approve", "who": "you", "what": "You watch it. Approve to post, or reject.",
+     "detail": "The issue gets a comment with the video. Watch it, then reply approve (or reject). Nothing is ever posted without your approve.",
+     "links": [["Open issues", f"{GH}/issues"]]},
+    {"key": "post", "name": "Post", "who": "robot", "what": "It posts to YouTube with your link and the paid-promotion box ticked.",
+     "detail": "The robot uploads to YouTube with the #ad line first, your link, and YouTube's paid-promotion box ticked. TikTok and Instagram: post the same file yourself and put the link-in-bio page in your profile.",
+     "links": [["YouTube Studio", "https://studio.youtube.com/"], ["Link-in-bio page", f"{GH}/blob/main/dashboard/status/links.html"]]},
+    {"key": "sales", "name": "Count sales", "who": "robot", "what": "It counts views, clicks, sign-ups and money earned.",
+     "detail": "Once a week, download the PartnerStack report and the YouTube Studio export and upload them. The Money box then fills in by itself.",
+     "links": [["PartnerStack", "https://dash.partnerstack.com/"], ["YouTube Studio", "https://studio.youtube.com/"], ["Upload exports", f"{GH}/upload/main/data/imports"]]},
 ]
 
 
