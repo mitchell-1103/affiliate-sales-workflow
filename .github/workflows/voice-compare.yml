@@ -1,0 +1,64 @@
+# One-off (Mitch, 2026-12-18): render one stock-Shorts sample twice, with the Shorts channel's current
+# voice and with this channel's ElevenLabs George voice, so Mitch can compare them. Runs only on pushes to
+# the Claude working branch. The videos are encrypted for the Claude session before they are saved, so
+# nothing unpublished is readable in this public repo; Claude shows them to Mitch in the project thread.
+name: Voice comparison (Shorts sample)
+on:
+  push:
+    branches: [claude/project-thread-43506l]
+    paths: [tools/voice-compare/run.txt]
+permissions: { contents: write }
+concurrency: { group: voice-compare, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      JOB: job-0009
+      TQDM_DISABLE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: mitchell-1103/short-form-content-creation-repository, path: shorts }
+      - uses: actions/checkout@v4
+        with: { repository: mitchell-1103/short-form-content-creation-repository, ref: pipeline-state, path: state }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Render both versions
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          mkdir -p out
+          exec > >(tee -a out/log.txt) 2>&1
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig >/dev/null
+          cd shorts
+          pip install -q -r pipeline/requirements.txt
+          pip install -q -r pipeline/requirements-voice.txt || echo "Chatterbox not installed"
+          python -m playwright install --with-deps chromium >/dev/null
+          python pipeline/narrate.py --download-models | tail -n 3
+          mkdir -p jobs scripts data/$JOB assets/$JOB
+          cp ../state/jobs/$JOB.json jobs/; cp ../state/scripts/$JOB.json scripts/; cp ../state/data/$JOB/topic.json data/$JOB/
+          echo "[]" > assets/$JOB/sources.json   # the old build's cards and music are not kept: the editor remakes them
+          echo "=== A: current Shorts voice (Chatterbox af_heart, the voice this video went out with)"
+          python pipeline/narrate.py --job $JOB --voice af_heart 2>&1 | tail -n 20
+          python pipeline/editor.py --job $JOB 2>&1 | tail -n 30
+          cp output/$JOB.mp4 ../out/A-current-voice.mp4
+          cp assets/$JOB/narration.json ../out/A-narration.json
+          echo "=== B: ElevenLabs George, speed 1.08, 0.2 s between lines"
+          rm -f assets/$JOB/narration.* output/$JOB.mp4
+          python ../tools/voice-compare/eleven_narration.py --shorts . --job $JOB
+          python pipeline/editor.py --job $JOB 2>&1 | tail -n 30
+          cp output/$JOB.mp4 ../out/B-george-1.08.mp4
+          cp assets/$JOB/narration.json ../out/B-narration.json
+      - name: Encrypt for the Claude session and save
+        if: always()
+        run: |
+          mkdir -p out voice-compare-out
+          K=$(openssl rand -hex 32)
+          for f in out/*; do openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$K" -in "$f" -out "voice-compare-out/$(basename "$f").enc"; done
+          printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey tools/voice-compare/claude-session-pub.pem -out voice-compare-out/key.bin
+          git config user.name "github-actions[bot]"; git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add voice-compare-out
+          git commit -qm "Voice comparison output (encrypted) [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
