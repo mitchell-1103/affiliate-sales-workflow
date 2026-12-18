@@ -199,7 +199,7 @@ function renderNext(){
  const n=S.next||{},broken=/fail|problem|broken|fix the/i.test(n.title||"")&&n.who==="you";
  const cls=broken?"fail":n.who==="you"?"you":"";
  const botId=n.bot||STEP_BOT[n.step];
- const av=n.who==="you"?person(true):bot(botId,S.busy||S.live&&S.live.active?"on":"");
+ const av=n.who==="you"?person(true):bot(botId,S.busy||S.live&&S.live.active?"on":n.idle?"sleep":"");
  const who=n.who==="you"?(broken?"Needs you: something stopped":"Your turn"):`${(BOTS[botId]||BOTS.helper).name} robot · nothing for you to do`;
  const cmd=n.step===6?"approve":"retry";
  const showRetry=tok()&&!S.busy&&(n.retry||(n.who==="you"&&S.current&&S.current.state==="fail"&&[1,3,4,5,6].includes(S.current.step)));
@@ -210,7 +210,7 @@ function renderNext(){
  if(n.step===5&&n.who==="you")act=tok()?`<div class="btns"><button class="b" id="watch" style="background:#2f6feb;color:#fff">Watch the video</button><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`
    :`<div class="btns"><a class="b" id="apr" href="${watch}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${watch}" target="_blank" rel="noopener">Watch first</a></div>`;
  else if(showRetry)act=`<div class="btns"><button class="b" id="retry" data-cmd="${cmd}">${cmd==="approve"?"Approve again":"Try again"}</button>${btns(n.links)}</div>`;
- else if(n.step===1&&!S.current&&tok()&&!S.busy)act=`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`;
+ else if(n.idle&&tok()&&!S.busy)act=`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`;
  else if(n.links&&n.links.length)act=`<div class="btns">${btns(n.links)}</div>`;
  const ytNote=n.step===5&&n.who==="you"&&yt&&yt.state!=="ok"?`<div class="note">Heads-up: posting also needs YouTube connected. <a href="${href((yt.links[0]||[])[1])}" target="_blank" rel="noopener">Connect YouTube</a> before or after you approve.</div>`:"";
  $("#next").className="next "+cls;
@@ -321,7 +321,7 @@ function nextOf(s,cur,j){const R=s.repo,issue=cur.issue_url||R+"/issues";
   return{step:cur.step,who:"you",title:cur.step===6?"Posting failed":`${(s.flow[cur.step]||{}).name} failed`,why:why||"The robot stopped with an error.",fix:cur.step===6?"Open the error to see what YouTube said. When it's fixed, tap Approve again.":"Tap Try again. If it fails twice in a row, open the error and send it to Claude.",links:[["See the error",run],["Open the issue",issue]]}}
  if(cur.step===2)return{step:2,who:"you",title:"Pick an idea",why:"Ideas are ready below.",fix:"Tap Pick this on an idea below (or reply pick N on the issue).",links:[["Open the issue",issue]]};
  if(cur.step===5){const rid=(j.outputs||{}).build_run_id;return{step:5,who:"you",title:"Watch and approve",why:`The video for ${cur.id} is ready and passed the checks.`,fix:`Tap Watch the video, download ${cur.id}-video under Artifacts (sign in to GitHub) and watch it. Then Approve or Reject.`,links:[["Watch the video",rid?`${R}/actions/runs/${rid}#artifacts`:issue],["Open the issue",issue]]}}
- if(cur.state==="done")return{step:cur.step,who:"robot",title:cur.step===5?"Rejected. Nothing was posted.":"Done",why:"The next ideas arrive at 8 AM.",fix:"",links:[]};
+ if(cur.state==="done")return{step:cur.step,who:"robot",bot:"scout",idle:true,title:cur.step===5?"Rejected. Nothing was posted.":"Done",why:"The Scout robot finds new ideas every morning at 8 AM. Want them sooner? Tap Get ideas now.",fix:"",links:[]};
  const b=BOTS[STEP_BOT[cur.step]]||BOTS.helper;return{step:cur.step,who:"robot",title:(s.flow[cur.step]||{}).name+"…",why:`The ${b.name} robot ${b.job} for ${cur.id}. This page updates by itself.`,fix:"",links:[]}}
 const runCmd=r=>{const t=(r.display_title||"").toLowerCase();return /·\s*approve/.test(t)?"approve":/·\s*reject/.test(t)?"reject":/·\s*(pick|retry)/.test(t)?"build":r.event==="issue_comment"?"other":"research"};
 function applyLive(base){
@@ -336,8 +336,13 @@ function applyLive(base){
   const row=(s.jobs||[]).find(x=>x.id===J.id);if(row){row.step=st;row.status=J.status;row.topic=J.topic||row.topic;row.timestamps=J.timestamps}}
  s.live={active,at:LIVE.at,crew:LIVE.crew};
  if(bad.length){const c=bad[0];s.next={step:0,who:"you",title:c.name,why:c.says,fix:c.fix,links:c.links,left:bad.length};return s}
+ const ip=pend();
+ if(ip&&ip.kind==="ideas"){const r=runs.find(r=>runCmd(r)==="research"&&Date.parse(r.created_at)>=ip.at-30000);
+  if(r&&r.status==="completed"||!r&&Date.now()-ip.at>3*60000){setPend(null);[20,60].forEach(t=>setTimeout(load,t*1000))}
+  else if(!r){s.busy={since:ip.at};s.next={step:1,who:"robot",bot:"scout",title:"Starting the Scout robot…",why:"GitHub is starting it. This usually takes under a minute.",fix:"",links:[]};return s}}
  // A tap you made (here or as a comment anywhere) counts as "in progress" until the job moves on or the run stops.
  let p=pend();
+ if(p&&p.kind==="ideas")p=null;
  if(p&&(!cur||p.job!==cur.id||p.sig!==sig(cur)||Date.now()-p.at>90*60000)){setPend(null);p=null}
  if(!p&&cur){const c=LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000&&cmdOf(c.body)).pop();
   if(c)p={...cmdOf(c.body),at:Date.parse(c.created_at),job:cur.id,sig:sig(cur)}}
@@ -361,7 +366,7 @@ function applyLive(base){
  if(failedCrew&&cur&&cur.state!=="fail"&&Date.now()-Date.parse(LIVE.crew.run.updated_at)<30*60000){const st=LIVE.crew.steps.find(x=>x.conclusion==="failure");
   if(st&&runCmd(LIVE.crew.run)==="research"){s.next={step:1,who:"you",bot:"scout",title:"The Scout robot stopped",why:"Today's ideas weren't made. Nothing else changed.",fix:"Tap Get ideas now to try again. If it stops twice in a row, open the exact error and send it to Claude.",links:[["Open the exact error",st.url]]};s.next.retryIdeas=true;return s}}
  if(s.next&&s.next.step===0){const st=cur?cur.step:1;
-  s.next=!cur?{step:1,who:"robot",bot:"scout",title:"Wait for the 8 AM ideas",why:"Nothing is in progress. The Scout robot finds 10 new ideas every morning at 8 AM.",fix:"",links:[]}:nextOf(s,cur,{logs:[],outputs:{}})}
+  s.next=!cur?{step:1,who:"robot",bot:"scout",idle:true,title:"Wait for the 8 AM ideas",why:"Nothing is in progress. The Scout robot finds 10 new ideas every morning at 8 AM.",fix:"",links:[]}:nextOf(s,cur,{logs:[],outputs:{}})}
  return s;
 }
 async function crewOf(run){
@@ -436,8 +441,12 @@ async function unzipFirst(b){
 }
 async function startNow(){
  if(!tok())return;
+ if(say.busy||(S&&S.busy)||(LIVE.runs||[]).some(r=>runCmd(r)==="research"&&r.status!=="completed")){toast("The Scout robot is already finding ideas.");return}
+ say.busy=true;render();
  try{const r=await gh("/actions/workflows/daily-affiliate.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
-  toast(r.status===204?"Started. The Scout robot is finding ideas (about 10 minutes).":`Not started: GitHub said ${r.status}. Your token needs Actions: Read and write.`);if(r.status===204){say.busy=true;render();setTimeout(()=>{say.busy=false;poll()},5000)}}catch(e){toast(e.message)}
+  if(r.status===204){setPend({kind:"ideas",at:Date.now()});toast("Started. The Scout robot is finding ideas (a few minutes).")}
+  else toast(`Not started: GitHub said ${r.status}. Your token needs Actions: Read and write.`)}catch(e){toast(e.message)}
+ finally{say.busy=false;S=applyLive(REAL);render();setTimeout(poll,4000)}
 }
 function keyChip(){const k=$("#keychip");if(!k)return;k.hidden=!!window.__STATUS__;const warn=tok()&&LIVE.secErr;k.textContent=!tok()?"Buttons: off · turn on":warn?"Buttons: on · can't see secrets":"Buttons: on";k.classList.toggle("on",!!tok()&&!warn);k.classList.toggle("warn",!!warn)}
 function connectPanel(){

@@ -158,7 +158,7 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
         return {"step": 0, "who": "you", "title": c["name"], "why": c["says"], "fix": c["fix"], "links": c["links"],
                 "left": len(bad)}
     if not job:
-        return {"step": 1, "who": "robot", "title": "Wait for the 8 AM ideas", "why": "Nothing is in progress. New ideas arrive every morning at 8 AM Toronto time.",
+        return {"step": 1, "who": "robot", "idle": True, "title": "Wait for the 8 AM ideas", "why": "Nothing is in progress. New ideas arrive every morning at 8 AM Toronto time.",
                 "fix": "Want them now? Press Run workflow.", "links": [["Start now", f"{GH}/actions/workflows/daily-affiliate.yml"]]}
     step, state = step_of(job)
     issue = job.get("outputs", {}).get("issue_url") or f"{GH}/issues"
@@ -182,6 +182,9 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
         return {"step": step, "who": "you", "title": f"{FLOW[step]['name']} failed", "why": why or "The robot stopped with an error.",
                 "fix": "Tap Try again. If it fails twice in a row, open the error and send it to Claude.",
                 "links": [["See the error", run], ["Open the issue", issue]]}
+    if state == "done":
+        return {"step": step, "who": "robot", "bot": "scout", "title": "Rejected. Nothing was posted." if step == 5 else "Done",
+                "why": "The Scout robot finds new ideas every morning at 8 AM. Want them sooner? Tap Get ideas now.", "fix": "", "links": [], "idle": True}
     if step == 2:
         rec = next((i + 1 for i, c in enumerate((cands or {}).get("candidates", [])) if c.get("recommended")), None)
         return {"step": 2, "who": "you", "title": "Pick an idea", "why": f"{job['id']} has 10 ideas ready" + (f"; the robot suggests #{rec}." if rec else "."),

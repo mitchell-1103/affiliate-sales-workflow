@@ -55,9 +55,13 @@ jobs:
         with: { node-version: "22" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      - name: Check nobody else is finding ideas
+        run: python tools/research_guard.py || echo "SKIP=1" >> $GITHUB_ENV
       - name: Get the tools ready
+        if: env.SKIP != '1'
         run: tools/robot-ready.sh
       - name: Find ideas
+        if: env.SKIP != '1'
         run: |
           set -o pipefail
           JOB=$(python -c "import sys; sys.path.insert(0,'.'); from pipeline import jobrecord as J; j=J.create(); J.set_status(j,'research','running','finding ideas'); J.save(j); print(j['id'])")
@@ -67,6 +71,7 @@ jobs:
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
           ls data/research/*/candidates.json >/dev/null 2>&1 || { echo "The idea finder finished without saving a list of ideas." > /tmp/why; exit 1; }
       - name: Open the pick issue
+        if: env.SKIP != '1'
         run: |
           BODY=$(python - <<'PY'
           import json,glob
