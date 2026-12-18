@@ -43,7 +43,7 @@ FLOW = [
      "links": [["YouTube Studio", "https://studio.youtube.com/"], ["Link-in-bio page", f"{GH}/blob/main/dashboard/status/links.html"]]},
     {"key": "sales", "name": "Count sales", "who": "robot", "what": "It counts views, clicks, sign-ups and money earned.",
      "detail": "Once a week, download the PartnerStack report and the YouTube Studio export and upload them. The Money box then fills in by itself.",
-     "links": [["PartnerStack", "https://dash.partnerstack.com/"], ["YouTube Studio", "https://studio.youtube.com/"], ["Upload exports", f"{GH}/upload/main/data/imports"]]},
+     "links": [["PartnerStack", "https://dash.partnerstack.com/home?intent=login"], ["YouTube Studio", "https://studio.youtube.com/"], ["Upload exports", f"{GH}/upload/main/data/imports"]]},
 ]
 
 
@@ -100,11 +100,14 @@ def checks(root: Path, metrics: dict | None, program: dict, jobs: list[dict]) ->
     lock = _read(root / "skills-lock.json") or {"skills": {}}
     posted = any(j.get("outputs", {}).get("youtube_url") for j in jobs)
     yt = (root / "token-youtube.json").exists() or _has("YOUTUBE_TOKEN_JSON")
+    from pipeline.links import link
+    el, dc = link("elevenlabs", root), link("datacamp", root)
+    ps = "https://dash.partnerstack.com/home?intent=login"
     out = [
-        {"id": "join", "name": "Join ElevenLabs affiliates", "required": True, "ok": _has("AFFILIATE_LINK"),
-         "says": "Your affiliate link is saved." if _has("AFFILIATE_LINK") else "No affiliate link saved yet, so videos can't earn money.",
+        {"id": "join", "name": "Join ElevenLabs affiliates", "required": True, "ok": el.startswith("https://"),
+         "says": f"Your referral link is in every video: {el}" if el.startswith("https://") else "No affiliate link saved yet, so videos can't earn money.",
          "fix": "1. Apply (free). 2. When accepted, copy your link from PartnerStack. 3. Save it as the secret AFFILIATE_LINK.",
-         "links": [["Apply to ElevenLabs", "https://elevenlabs.io/affiliate"], ["Open PartnerStack", "https://dash.partnerstack.com/"],
+         "links": [["Apply to ElevenLabs", "https://elevenlabs.io/affiliate"], ["Open PartnerStack", ps],
                    ["Save the secret", f"{secrets}/new"]]},
         {"id": "claude", "name": "Robot key", "required": True, "ok": _has("CLAUDE_CODE_OAUTH_TOKEN"),
          "says": "The robot can run." if _has("CLAUDE_CODE_OAUTH_TOKEN") else "The robot has no key, so the 8 AM run can't start.",
@@ -131,8 +134,8 @@ def checks(root: Path, metrics: dict | None, program: dict, jobs: list[dict]) ->
          "fix": "Free account > Profile > API keys > Create. Save it as ELEVENLABS_API_KEY.",
          "links": [["Get a key", "https://elevenlabs.io/app/settings/api-keys"], ["Save the secret", f"{secrets}/new"]]},
     ]
-    out.append({"id": "datacamp", "name": "DataCamp affiliates (second offer)", "required": False, "ok": _has("AFFILIATE_LINK_DATACAMP"),
-                "says": "DataCamp link saved; learn-AI videos can earn too." if _has("AFFILIATE_LINK_DATACAMP") else "Optional now: apply after your first 10 videos so DataCamp sees a real channel.",
+    out.append({"id": "datacamp", "name": "DataCamp affiliates (second offer)", "required": False, "ok": dc.startswith("https://"),
+                "says": "DataCamp link saved; learn-AI videos can earn too." if dc.startswith("https://") else "Optional now: apply after your first 10 videos so DataCamp sees a real channel.",
                 "fix": "Apply on DataCamp's affiliate page (paid through Impact), then save the link as AFFILIATE_LINK_DATACAMP.",
                 "links": [["Apply to DataCamp", "https://www.datacamp.com/affiliates"], ["Save the secret", f"{secrets}/new"]]})
     has_sales = bool(metrics and metrics.get("sources"))
@@ -140,7 +143,7 @@ def checks(root: Path, metrics: dict | None, program: dict, jobs: list[dict]) ->
                 "says": ("Imported from " + ", ".join(metrics["sources"])) if has_sales else
                 ("Waiting for your first video." if not posted else "Videos are live but no sales numbers are imported."),
                 "fix": "Once a week: download the PartnerStack report and the YouTube Studio export, upload them to data/imports/.",
-                "links": [["PartnerStack report", "https://dash.partnerstack.com/"], ["YouTube Studio", "https://studio.youtube.com/"],
+                "links": [["PartnerStack report", ps], ["YouTube Studio", "https://studio.youtube.com/"],
                           ["Upload here", f"{GH}/upload/main/data/imports"]]})
     for c in out:
         c["state"] = "ok" if c["ok"] else ("fail" if c["required"] else "warn")
@@ -179,7 +182,8 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
 
 def links_page(root: Path, jobs: list[dict], out_dir: Path) -> None:
     disc = _read(root / "templates" / "disclosure.json") or {}
-    link = os.environ.get("AFFILIATE_LINK", "").strip()
+    from pipeline.links import link as _link
+    link = _link("elevenlabs", root)
     vids = [j for j in jobs if j.get("outputs", {}).get("youtube_url")][:12]
     btn = (f'<a class="b" href="{html.escape(link)}">Try ElevenLabs free</a>' if link.startswith("https://")
            else "<p>Link coming soon.</p>")

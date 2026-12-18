@@ -61,8 +61,8 @@ def publish(job_id: str, dry_run: bool = False, root: Path = ROOT) -> dict:
     res = compliance.check(script)
     if not res["ok"]:
         raise ValueError("compliance failed: " + "; ".join(res["errors"]))
-    env = "AFFILIATE_LINK_DATACAMP" if script.get("offer") == "datacamp" else "AFFILIATE_LINK"
-    body = build_body(script, os.environ.get(env, ""), os.environ.get("YOUTUBE_PRIVACY", "public"))
+    from pipeline.links import link
+    body = build_body(script, link(script.get("offer") or "elevenlabs", root), os.environ.get("YOUTUBE_PRIVACY", "public"))
     video = root / "output" / f"{job_id}.mp4"
     if dry_run:
         return {"dry_run": True, "body": body, "video_exists": video.exists()}

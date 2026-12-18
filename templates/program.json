@@ -31,7 +31,8 @@
       "Open to creators with no follower minimum stated, unlike HeyGen (5K followers) or Notion and Canva (closed to new affiliates).",
       "Pays Canadians through PartnerStack (direct deposit to a Canadian bank, or PayPal).",
       "Low entry price, so viewers try it on impulse; a free tier lets them test first."
-    ]
+    ],
+    "partnerstack_dashboard": "https://dash.partnerstack.com/home?intent=login"
   },
   "runners_up": [
     {
@@ -89,14 +90,17 @@
       "name": "ElevenLabs",
       "role": "main offer, tool videos (about 5 of 7)",
       "commission": "22% of every payment for 12 months",
-      "link_env": "AFFILIATE_LINK"
+      "link_env": "AFFILIATE_LINK",
+      "link": "https://try.elevenlabs.io/i9jw4murn2xe",
+      "link_note": "Mitch's referral link (public, it goes in every description). The AFFILIATE_LINK secret overrides it if set."
     },
     {
       "id": "datacamp",
       "name": "DataCamp",
       "role": "second offer, learn-AI videos (about 2 of 7), add once approved",
       "commission": "7.5-25% of a first-year plan or 15-80% of a first month",
-      "link_env": "AFFILIATE_LINK_DATACAMP"
+      "link_env": "AFFILIATE_LINK_DATACAMP",
+      "link": null
     }
   ]
 }
