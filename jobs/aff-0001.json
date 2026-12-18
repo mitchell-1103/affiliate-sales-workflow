@@ -3,7 +3,7 @@
   "topic": "Clone your own voice from 10 seconds of audio",
   "program": "elevenlabs",
   "stage": "script",
-  "status": "failed",
+  "status": "running",
   "inputs": {
     "candidate": {
       "date": "2026-12-18",
@@ -12,7 +12,7 @@
   },
   "outputs": {
     "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/1",
-    "build_run_id": "50371194656"
+    "build_run_id": "50408890821"
   },
   "checks": {},
   "logs": [
@@ -69,10 +69,22 @@
       "stage": "script",
       "status": "failed",
       "msg": "The robot key saved in GitHub is not a Claude key (it does not start with sk-ant-oat01-). Run: https://github.com/mitchell-1103/affiliate-sales-workflow/actions/runs/50371194656"
+    },
+    {
+      "at": "2026-12-18T23:16:57Z",
+      "stage": "script",
+      "status": "queued",
+      "msg": "Mitch asked to retry the build"
+    },
+    {
+      "at": "2026-12-18T23:16:57Z",
+      "stage": "script",
+      "status": "running",
+      "msg": "build started"
     }
   ],
   "timestamps": {
     "created": "2026-12-18T15:17:23Z",
-    "updated": "2026-12-18T19:26:27Z"
+    "updated": "2026-12-18T23:16:57Z"
   }
 }
