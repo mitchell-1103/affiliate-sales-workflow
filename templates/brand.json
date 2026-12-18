@@ -2,10 +2,37 @@
   "_note": "Same canvas and safe zones as the Shorts channel (Mitch, 2026-12-15). Colours are this channel's own.",
   "width": 1080,
   "height": 1920,
-  "safe_zone_px": {"top": 250, "bottom": 538, "left": 65, "right": 151},
-  "colors": {"ground": "#0b0d12", "card": "#151922", "ink": "#eef0f6", "muted": "#8b93a7", "accent": "#7c5cff", "accent2": "#2ecc71"},
-  "fonts": {"display": "Montserrat, Inter, system-ui, sans-serif", "body": "Inter, system-ui, sans-serif"},
+  "safe_zone_px": {
+    "top": 250,
+    "bottom": 538,
+    "left": 65,
+    "right": 151
+  },
+  "colors": {
+    "ground": "#0b0d12",
+    "card": "#151922",
+    "ink": "#eef0f6",
+    "muted": "#8b93a7",
+    "accent": "#7c5cff",
+    "accent2": "#2ecc71"
+  },
+  "fonts": {
+    "display": "Montserrat, Inter, system-ui, sans-serif",
+    "body": "Inter, system-ui, sans-serif"
+  },
   "scene_min_seconds": 1.5,
   "scene_max_seconds": 4,
-  "video_seconds": {"min": 20, "max": 45}
+  "video_seconds": {
+    "min": 20,
+    "max": 45
+  },
+  "voice": {
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "models": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "pause_s": 0.35,
+    "_note": "Premade ElevenLabs library voice. Change voice_id to another library voice or Mitch's own clone only."
+  }
 }

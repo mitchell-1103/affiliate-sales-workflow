@@ -55,7 +55,7 @@ button.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px
 #modal .box{max-width:480px;width:100%;background:#1a1f2e;border:1px solid #34406a}#modal h3{margin:0 0 8px}#modal p,#modal ol{color:#c3c8d6;font-size:14.5px}#modal ol{padding-left:20px}#modal a{color:#9fc4ff}
 #modal input{width:100%;padding:10px;border-radius:10px;border:1px solid #34406a;background:#0f1320;color:var(--tx);font-size:16px;margin:4px 0 6px}#modal .err{color:#ffb4b4;font-size:13.5px;min-height:1.2em}
 .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}button.b.no{background:#3a3f4f;color:#fff}button.b.red{background:var(--fail);color:#fff}
-#keychip.on{color:var(--ok);border-color:#1f6b3d}
+#keychip.on{color:var(--ok);border-color:#1f6b3d}#keychip.warn{color:var(--warn);border-color:#6b4a10}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:92vw}
 .st .tag{position:absolute;top:-10px;right:10px;font-size:11px;font-weight:850;border-radius:6px;padding:1px 8px;background:var(--robot);color:#fff}
 .st.you .tag{background:var(--you);color:#2a2100}.st.fail .tag{background:var(--fail)}
@@ -208,7 +208,7 @@ $("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b
 // ---------- Live layer (GitHub Pages only): your token lives only in this browser; no Claude tokens are used ----------
 const OWNER="mitchell-1103",REPO="mitchell-1103/affiliate-sales-workflow",API="https://api.github.com/repos/"+REPO,KEY="aff_gh_token";
 const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
-const LIVE={secrets:null,comments:[],runs:[],at:null,err:null};
+const LIVE={secrets:null,comments:[],runs:[],at:null,err:null,secErr:null};
 const SECRET_OF={claude:["CLAUDE_CODE_OAUTH_TOKEN","AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN"],youtube:["YOUTUBE_TOKEN_JSON"],voice:["ELEVENLABS_API_KEY"],datacamp:["AFFILIATE_LINK_DATACAMP"],join:["AFFILIATE_LINK"]};
 const hdr=()=>tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
@@ -242,10 +242,13 @@ async function poll(){
   const jobs=[gh("/actions/workflows/daily-affiliate.yml/runs?per_page=5").then(r=>r.ok?r.json():{workflow_runs:[]}).then(j=>LIVE.runs=j.workflow_runs||[])];
   const num=REAL&&REAL.current&&REAL.current.issue_url&&REAL.current.issue_url.split("/").pop();
   if(num)jobs.push(gh(`/issues/${num}/comments?per_page=100`).then(r=>r.ok?r.json():[]).then(j=>LIVE.comments=Array.isArray(j)?j:[]));
-  if(tok())jobs.push(gh("/actions/secrets?per_page=100").then(r=>r.ok?r.json():null).then(j=>{if(j)LIVE.secrets=new Set((j.secrets||[]).map(x=>x.name))}));
+  if(tok())jobs.push(gh("/actions/secrets?per_page=100").then(async r=>{if(!r.ok){LIVE.secErr=r.status;return}LIVE.secErr=null;const j=await r.json();LIVE.secrets=new Set((j.secrets||[]).map(x=>x.name))}));
+  // the snapshot is rebuilt every 10 min, but GitHub often drops timer runs: ask for one when it is over 12 min old (at most every 8 min)
+  if(tok()&&REAL&&Date.now()-Date.parse(REAL.generated)>12*60000){let last=0;try{last=+localStorage.getItem("aff_kick")||0}catch(e){}
+   if(Date.now()-last>8*60000){try{localStorage.setItem("aff_kick",String(Date.now()))}catch(e){}jobs.push(rebuild())}}
   await Promise.all(jobs);LIVE.at=new Date().toISOString();LIVE.err=null;
  }catch(e){LIVE.err=e.message}
- if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}
+ keyChip();if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}
 }
 async function rebuild(){try{await gh("/actions/workflows/status.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})}catch(e){}}
 async function say(text){
@@ -262,11 +265,11 @@ async function startNow(){
  try{const r=await gh("/actions/workflows/daily-affiliate.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
   toast(r.status===204?"Started. New ideas in about 10 minutes.":`Not started: GitHub said ${r.status}. Your token needs Actions: Read and write.`);if(r.status===204)setTimeout(poll,10000)}catch(e){toast(e.message)}
 }
-function keyChip(){const k=$("#keychip");if(!k)return;k.hidden=!!window.__STATUS__;k.textContent=tok()?"Buttons: on":"Buttons: off · turn on";k.classList.toggle("on",!!tok())}
+function keyChip(){const k=$("#keychip");if(!k)return;k.hidden=!!window.__STATUS__;const warn=tok()&&LIVE.secErr;k.textContent=!tok()?"Buttons: off · turn on":warn?"Buttons: on · can't see secrets":"Buttons: on";k.classList.toggle("on",!!tok()&&!warn);k.classList.toggle("warn",!!warn)}
 function connectPanel(){
  const on=!!tok(),m=$("#modal");
  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh">${on?"Buttons are on":"Turn on the buttons"}</h3>
- ${on?`<p>A GitHub token is saved in this browser only. Your taps post the comments for you, and the page checks GitHub every 20 seconds.</p><div class="row2"><button class="b" id="kclose">Close</button><button class="b no" id="kdis">Disconnect</button></div>`:
+ ${on?`${LIVE.secErr?`<p class="err">GitHub said ${LIVE.secErr} when the page asked which secrets exist, so finished setup items can take up to 10 minutes to clear. Fix: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">edit your token</a> and set <b>Secrets: Read-only</b>.</p>`:""}<p>A GitHub token is saved in this browser only. Your taps post the comments for you, and the page checks GitHub every 20 seconds.</p><div class="row2"><button class="b" id="kclose">Close</button><button class="b no" id="kdis">Disconnect</button></div>`:
  `<p>One time, about 2 minutes. After this, Pick, Approve and Reject post the comment for you, and finished setup steps disappear within 20 seconds. The token stays in this browser only.</p>
  <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub: new fine-grained token</a> (or edit your Shorts page token and add this repo).</li>
  <li>Name: "Affiliate dashboard". Expiration: 90 days.</li>

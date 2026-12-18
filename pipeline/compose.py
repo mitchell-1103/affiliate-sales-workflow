@@ -79,6 +79,10 @@ def main(argv=None) -> int:
     ap.add_argument("--script", help="default scripts/<job>.json")
     a = ap.parse_args(argv)
     script = json.loads(Path(a.script or ROOT / "scripts" / f"{a.job}.json").read_text())
+    timing = ROOT / "assets" / a.job / "timing.json"
+    if timing.exists():  # scenes stretch to fit the spoken lines (pipeline/narrate.py)
+        for s, sec in zip(script["scenes"], json.loads(timing.read_text())["scene_seconds"]):
+            s["seconds"] = sec
     out = ROOT / "video" / a.job
     out.mkdir(parents=True, exist_ok=True)
     audio = None
