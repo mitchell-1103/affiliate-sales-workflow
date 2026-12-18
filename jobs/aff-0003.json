@@ -3,9 +3,11 @@
   "topic": "",
   "program": "elevenlabs",
   "stage": "research",
-  "status": "running",
+  "status": "awaiting",
   "inputs": {},
-  "outputs": {},
+  "outputs": {
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/3"
+  },
   "checks": {},
   "logs": [
     {
@@ -13,10 +15,16 @@
       "stage": "research",
       "status": "running",
       "msg": "finding ideas"
+    },
+    {
+      "at": "2026-12-18T23:53:00Z",
+      "stage": "research",
+      "status": "awaiting",
+      "msg": "10 ideas ready; robot suggests #1"
     }
   ],
   "timestamps": {
     "created": "2026-12-18T23:52:05Z",
-    "updated": "2026-12-18T23:52:05Z"
+    "updated": "2026-12-18T23:53:12Z"
   }
 }
