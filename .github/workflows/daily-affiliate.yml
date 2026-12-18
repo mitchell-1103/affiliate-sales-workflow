@@ -22,7 +22,7 @@ permissions:
 env:
   APPROVER_LOGIN: ${{ vars.APPROVER_LOGIN || github.repository_owner }}
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN }}   # either name works
   ANTHROPIC_MODEL: claude-sonnet-5-5
   LAST30DAYS_ALLOW_ENGINE_PLAN: "1"
   SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}

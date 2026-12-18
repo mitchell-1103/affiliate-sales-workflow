@@ -209,14 +209,14 @@ $("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b
 const OWNER="mitchell-1103",REPO="mitchell-1103/affiliate-sales-workflow",API="https://api.github.com/repos/"+REPO,KEY="aff_gh_token";
 const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 const LIVE={secrets:null,comments:[],runs:[],at:null,err:null};
-const SECRET_OF={claude:"CLAUDE_CODE_OAUTH_TOKEN",youtube:"YOUTUBE_TOKEN_JSON",voice:"ELEVENLABS_API_KEY",datacamp:"AFFILIATE_LINK_DATACAMP",join:"AFFILIATE_LINK"};
+const SECRET_OF={claude:["CLAUDE_CODE_OAUTH_TOKEN","AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN"],youtube:["YOUTUBE_TOKEN_JSON"],voice:["ELEVENLABS_API_KEY"],datacamp:["AFFILIATE_LINK_DATACAMP"],join:["AFFILIATE_LINK"]};
 const hdr=()=>tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
  if(r.status===401){try{localStorage.removeItem(KEY)}catch(e){}keyChip();throw new Error("Your token stopped working. Tap Buttons to connect a new one.")}return r}
 function cmdOf(body){const t=String(body||"").trim().toLowerCase();const m=t.match(/^pick\s+(\d{1,2})\b/);return m?{kind:"pick",n:+m[1]}:/^approve\b/.test(t)?{kind:"approve"}:/^reject\b/.test(t)?{kind:"reject"}:null}
 function applyLive(base){
  if(!base)return base;const s=JSON.parse(JSON.stringify(base));
- if(LIVE.secrets)for(const c of s.checks||[]){const n=SECRET_OF[c.id];if(n&&LIVE.secrets.has(n)&&c.state!=="ok"){c.ok=true;c.state="ok";c.says="Saved. (Seen live just now.)"}}
+ if(LIVE.secrets)for(const c of s.checks||[]){const n=SECRET_OF[c.id];if(n&&n.some(x=>LIVE.secrets.has(x))&&c.state!=="ok"){c.ok=true;c.state="ok";c.says="Saved. (Seen live just now.)"}}
  const bad=(s.checks||[]).filter(c=>c.state==="fail");
  const cur=s.current,run=LIVE.runs.find(r=>r.status!=="completed");
  const sent=cur?LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000).map(c=>cmdOf(c.body)).filter(Boolean).pop():null;
