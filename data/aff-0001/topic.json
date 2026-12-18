@@ -1,0 +1,19 @@
+{
+  "title": "Clone your own voice from 10 seconds of audio",
+  "offer": "elevenlabs",
+  "format": "A03",
+  "intent": "buyer",
+  "why": "Eleven v4 needs only 10 s of audio to clone a voice; show it live with Mitch's own voice.",
+  "evidence": [
+    "https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/"
+  ],
+  "score": 8.2,
+  "score_parts": {
+    "trend": 8,
+    "buyer_intent": 9,
+    "demo_ability": 9,
+    "originality": 6
+  },
+  "recommended": true,
+  "rejected": false
+}

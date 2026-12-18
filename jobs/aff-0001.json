@@ -1,12 +1,18 @@
 {
   "id": "aff-0001",
-  "topic": "",
+  "topic": "Clone your own voice from 10 seconds of audio",
   "program": "elevenlabs",
-  "stage": "research",
-  "status": "awaiting",
-  "inputs": {},
+  "stage": "script",
+  "status": "running",
+  "inputs": {
+    "candidate": {
+      "date": "2026-12-18",
+      "index": 0
+    }
+  },
   "outputs": {
-    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/1"
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/1",
+    "build_run_id": "50370543329"
   },
   "checks": {},
   "logs": [
@@ -21,10 +27,28 @@
       "stage": "research",
       "status": "awaiting",
       "msg": "10 ideas ready; robot suggests #1"
+    },
+    {
+      "at": "2026-12-18T19:22:13Z",
+      "stage": "research",
+      "status": "done",
+      "msg": "Mitch picked #1"
+    },
+    {
+      "at": "2026-12-18T19:22:13Z",
+      "stage": "script",
+      "status": "queued",
+      "msg": ""
+    },
+    {
+      "at": "2026-12-18T19:22:13Z",
+      "stage": "script",
+      "status": "running",
+      "msg": "build started"
     }
   ],
   "timestamps": {
     "created": "2026-12-18T15:17:23Z",
-    "updated": "2026-12-18T15:17:30Z"
+    "updated": "2026-12-18T19:22:13Z"
   }
 }
