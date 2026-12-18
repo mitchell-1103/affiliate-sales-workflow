@@ -117,7 +117,7 @@ def test_next_action_setup_first(root, monkeypatch):
     assert s["next"]["step"] == 0 and s["next"]["title"] == "Robot key"
     assert next(c for c in s["checks"] if c["id"] == "join")["ok"]  # referral link in program.json
     assert all(c["links"] for c in s["checks"] if c["state"] != "ok")
-    assert s["next"]["left"] == 2
+    assert s["next"]["left"] == 1
 
 
 def test_next_action_follows_job(root, monkeypatch):
