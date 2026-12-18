@@ -2,8 +2,8 @@
   "id": "aff-0001",
   "topic": "Clone your own voice from 10 seconds of audio",
   "program": "elevenlabs",
-  "stage": "script",
-  "status": "running",
+  "stage": "review",
+  "status": "awaiting",
   "inputs": {
     "candidate": {
       "date": "2026-12-18",
@@ -14,7 +14,32 @@
     "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/1",
     "build_run_id": "50408890821"
   },
-  "checks": {},
+  "checks": {
+    "compliance": {
+      "pass": true,
+      "note": "pipeline/compliance.py OK (29.0s)"
+    },
+    "badge": {
+      "pass": true,
+      "note": "#ad \u00b7 affiliate link visible at 0 s and 1 s, inside safe zone, gone by 4 s (disclosure_seconds 4)"
+    },
+    "hook": {
+      "pass": true,
+      "note": "'Clone your voice from 10 seconds' shown and spoken at 0.0 s"
+    },
+    "claims": {
+      "pass": true,
+      "note": "no income/guarantee claims; no implied ElevenLabs partnership; narration is a library voice and the script no longer says it is a clone"
+    },
+    "facts": {
+      "pass": true,
+      "note": "10 s figure sourced to TechCrunch (ElevenLabs statement); elevenlabs.io docs back short-sample cloning"
+    },
+    "caveat": {
+      "pass": null,
+      "note": "10 s claim rests on TechCrunch, not an ElevenLabs page; visuals are text-only (no UI screenshots); Mitch must tick paid-promotion toggles on publish"
+    }
+  },
   "logs": [
     {
       "at": "2026-12-18T15:17:23Z",
@@ -81,10 +106,34 @@
       "stage": "script",
       "status": "running",
       "msg": "build started"
+    },
+    {
+      "at": "2026-12-18T23:17:47Z",
+      "stage": "script",
+      "status": "done",
+      "msg": "script written, compliance OK (29.0s)"
+    },
+    {
+      "at": "2026-12-18T23:17:47Z",
+      "stage": "video",
+      "status": "running",
+      "msg": "voice-over"
+    },
+    {
+      "at": "2026-12-18T23:21:46Z",
+      "stage": "video",
+      "status": "done",
+      "msg": "voice 32.6s, hyperframes check 0 errors, rendered output/aff-0001.mp4 (text-only visuals, no product screenshots)"
+    },
+    {
+      "at": "2026-12-18T23:21:46Z",
+      "stage": "review",
+      "status": "awaiting",
+      "msg": "Ready for Mitch: output/aff-0001.mp4"
     }
   ],
   "timestamps": {
     "created": "2026-12-18T15:17:23Z",
-    "updated": "2026-12-18T23:16:57Z"
+    "updated": "2026-12-18T23:21:46Z"
   }
 }

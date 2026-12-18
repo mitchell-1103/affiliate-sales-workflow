@@ -1,0 +1,71 @@
+{
+  "job": "aff-0001",
+  "format": "A03",
+  "title": "Clone your own voice in 10 seconds",
+  "hook": "Clone your voice from 10 seconds",
+  "scenes": [
+    {
+      "text": "Clone your voice from 10 seconds",
+      "say": "Clone your voice from ten seconds of audio.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Here's how it works",
+      "say": "Here's how it works, in three steps.",
+      "seconds": 3
+    },
+    {
+      "text": "Step 1: record a short clip",
+      "say": "Step one. Record a short clear clip of your own voice.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Step 2: upload it",
+      "sub": "Instant Voice Cloning",
+      "say": "Step two. Upload it to Instant Voice Cloning in ElevenLabs.",
+      "seconds": 4
+    },
+    {
+      "text": "Step 3: type your script",
+      "say": "Step three. Type anything and generate.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Your own voice only",
+      "sub": "Never someone else's",
+      "say": "Only clone your own voice, never someone else's.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Use it for narration",
+      "sub": "Link in description",
+      "say": "Great for narrating videos without re-recording. Link in the description.",
+      "seconds": 4
+    },
+    {
+      "text": "Would you clone yours?",
+      "say": "Would you clone yours? Tell me in the comments.",
+      "seconds": 4
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#elevenlabs",
+    "#voiceclone",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs said that with Eleven v4 users can clone a voice with just 10 seconds of audio",
+      "source": "https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/"
+    },
+    {
+      "claim": "Instant Voice Cloning is created from short audio samples and lets you clone your own voice",
+      "source": "https://elevenlabs.io/docs/capabilities/voices"
+    }
+  ]
+}
