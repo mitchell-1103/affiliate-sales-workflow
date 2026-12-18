@@ -3,7 +3,7 @@
   "topic": "Clone your own voice from 10 seconds of audio",
   "program": "elevenlabs",
   "stage": "review",
-  "status": "awaiting",
+  "status": "rejected",
   "inputs": {
     "candidate": {
       "date": "2026-12-18",
@@ -130,10 +130,16 @@
       "stage": "review",
       "status": "awaiting",
       "msg": "Ready for Mitch: output/aff-0001.mp4"
+    },
+    {
+      "at": "2026-12-18T23:48:53Z",
+      "stage": "review",
+      "status": "rejected",
+      "msg": "Mitch clicked Reject"
     }
   ],
   "timestamps": {
     "created": "2026-12-18T15:17:23Z",
-    "updated": "2026-12-18T23:21:46Z"
+    "updated": "2026-12-18T23:48:53Z"
   }
 }
