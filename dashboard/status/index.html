@@ -3,7 +3,7 @@
 <title>Affiliate sales workflow</title>
 <meta name="claude:search" content="A dark dashboard for an automated affiliate video workflow. It shows the 8 steps from finding video ideas to counting sales, marks where things are now, and gives one clear next action with a link to fix it. It also lists setup checks with fixes and a money funnel from views to commission. Similar to a status page or a pipeline tracker.">
 <meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%237c5cff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%237c5cff'/%3E%3Cpath d='M6 4.5v7l5.5-3.5z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 /* Same family as the Shorts status page: dark cards, coloured states, one obvious next action. */
 :root{color-scheme:dark;--bg:#0b0d12;--card:#151922;--line:#262c3d;--tx:#eef0f6;--mut:#9aa3b8;--ok:#2ecc71;--you:#f5c518;--fail:#ff4d4f;--warn:#ff9f1a;--ac:#7c5cff;--robot:#4d8dff}
@@ -30,6 +30,16 @@ body.example .ex{display:block}
 a.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#2f6feb;color:#fff;font-weight:750;text-decoration:none;font-size:15px}
 a.b:first-child{background:var(--ok);color:#05200f}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:600px){.next{grid-template-columns:minmax(0,1fr)}.big{grid-row:auto;width:56px;height:56px;font-size:26px}.next .fix,.next .btns{grid-column:1}}
+
+/* Busy: after a tap, everything you could tap twice is greyed out until the robot is done */
+.busyline{display:flex;align-items:center;gap:10px}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#fff;animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.busy .next .big{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.spin,body.busy .next .big{animation:none}}
+body.busy .idea,body.busy #apr2,body.busy #rej,body.busy #startnow,body.busy #retry{opacity:.38;filter:grayscale(1);pointer-events:none;cursor:not-allowed}
+body.busy .idea .go::after{content:" · paused"}
 
 /* The 8 steps */
 .flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:18px}
@@ -137,14 +147,16 @@ function renderNext(){
  const n=S.next||{},broken=/fail/i.test(n.title||"");
  const cls=broken?"fail":n.who==="you"?"you":"";
  const lab=n.who==="you"?"Your turn":"The robot is on it";
+ const showRetry=tok()&&!S.busy&&(n.retry||(n.who==="you"&&S.current&&S.current.state==="fail"&&[3,4,5].includes(S.current.step)));
  const more=n.left>1?` · ${n.left-1} more setup item${n.left>2?"s":""} after this`:"";
  $("#next").className="next "+cls;
  $("#next").innerHTML=`<div class="big">${esc(n.step)}</div><div class="lab">DO THIS NEXT · step ${esc(n.step)} of 7 · ${lab}${more}</div>
- <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.step===5&&n.who==="you"?(tok()?`<div class="btns"><a class="b" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch the video</a><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`:`<div class="btns"><a class="b" id="apr" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch first</a></div>`):n.step===1&&!S.current&&tok()?`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`:n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
+ <div class="t">${esc(n.title)}</div><div class="why">${esc(n.why)}</div>${S.busy?`<div class="fix busyline"><span class="spin"></span><span>In progress for <b id="elapsed">${clock(Date.now()-S.busy.since)}</b> · buttons are paused until it's done</span></div>`:""}${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${n.step===5&&n.who==="you"?(tok()?`<div class="btns"><a class="b" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch the video</a><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`:`<div class="btns"><a class="b" id="apr" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${href((n.links[0]||[])[1])}" target="_blank" rel="noopener">Watch first</a></div>`):showRetry?`<div class="btns"><button class="b" id="retry">Try again</button>${btns(n.links)}</div>`:n.step===1&&!S.current&&tok()?`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`:n.links&&n.links.length?`<div class="btns">${btns(n.links)}</div>`:""}`;
  const apr=$("#apr");if(apr)apr.onclick=()=>copyOpen("approve");
  const a2=$("#apr2");if(a2)a2.onclick=()=>confirmTap(a2,"Tap again to approve",()=>say("approve"));
  const rj=$("#rej");if(rj)rj.onclick=()=>confirmTap(rj,"Tap again to reject",()=>say("reject"));
  const sn=$("#startnow");if(sn)sn.onclick=startNow;
+ const rt=$("#retry");if(rt)rt.onclick=()=>confirmTap(rt,"Tap again to retry",()=>say("retry"));
 }
 function renderFlow(){
  const c=S.current, setupOk=!(S.checks||[]).some(x=>x.state==="fail");
@@ -195,7 +207,7 @@ function renderJobs(){
  const name=i=>((S.flow||[])[i]||{}).name||"";
  $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?"⚠ ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
 }
-function render(){if(!render.user)SEL=(S.next||{}).step??0;$("#snap").textContent=S.live&&S.live.at?"live · checked "+ago(S.live.at):"updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
+function render(){document.body.classList.toggle("busy",!!(S&&S.busy)||!!say.busy);if(!render.user)SEL=(S.next||{}).step??0;$("#snap").textContent=S.live&&S.live.at?"live · checked "+ago(S.live.at):"updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
 function show(ex){render.user=false;S=ex?window.__EXAMPLE__:(typeof applyLive==="function"?applyLive(REAL):REAL);document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
 async function load(){
  if(window.__STATUS__){REAL=window.__STATUS__;return show(false)}
@@ -204,7 +216,7 @@ async function load(){
 }
 $("#exb").addEventListener("click",()=>show(true));
 $("#flow").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;SEL=+b.dataset.i;render.user=true;renderFlow()});
-$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||!b.href)return;if(tok()&&S.current&&S.current.step===2){e.preventDefault();const g=b.querySelector(".go");confirmTap(g,"Tap again to pick #"+b.dataset.pick,()=>say("pick "+b.dataset.pick));return}copyOpen("pick "+b.dataset.pick)});$("#exb2").addEventListener("click",()=>show(false));
+$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||!b.href)return;if(S&&S.busy||say.busy){e.preventDefault();toast("Already working on it. The buttons come back when it's done.");return}if(tok()&&S.current&&S.current.step===2){e.preventDefault();const g=b.querySelector(".go");confirmTap(g,"Tap again to pick #"+b.dataset.pick,()=>say("pick "+b.dataset.pick));return}copyOpen("pick "+b.dataset.pick)});$("#exb2").addEventListener("click",()=>show(false));
 // ---------- Live layer (GitHub Pages only): your token lives only in this browser; no Claude tokens are used ----------
 const OWNER="mitchell-1103",REPO="mitchell-1103/affiliate-sales-workflow",API="https://api.github.com/repos/"+REPO,KEY="aff_gh_token";
 const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
@@ -213,20 +225,36 @@ const SECRET_OF={claude:["CLAUDE_CODE_OAUTH_TOKEN","AFFILIATE_CLAUDE_CODE_OAUTH_
 const hdr=()=>tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
  if(r.status===401){try{localStorage.removeItem(KEY)}catch(e){}keyChip();throw new Error("Your token stopped working. Tap Buttons to connect a new one.")}return r}
-function cmdOf(body){const t=String(body||"").trim().toLowerCase();const m=t.match(/^pick\s+(\d{1,2})\b/);return m?{kind:"pick",n:+m[1]}:/^approve\b/.test(t)?{kind:"approve"}:/^reject\b/.test(t)?{kind:"reject"}:null}
+const PEND="aff_pending";
+function pend(){try{return JSON.parse(localStorage.getItem(PEND)||"null")}catch(e){return null}}
+function setPend(v){try{v?localStorage.setItem(PEND,JSON.stringify(v)):localStorage.removeItem(PEND)}catch(e){}}
+const sig=c=>c?`${c.id}/${c.step}/${c.state}/${c.updated}`:"";
+function clock(ms){const t=Math.max(0,Math.round(ms/1000)),m=Math.floor(t/60),x=t%60;return m?`${m} min ${String(x).padStart(2,"0")} s`:`${x} s`}
+setInterval(()=>{const e=document.getElementById("elapsed");if(e&&S&&S.busy)e.textContent=clock(Date.now()-S.busy.since)},1000);
+function cmdOf(body){const t=String(body||"").trim().toLowerCase();const m=t.match(/^pick\s+(\d{1,2})\b/);return m?{kind:"pick",n:+m[1]}:/^approve\b/.test(t)?{kind:"approve"}:/^retry\b/.test(t)?{kind:"retry"}:/^reject\b/.test(t)?{kind:"reject"}:null}
 function applyLive(base){
  if(!base)return base;const s=JSON.parse(JSON.stringify(base));
  if(LIVE.secrets)for(const c of s.checks||[]){const n=SECRET_OF[c.id];if(n&&n.some(x=>LIVE.secrets.has(x))&&c.state!=="ok"){c.ok=true;c.state="ok";c.says="Saved. (Seen live just now.)"}}
  const bad=(s.checks||[]).filter(c=>c.state==="fail");
- const cur=s.current,run=LIVE.runs.find(r=>r.status!=="completed");
- const sent=cur?LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000).map(c=>cmdOf(c.body)).filter(Boolean).pop():null;
- s.live={sent,run,at:LIVE.at};
+ const cur=s.current,runs=LIVE.runs||[],run=runs.find(r=>r.status!=="completed");
+ s.live={run,at:LIVE.at};
  if(bad.length){const c=bad[0];s.next={step:0,who:"you",title:c.name,why:c.says,fix:c.fix,links:c.links,left:bad.length};return s}
- if(sent&&cur&&((sent.kind==="pick"&&cur.step===2)||(sent.kind!=="pick"&&cur.step===5))){
-  const to=sent.kind==="pick"?3:sent.kind==="approve"?6:5;
-  s.next={step:to,who:"robot",title:sent.kind==="pick"?`Got it: idea #${sent.n}. The robot is writing and making the video…`:sent.kind==="approve"?"Approved. The robot is posting it…":"Rejected. Nothing goes out.",
-   why:run?"The robot run is going right now.":"The robot run starts within a minute.",fix:"",links:run?[["Watch the robot work",run.html_url]]:[]};
-  if(sent.kind!=="reject"){cur.step=to;cur.state="now"}return s}
+ // A tap you made (here or as a comment anywhere) stays "in progress" until the snapshot moves on or the run fails.
+ let p=pend();
+ if(p&&(!cur||p.job!==cur.id||p.sig!==sig(cur)||Date.now()-p.at>90*60000)){setPend(null);p=null}
+ if(!p&&cur){const c=LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000&&cmdOf(c.body)).pop();
+  if(c)p={...cmdOf(c.body),at:Date.parse(c.created_at),job:cur.id,sig:sig(cur)}}
+ if(p&&cur){
+  const last=runs.filter(r=>r.event==="issue_comment"&&Date.parse(r.created_at)>=p.at-30000)[0];
+  if(last&&last.status==="completed"&&last.conclusion!=="success"){
+   s.next={step:cur.step===2?2:cur.step,who:"you",title:"The robot hit a problem",why:"The run stopped with an error, so nothing changed. You can try again.",
+    fix:cur.step===2?"Tap your idea again below.":"Tap Try again. If it fails twice, open the error and tell Claude.",links:[["See the error",last.html_url]],retry:cur.step!==2};return s}
+  const to=p.kind==="pick"?3:p.kind==="approve"?6:p.kind==="retry"?Math.max(3,cur.step):5;
+  s.busy={since:last&&last.run_started_at?Date.parse(last.run_started_at):p.at,started:!!last};
+  s.next={step:to,who:"robot",title:p.kind==="pick"?`Got it: idea #${p.n}. The robot is writing and making the video…`:p.kind==="retry"?"Trying again. The robot is making the video…":p.kind==="approve"?"Approved. The robot is posting it…":"Rejected. Nothing goes out.",
+   why:!last?"Waiting for GitHub to start the robot. This usually takes under a minute.":last.status==="completed"?"The robot finished. Updating this page…":"The robot is working right now. A video takes about 10 to 20 minutes.",
+   fix:"",links:last?[["Watch the robot work",last.html_url]]:[]};
+  if(p.kind!=="reject"){cur.step=to;cur.state="now"}return s}
  if(s.next&&s.next.step===0){const st=cur?cur.step:1;const issue=(cur&&cur.issue_url)||s.repo+"/issues";
   s.next=!cur?{step:1,who:"robot",title:"Wait for the 8 AM ideas",why:"Nothing is in progress.",fix:"",links:[]}:
    cur.state==="fail"?{step:st,who:"you",title:`${(s.flow[st]||{}).name} failed`,why:"See the error in the run.",fix:"",links:[["See the error",s.repo+"/actions"]]}:
@@ -252,12 +280,16 @@ async function poll(){
 }
 async function rebuild(){try{await gh("/actions/workflows/status.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})}catch(e){}}
 async function say(text){
+ if(say.busy||(S&&S.busy)){toast("Already working on it. The buttons come back when it's done.");return false}
+ say.busy=true;document.body.classList.add("busy");try{return await say2(text)}finally{say.busy=false;S=applyLive(REAL);render()}
+}
+async function say2(text){
  const num=REAL&&REAL.current&&REAL.current.issue_url&&REAL.current.issue_url.split("/").pop();
  if(!tok()){copyOpen(text);return false}
  if(!num){toast("No open issue for this video.");return false}
  try{const r=await gh(`/issues/${num}/comments`,{method:"POST",body:JSON.stringify({body:text})});
   if(!r.ok){toast(`Not sent: GitHub said ${r.status}. Your token needs Issues: Read and write.`);return false}
-  LIVE.comments.push(await r.json());toast(`Sent "${text}". The robot starts within a minute.`);S=applyLive(REAL);render();rebuild();setTimeout(poll,15000);return true}
+  LIVE.comments.push(await r.json());setPend({...cmdOf(text),at:Date.now(),job:REAL.current.id,sig:sig(REAL.current)});toast(`Sent "${text}". The robot starts within a minute.`);rebuild();setTimeout(poll,8000);setTimeout(poll,30000);return true}
  catch(e){toast(e.message);return false}
 }
 async function startNow(){

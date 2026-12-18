@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from dashboard.server import decide, pick  # noqa: E402
+from dashboard.server import decide, pick, retry  # noqa: E402
 
 
 def handle(job: str, body: str, author: str, approver: str, association: str, root: Path = ROOT) -> str:
@@ -22,6 +22,8 @@ def handle(job: str, body: str, author: str, approver: str, association: str, ro
     m = re.match(r"^pick\s+(\d{1,2})\b", text)
     if m:
         return pick(job, int(m.group(1)) - 1, root)
+    if re.match(r"^retry\b", text):
+        return retry(job, root)
     if re.match(r"^approve\b", text):
         return decide(job, True, root)
     if re.match(r"^reject\b", text):
@@ -38,8 +40,9 @@ def main(argv=None) -> int:
         print(handle(a.job, a.body, a.author, a.approver, a.association))
         return 0
     except (ValueError, IndexError) as e:
-        print(f"error: {e}")
-        return 1
+        # A second tap or a stale command is not a failure: say so and do nothing.
+        print(f"ignored: {e}")
+        return 0
 
 
 if __name__ == "__main__":

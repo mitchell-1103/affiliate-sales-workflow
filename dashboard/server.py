@@ -40,6 +40,16 @@ def pick(job_id: str, index: int, root: Path = ROOT) -> str:
     return f"Picked: {cand['title']}"
 
 
+def retry(job_id: str, root: Path = ROOT) -> str:
+    """Re-queues a picked job whose build failed (script, video or review stage)."""
+    job = jobrecord.load(job_id, root)
+    if not (job["stage"] in ("script", "video", "review") and job["status"] == "failed"):
+        raise ValueError(f"{job_id} has no failed build to retry")
+    jobrecord.set_status(job, "script", "queued", "Mitch asked to retry the build")
+    jobrecord.save(job, root)
+    return f"Picked (retry): {job.get('topic', job_id)}"
+
+
 def decide(job_id: str, approve: bool, root: Path = ROOT) -> str:
     job = jobrecord.load(job_id, root)
     retry = job["stage"] == "publish" and job["status"] == "failed"

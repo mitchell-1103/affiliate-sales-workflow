@@ -51,6 +51,7 @@ jobs:
           echo "JOB=$JOB" >> $GITHUB_ENV
           claude -p "Unattended GitHub Actions run; nobody can answer. Follow CLAUDE.md. Use the researcher agent (.claude/agents/researcher.md) for $JOB. Do not pick. Never print secrets." \
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
+          test -s "output/$JOB.mp4" || { echo "No video was rendered"; exit 1; }
       - name: Save state and open the pick issue
         run: |
           git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
@@ -73,7 +74,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # ref: main, not the commit the comment fired on: replies on one issue run one at a
+      # time, so a second "pick" sees the first one already saved and is ignored.
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - name: Read the reply
@@ -87,20 +91,38 @@ jobs:
           JOB="${TITLE%% *}"; echo "JOB=$JOB" >> $GITHUB_ENV
           OUT=$(python pipeline/issuebot.py --job "$JOB" --body "$BODY" --author "$AUTHOR" --approver "$APPROVER_LOGIN" --association "$ASSOC")
           echo "$OUT"; echo "out=$OUT" >> $GITHUB_OUTPUT
+      - name: Save the pick right away
+        if: startsWith(steps.cmd.outputs.out, 'Picked')
+        run: |
+          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
+          python -c "import sys;sys.path.insert(0,'.');from pipeline import jobrecord as J;j=J.load('$JOB');j['outputs']['build_run_id']='${{ github.run_id }}';J.set_status(j,'script','running','build started');J.save(j)"
+          git add jobs data && git commit -m "$JOB: build started [skip ci]" && git push
       - if: startsWith(steps.cmd.outputs.out, 'Picked')
         uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: Build the video
+        id: build
         if: startsWith(steps.cmd.outputs.out, 'Picked')
         run: |
+          set -o pipefail
           npm i -g @anthropic-ai/claude-code && tools/install-skills.sh
           npx -y hyperframes@0.10.46 browser ensure
           claude -p "Unattended GitHub Actions run; nobody can answer. Mitch picked the topic for $JOB (data/$JOB/topic.json). Follow CLAUDE.md and, in order, the script-writer, video-maker and reviewer agents in .claude/agents. Run everything in the foreground. Update the job record at every stage. Never set approved or rejected, never publish, never print secrets." \
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
-      - if: startsWith(steps.cmd.outputs.out, 'Picked')
-        run: python -c "import sys;sys.path.insert(0,'.');from pipeline import jobrecord as J;j=J.load('$JOB');j['outputs']['build_run_id']='${{ github.run_id }}';J.save(j)"
+          test -s "output/$JOB.mp4" || { echo "No video was rendered"; exit 1; }
+      - name: Mark the build failed
+        if: failure() && startsWith(steps.cmd.outputs.out, 'Picked')
+        run: |
+          python - <<PY
+          import sys; sys.path.insert(0, '.')
+          from pipeline import jobrecord as J
+          j = J.load('$JOB')
+          if j['status'] != 'failed':
+              J.set_status(j, j['stage'], 'failed', 'build failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')
+          J.save(j)
+          PY
       - uses: actions/upload-artifact@v4
-        if: startsWith(steps.cmd.outputs.out, 'Picked')
+        if: success() && startsWith(steps.cmd.outputs.out, 'Picked')
         with: { name: "${{ env.JOB }}-video", path: "output/${{ env.JOB }}.mp4", if-no-files-found: warn }
       - name: Post to YouTube
         if: startsWith(steps.cmd.outputs.out, 'Approved')
@@ -114,10 +136,16 @@ jobs:
           python pipeline/publish.py --job "$JOB" || true
           rm -f token-youtube.json
       - name: Save state and reply
-        if: "!startsWith(steps.cmd.outputs.out, 'ignored')"
+        if: always() && steps.cmd.outputs.out != '' && !startsWith(steps.cmd.outputs.out, 'ignored')
         env: { OUT: "${{ steps.cmd.outputs.out }}" }
         run: |
           git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
-          git add jobs data scripts assets 2>/dev/null; git commit -m "$JOB: $OUT [skip ci]" && git push || true
+          git add jobs data scripts assets 2>/dev/null; git commit -m "$JOB: $OUT [skip ci]" && { git pull --rebase -q origin main; git push; } || true
           STATE=$(python -c "import json;j=json.load(open('jobs/$JOB.json'));print(j['stage'],'/',j['status'])")
-          gh issue comment ${{ github.event.issue.number }} --body "$OUT. Now: $STATE. Video: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (artifact). Reply **approve** or **reject**."
+          RUNURL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          case "$STATE" in
+            *failed*) MSG="$OUT, but the build failed ($RUNURL). Reply **retry** to try again." ;;
+            *awaiting*) MSG="$OUT. Video ready to watch: $RUNURL (artifact). Reply **approve** or **reject**." ;;
+            *) MSG="$OUT. Now: $STATE. Run: $RUNURL" ;;
+          esac
+          gh issue comment ${{ github.event.issue.number }} --body "$MSG"
