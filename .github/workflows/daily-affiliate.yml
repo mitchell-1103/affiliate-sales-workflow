@@ -133,7 +133,7 @@ jobs:
         if: startsWith(steps.cmd.outputs.out, 'Picked')
         run: |
           set -o pipefail
-          claude -p "$CLAUDE_NOTE Mitch picked the topic for $JOB (data/$JOB/topic.json). Use the script-writer agent (.claude/agents/script-writer.md) to write scripts/$JOB.json, then stop." \
+          claude -p "$CLAUDE_NOTE Mitch picked the topic for $JOB (data/$JOB/topic.json). Use the script-writer agent (.claude/agents/script-writer.md) to write scripts/$JOB.json, then stop. If jobs/$JOB.json's logs say an earlier try failed review, fix every point it names." \
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
           test -s "scripts/$JOB.json" || { echo "The script writer finished without saving a script." > /tmp/why; exit 1; }
           tools/save.sh "$JOB: script" jobs scripts data

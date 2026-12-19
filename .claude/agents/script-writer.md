@@ -20,3 +20,11 @@ Then run `python pipeline/compliance.py --job <id>`; fix until OK. Then `python 
 (never the disclosure line), re-run compliance if you changed anything. Set script done.
 
 Prices aloud (Mitch, 2026-12-19, permanent): write "$20" or "twenty dollars" in `say`, never both ("$20 dollars"); the $ is already read as "dollars". compliance.py rejects it.
+
+Show, don't claim (Mitch's honesty rule, 2026-12-19): if a scene says a voice, accent or effect is being played, the audio
+must really play it. Use the scene field `"voice": "Charlie"` (a premade ElevenLabs library voice by name or id; never a
+real person) or `"design": "warm Scottish grandmother, slow"` (Voice Design makes it from that description) together with
+the line in `say`. Say what it really is: "three library voices" for `voice`, "a voice I designed from one sentence" only
+for `design`. If neither is possible, rewrite so the video doesn't claim it.
+Pace: keep each scene's `say` to about 9 words, so no visual stays over 4 s at George's speed.
+On a retry, read the last log line in jobs/<id>.json first: it is the reviewer's reason the last try failed. Fix it.

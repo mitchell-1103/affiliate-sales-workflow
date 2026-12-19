@@ -32,6 +32,52 @@ def spoken(text: str) -> str:
 
 TIMED = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
 
+# Premade ElevenLabs library voices (stock voices, not real people's clones). Used for demo lines when a scene asks
+# for a voice by name and the key can't list voices.
+LIBRARY = {"george": "JBFqnCBsd6RMkjVDRZzb", "rachel": "21m00Tcm4TlvDq8ikWAM", "daniel": "onwK4e9ZLuTAKqWW03F9",
+           "charlie": "IKne3meq5aSn9XLyUdCD", "charlotte": "XB0fDUnXU5powFXDhCwa", "lily": "pFZP5JQG7iQjIQuC4Bku",
+           "matilda": "XrExE9yKIg1WjnnlVkGX", "liam": "TX3LPaxmHKxFdv7VOQHJ", "aria": "9BWtsMINqrJLrRacOk9x"}
+
+
+def _post(url: str, body: dict, key: str) -> dict:
+    req = urllib.request.Request(url, method="POST", data=json.dumps(body).encode(), headers={"xi-api-key": key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.loads(r.read())
+
+
+def voice_for(name: str, key: str) -> str:
+    """A scene's demo voice: a voice id, or a library voice name looked up in the account's voices, then LIBRARY."""
+    if re.fullmatch(r"[A-Za-z0-9]{20}", name):
+        return name
+    try:
+        req = urllib.request.Request("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            for v in json.loads(r.read()).get("voices", []):
+                if v.get("name", "").split(" ")[0].lower() == name.lower():
+                    return v["voice_id"]
+    except (urllib.error.HTTPError, urllib.error.URLError, ValueError):
+        pass
+    if name.lower() in LIBRARY:
+        return LIBRARY[name.lower()]
+    raise RuntimeError(f"no library voice called {name!r}; use one of {', '.join(LIBRARY)}")
+
+
+def designed(description: str, text: str, key: str) -> bytes:
+    """A Voice Design demo: ElevenLabs makes a new voice from a text description and speaks the line (a preview).
+    Needs the key's Voice Generation permission; says so plainly if it is missing."""
+    last = ""
+    for url, body in (("https://api.elevenlabs.io/v1/text-to-voice/design", {"voice_description": description, "text": text, "model_id": "eleven_ttv_v3"}),
+                      ("https://api.elevenlabs.io/v1/text-to-voice/create-previews", {"voice_description": description, "text": text})):
+        try:
+            j = _post(url, body, key)
+            return base64.b64decode(j["previews"][0]["audio_base_64"] if "audio_base_64" in j["previews"][0] else j["previews"][0]["audio_base64"])
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code} {e.read()[:200].decode(errors='replace')}"
+        except (KeyError, IndexError, ValueError) as e:
+            last = f"unexpected answer ({e})"
+    raise RuntimeError("Voice Design refused (" + last + "). Give the ElevenLabs key the Voice Generation permission, "
+                       "or use library voices (scene 'voice': 'Charlie') and say they are library voices.")
+
 
 def words_of(alignment: dict) -> list[dict]:
     """Character timings from ElevenLabs -> one entry per word: {"w", "start", "end"} in seconds."""
@@ -98,16 +144,28 @@ def main(argv=None) -> int:
     script = json.loads((ROOT / "scripts" / f"{a.job}.json").read_text())
     out = ROOT / "assets" / a.job
     out.mkdir(parents=True, exist_ok=True)
-    clips, timing, all_words = [], [], []
+    clips, timing, all_words, demo, narrator_model = [], [], [], [], ""
     for i, s in enumerate(script["scenes"]):
         raw = out / f"voice-{i:02d}-raw.mp3"
-        audio, used, words = tts(s["say"], voice, models, key)
+        # A demo line can use another voice: "voice" = a library voice name or id, "design" = a Voice Design description.
+        # Demo voices are not sped up (they show the product as it sounds); words still come from the timings when given.
+        if s.get("design"):
+            audio, used, words = designed(s["design"], spoken(s["say"]), key), "voice-design", []
+            demo.append({"scene": i + 1, "design": s["design"]})
+        elif s.get("voice"):
+            vid = voice_for(s["voice"], key)
+            audio, used, words = tts(s["say"], vid, models, key)
+            demo.append({"scene": i + 1, "voice": s["voice"], "voice_id": vid})
+        else:
+            audio, used, words = tts(s["say"], voice, models, key)
+            narrator_model = used
+        sp = 1.0 if (s.get("design") or s.get("voice")) else speed
         start = sum(timing)
-        all_words += [{"w": w["w"], "scene": i, "start": round(start + w["start"] / speed, 3), "end": round(start + w["end"] / speed, 3)} for w in words]
+        all_words += [{"w": w["w"], "scene": i, "start": round(start + w["start"] / sp, 3), "end": round(start + w["end"] / sp, 3)} for w in words]
         raw.write_bytes(audio)
         clip = out / f"voice-{i:02d}.wav"
         # slightly faster, same pitch (Mitch, 2026-12-18)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"atempo={speed}", str(clip)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"atempo={sp}", str(clip)], check=True)
         raw.unlink()
         dur = seconds(clip)
         # the voice sets the pace: a scene lasts as long as its line plus a short pause (never padded to the planned length)
@@ -127,10 +185,10 @@ def main(argv=None) -> int:
         p.unlink()
     # word-by-word timings on the final track, for captions that light up as each word is spoken
     (out / "words.json").write_text(json.dumps({"words": all_words, "speed": speed}, indent=0) + "\n")
-    (out / "timing.json").write_text(json.dumps({"scene_seconds": timing, "voice_id": voice, "model": used, "speed": speed, "pause_s": pause}, indent=1) + "\n")
+    (out / "timing.json").write_text(json.dumps({"scene_seconds": timing, "voice_id": voice, "model": narrator_model, "speed": speed, "pause_s": pause, "demo_voices": demo}, indent=1) + "\n")
     src = out / "sources.json"
     log = json.loads(src.read_text()) if src.exists() else []
-    log.append({"file": "voice.mp3", "source": "ElevenLabs text to speech (premade library voice)", "voice_id": voice, "model": used, "speed": speed,
+    log.append({"file": "voice.mp3", "source": "ElevenLabs text to speech (premade library voice)", "voice_id": voice, "model": narrator_model, "speed": speed, "demo_voices": demo,
                 "license": "ElevenLabs terms for the account's plan", "credit_required": False})
     src.write_text(json.dumps(log, indent=1) + "\n")
     print(f"voice.mp3 {sum(timing):.1f}s over {len(timing)} scenes")

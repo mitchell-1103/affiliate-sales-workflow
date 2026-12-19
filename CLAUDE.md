@@ -76,6 +76,10 @@ Clean, efficient, and it fills up the space well. pipeline/space_check.py measur
 band inside the safe zone at the middle of each scene. The video-maker fixes anything over 20 percent (bigger text, a bigger
 or extra real visual); the reviewer fails over 30 percent. Clean beats crowded: one idea per scene, three stacked elements at most.
 
+## Show, don't claim (2026-12-19)
+A demo line plays the real thing: scene "voice" (premade library voice) or "design" (Voice Design from a description) in
+pipeline/narrate.py. Never say a voice, accent or effect is playing when the audio is only George.
+
 ## Voice (Mitch, 2026-12-18)
 ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept), 0.2 s
 between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.
