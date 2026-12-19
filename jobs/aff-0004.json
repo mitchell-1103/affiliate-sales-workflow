@@ -5,7 +5,9 @@
   "stage": "research",
   "status": "awaiting",
   "inputs": {},
-  "outputs": {},
+  "outputs": {
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6"
+  },
   "checks": {},
   "logs": [
     {
@@ -23,6 +25,6 @@
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T17:25:12Z"
+    "updated": "2026-12-19T17:25:24Z"
   }
 }
