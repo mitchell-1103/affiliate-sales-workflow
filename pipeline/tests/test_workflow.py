@@ -131,7 +131,7 @@ def test_next_action_follows_job(root, monkeypatch):
     job["outputs"]["issue_url"] = "https://github.com/x/y/issues/1"
     jobrecord.save(job, root)
     s = status_build.build(root)
-    assert (s["next"]["step"], s["next"]["who"]) == (2, "you") and s["next"]["links"][0][1].endswith("/issues/1")
+    assert (s["next"]["step"], s["next"]["who"]) == (2, "you") and s["next"]["links"] == []  # picking happens on the dashboard
     jobrecord.set_status(job, "video", "failed", "render crashed")
     jobrecord.save(job, root)
     s = status_build.build(root)

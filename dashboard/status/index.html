@@ -88,7 +88,7 @@ body.busy .idea .go::after{content:" · paused"}
 .detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
 .detail b{font-size:16px}.detail p{margin:2px 0 0;color:#d5dae6}.detail .l{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}}
-.idea{cursor:pointer;text-decoration:none;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;width:100%}.idea:hover b{text-decoration:underline}
+.idea{cursor:pointer;text-decoration:none;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;width:100%}.idea:disabled{cursor:default}.idea:hover b{text-decoration:underline}
 .idea .go{margin-left:auto;flex:none;font-size:13px;font-weight:750;color:#9fc4ff;align-self:center;white-space:nowrap}
 button.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--ok);color:#05200f;font:inherit;font-weight:750;font-size:15px;cursor:pointer}
 #modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}#modal.on{display:flex}
@@ -209,6 +209,9 @@ function renderNext(){
  let act="";
  if(n.step===5&&n.who==="you")act=tok()?`<div class="btns"><button class="b" id="watch" style="background:#2f6feb;color:#fff">Watch the video</button><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`
    :`<div class="btns"><a class="b" id="apr" href="${watch}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${watch}" target="_blank" rel="noopener">Watch first</a></div>`;
+ else if(n.step===2&&n.who==="you"){const C=(S.candidates||{}).candidates||[],ri=C.findIndex(x=>x.recommended&&!x.rejected),rec=ri>=0?ri+1:1;
+  act=tok()?`<div class="btns"><button class="b" id="pickrec" data-n="${rec}">Pick #${rec}${C[rec-1]?": "+esc(C[rec-1].title):""}</button><button class="b" id="seeideas" style="background:#2f6feb;color:#fff">See all ${C.length||10} ideas</button></div>`
+   :`<div class="btns"><button class="b" id="turnon">Turn on the buttons (one time, 2 min)</button></div><div class="note">Then you pick right here. No GitHub needed.</div>`}
  else if(showRetry)act=`<div class="btns"><button class="b" id="retry" data-cmd="${cmd}">${cmd==="approve"?"Approve again":"Try again"}</button>${btns(n.links)}</div>`;
  else if(n.idle&&tok()&&!S.busy)act=`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`;
  else if(n.links&&n.links.length)act=`<div class="btns">${btns(n.links)}</div>`;
@@ -217,6 +220,9 @@ function renderNext(){
  $("#next").innerHTML=`<div class="av">${av}</div><div class="t">${esc(n.title)}</div><div class="meta">Step ${esc(n.step)} of 7 · ${who}${more}</div>
  <div class="why">${esc(n.why)}</div>${S.busy?`<div class="fix busyline"><span class="spin" aria-hidden="true"></span><span>In progress for <b id="elapsed">${clock(Date.now()-S.busy.since)}</b> · buttons are paused until it's done</span></div>`:""}${crewHtml()}${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${act}${ytNote}`;
  const apr=$("#apr");if(apr)apr.onclick=()=>copyOpen("approve");
+ const pr=$("#pickrec");if(pr)pr.onclick=()=>confirmTap(pr,"Tap again to pick #"+pr.dataset.n,()=>say("pick "+pr.dataset.n));
+ const si=$("#seeideas");if(si)si.onclick=()=>$("#ideasBox").scrollIntoView({behavior:"smooth"});
+ const to=$("#turnon");if(to)to.onclick=connectPanel;
  const wv=$("#watch");if(wv)wv.onclick=()=>playVideo(watch);
  const a2=$("#apr2");if(a2)a2.onclick=()=>confirmTap(a2,"Tap again to approve",()=>say("approve"));
  const rj=$("#rej");if(rj)rj.onclick=()=>confirmTap(rj,"Tap again to reject",()=>say("reject"));
@@ -276,7 +282,7 @@ function renderMoney(){
 function renderIdeas(){
  const c=S.candidates;$("#ideasBox").hidden=!c;if(!c)return;
  $("#ideasH").textContent=`Ideas for ${c.date}`;
- $("#ideas").innerHTML=(c.candidates||[]).map((x,i)=>`<a class="idea ${x.recommended?"rec":""} ${x.rejected?"no":""}" data-pick="${i+1}" ${x.rejected?"":`href="${href(ISS())}" target="_blank" rel="noopener"`}><span class="num">${i+1}</span><div><b>${esc(x.title)}</b>${x.recommended?'<span class="pill">ROBOT SUGGESTS</span>':""}${x.offer?`<span class="pill o">${esc(x.offer)}</span>`:""}<span class="w">${esc(x.why||"")}${x.rejected?" · skipped: "+esc(x.rejected_reason||"breaks a rule"):""}</span></div>${x.rejected?"":'<span class="go">Pick this</span>'}</a>`).join("");
+ $("#ideas").innerHTML=(c.candidates||[]).map((x,i)=>`<button type="button" class="idea ${x.recommended?"rec":""} ${x.rejected?"no":""}" data-pick="${i+1}" ${x.rejected?"disabled":""}><span class="num">${i+1}</span><div><b>${esc(x.title)}</b>${x.recommended?'<span class="pill">ROBOT SUGGESTS</span>':""}${x.offer?`<span class="pill o">${esc(x.offer)}</span>`:""}<span class="w">${esc(x.why||"")}${x.rejected?" · skipped: "+esc(x.rejected_reason||"breaks a rule"):""}</span></div>${x.rejected?"":'<span class="go">Pick this</span>'}</button>`).join("");
 }
 function renderJobs(){
  const J=S.jobs||[];$("#jobsBox").hidden=!J.length;
@@ -292,7 +298,11 @@ async function load(){
 }
 $("#exb").addEventListener("click",()=>show(true));
 $("#flow").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;SEL=+b.dataset.i;render.user=true;renderFlow()});
-$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||!b.href)return;if(S&&S.busy||say.busy){e.preventDefault();toast("Already working on it. The buttons come back when it's done.");return}if(tok()&&S.current&&S.current.step===2){e.preventDefault();const g=b.querySelector(".go");confirmTap(g,"Tap again to pick #"+b.dataset.pick,()=>say("pick "+b.dataset.pick));return}copyOpen("pick "+b.dataset.pick)});$("#exb2").addEventListener("click",()=>show(false));
+$("#ideas").addEventListener("click",e=>{const b=e.target.closest(".idea");if(!b||b.disabled)return;
+ if(S&&S.busy||say.busy){toast("Already working on it. The buttons come back when it's done.");return}
+ if(!tok()){connectPanel();return}
+ if(!(S.current&&S.current.step===2)){toast("These ideas aren't waiting for a pick right now.");return}
+ const g=b.querySelector(".go");confirmTap(g,"Tap again to pick #"+b.dataset.pick,()=>say("pick "+b.dataset.pick))});$("#exb2").addEventListener("click",()=>show(false));
 // ---------- Live layer (GitHub Pages only): your token lives only in this browser; no Claude tokens are used ----------
 const OWNER="mitchell-1103",REPO="mitchell-1103/affiliate-sales-workflow",API="https://api.github.com/repos/"+REPO,KEY="aff_gh_token";
 const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
@@ -319,7 +329,7 @@ function nextOf(s,cur,j){const R=s.repo,issue=cur.issue_url||R+"/issues";
   if(/robot key/i.test(log))return{step:cur.step,who:"you",title:"Fix the robot key",why:"The robot key saved in GitHub is not a Claude key, so the robot can't log in.",fix:"On your computer run: claude setup-token. Copy the line it prints (starts with sk-ant-oat01-) and save it as the AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN secret (Update). Then tap Try again.",links:[["Open the secrets page",R+"/settings/secrets/actions"],["See the error",run]]};
   if(/youtube/i.test(log)&&/connect/i.test(log))return{step:6,who:"you",title:"Connect YouTube to post",why:"Your video is approved, but the robot can't post until YouTube is connected.",fix:"Follow the YouTube steps (about 10 minutes, once), save the YOUTUBE_TOKEN_JSON secret, then tap Approve again.",links:[["YouTube steps",R+"/blob/main/docs/setup.md#youtube"],["Open the secrets page",R+"/settings/secrets/actions"]]};
   return{step:cur.step,who:"you",title:cur.step===6?"Posting failed":`${(s.flow[cur.step]||{}).name} failed`,why:why||"The robot stopped with an error.",fix:cur.step===6?"Open the error to see what YouTube said. When it's fixed, tap Approve again.":"Tap Try again. If it fails twice in a row, open the error and send it to Claude.",links:[["See the error",run],["Open the issue",issue]]}}
- if(cur.step===2)return{step:2,who:"you",title:"Pick an idea",why:"Ideas are ready below.",fix:"Tap Pick this on an idea below (or reply pick N on the issue).",links:[["Open the issue",issue]]};
+ if(cur.step===2)return{step:2,who:"you",title:"Pick an idea",why:"Ideas are ready below.",fix:"",links:[]};
  if(cur.step===5){const rid=(j.outputs||{}).build_run_id;return{step:5,who:"you",title:"Watch and approve",why:`The video for ${cur.id} is ready and passed the checks.`,fix:`Tap Watch the video, download ${cur.id}-video under Artifacts (sign in to GitHub) and watch it. Then Approve or Reject.`,links:[["Watch the video",rid?`${R}/actions/runs/${rid}#artifacts`:issue],["Open the issue",issue]]}}
  if(cur.state==="done")return{step:cur.step,who:"robot",bot:"scout",idle:true,title:cur.step===5?"Rejected. Nothing was posted.":"Done",why:"The Scout robot finds new ideas every morning at 8 AM. Want them sooner? Tap Get ideas now.",fix:"",links:[]};
  const b=BOTS[STEP_BOT[cur.step]]||BOTS.helper;return{step:cur.step,who:"robot",title:(s.flow[cur.step]||{}).name+"…",why:`The ${b.name} robot ${b.job} for ${cur.id}. This page updates by itself.`,fix:"",links:[]}}

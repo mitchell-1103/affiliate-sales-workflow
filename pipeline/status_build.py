@@ -188,7 +188,7 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
     if step == 2:
         rec = next((i + 1 for i, c in enumerate((cands or {}).get("candidates", [])) if c.get("recommended")), None)
         return {"step": 2, "who": "you", "title": "Pick an idea", "why": f"{job['id']} has 10 ideas ready" + (f"; the robot suggests #{rec}." if rec else "."),
-                "fix": "Tap Pick this on an idea below (or reply pick N on the issue).", "links": [["Open the issue", issue]]}
+                "fix": "", "links": []}
     if step == 5:
         rid = job.get("outputs", {}).get("build_run_id")
         watch = f"{GH}/actions/runs/{rid}#artifacts" if rid else issue
