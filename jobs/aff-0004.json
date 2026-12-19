@@ -2,8 +2,8 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "script",
-  "status": "done",
+  "stage": "video",
+  "status": "failed",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -137,10 +137,16 @@
       "stage": "script",
       "status": "done",
       "msg": "script rewritten for review: scenes 2-4 now play three real Voice Design voices (same sentence), scenes 7 and 9 shortened; retention notes: none yet, nothing to avoid"
+    },
+    {
+      "at": "2026-12-19T22:03:00Z",
+      "stage": "video",
+      "status": "failed",
+      "msg": "Voice failed in narrate.py scene 2 (Voice Design): ElevenLabs needs the preview text to be at least 100 characters, but the scene line 'Lovely weather today, isn't it? I might go for a walk.' is 54. Fix: lengthen the say line of scenes 2-4 to 100+ characters (or let narrate.py pad and trim the preview), then retry. No video was rendered."
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T22:02:22Z"
+    "updated": "2026-12-19T22:03:00Z"
   }
 }
