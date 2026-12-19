@@ -23,4 +23,10 @@ Mitch (2026-12-19): production starts only with HIGH-QUALITY videos and animatio
 4. `python pipeline/render.py --job <id> --quality delivery`. Then grab frames at 0 s, 1 s and every 3 s with ffmpeg
    and look at them: fix and re-render if any frame is static text only, has text outside the safe zone, has text on
    same-coloured text, or captions out of sync.
+5. Fill the screen (Mitch, 2026-12-19: clean, efficient, fills up the space well): `python pipeline/space_check.py --job <id>`
+   measures the tallest empty band inside the safe zone at the middle of every scene. Over 20 percent: make the text bigger,
+   bring the visual up to fill the column, or add a real visual (product UI, icon row, waveform, a stat card) in the empty
+   band, then re-render. Clean, not crowded: one idea per scene, at most three stacked elements (headline, visual, captions),
+   even gaps between them. Then `python -I .claude/skills/yt-shorts/shorts.py check output/<id>.mp4` (yt-shorts: 9:16,
+   length, sound) must say ok.
 Set video done, or failed with the error.
