@@ -3,7 +3,7 @@
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
   "stage": "script",
-  "status": "running",
+  "status": "done",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -155,10 +155,16 @@
       "stage": "script",
       "status": "running",
       "msg": "build started"
+    },
+    {
+      "at": "2026-12-19T22:20:32Z",
+      "stage": "script",
+      "status": "done",
+      "msg": "script kept: scenes 2-4 play three real Voice Design voices, scenes 7 and 9 short; the 100-character preview limit is now handled by narrate.py (auto preview text), so the lines stay short; compliance OK 32.0 s, yt_checks pass; retention notes: none yet, nothing to avoid"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T22:19:59Z"
+    "updated": "2026-12-19T22:20:32Z"
   }
 }
