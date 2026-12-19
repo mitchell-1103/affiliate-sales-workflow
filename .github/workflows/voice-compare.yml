@@ -47,10 +47,10 @@ jobs:
       - name: Encrypt for the Claude session and save
         if: always()
         run: |
-          mkdir -p out voice-compare-out
+          O=voice-compare-out/$GITHUB_SHA; mkdir -p out $O
           K=$(openssl rand -hex 32)
-          for f in out/*; do openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$K" -in "$f" -out "voice-compare-out/$(basename "$f").enc"; done
-          printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey tools/voice-compare/claude-session-pub.pem -out voice-compare-out/key.bin
+          for f in out/*; do openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$K" -in "$f" -out "$O/$(basename "$f").enc"; done
+          printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey tools/voice-compare/claude-session-pub.pem -out $O/key.bin
           git config user.name "github-actions[bot]"; git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
           git add voice-compare-out
           git commit -qm "Voice comparison output (encrypted) [skip ci]"
