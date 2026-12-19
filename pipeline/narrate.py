@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -17,10 +18,19 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline import compliance  # noqa: E402
+
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128"
 
 
+def spoken(text: str) -> str:
+    """Never "dollars" twice (Mitch, 2026-12-19): "$20 dollars" -> "$20", so the voice says it once."""
+    return compliance.DOUBLE_DOLLAR.sub(lambda m: re.sub(r"\s+(?:us\s+)?(?:dollars?|bucks|usd)$", "", m.group(0), flags=re.I), text)
+
+
 def tts(text: str, voice: str, models: list[str], key: str) -> tuple[bytes, str]:
+    text = spoken(text)
     last = None
     for model in models:
         req = urllib.request.Request(API.format(voice=voice), method="POST",

@@ -18,6 +18,10 @@ def _load(name: str) -> dict:
     return json.loads((ROOT / "templates" / name).read_text())
 
 
+# "$20 dollars", "$5.99 USD", "$1M dollars": the $ sign is already read as "dollars".
+DOUBLE_DOLLAR = re.compile(r"\$\s?\d[\d,.]*\s*(?:k|m|million|billion|thousand)?\s+(?:us\s+)?(?:dollars?|bucks|usd)\b", re.I)
+
+
 def check(script: dict) -> dict:
     disc = _load("disclosure.json")
     brand = _load("brand.json")
@@ -71,6 +75,10 @@ def check(script: dict) -> dict:
         errors.append("no hook")
     elif re.match(r"^(hey|so|today|did you know|in this video)\b", hook.lower()):
         errors.append("hook starts with filler; start on the claim, number or question")
+    # Mitch, 2026-12-19, permanent: a price is said once ("twenty dollars"), never "dollars" twice ("$20 dollars").
+    for i, sc in enumerate(scenes):
+        for m in DOUBLE_DOLLAR.finditer(sc.get("say", "")):
+            errors.append(f"scene {i + 1} says dollars twice: {m.group(0)!r}; write '$20' or '20 dollars', not both")
     if scenes and hook and hook.lower() not in (scenes[0].get("say", "") + " " + scenes[0].get("text", "")).lower():
         warnings.append("scene 1 should show and say the hook at 0.0 s")
 

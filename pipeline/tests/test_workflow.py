@@ -188,3 +188,13 @@ def test_failure_shows_exact_run(root, monkeypatch):
     assert n["title"] == "Make the video failed" and ["See the error", "https://github.com/x/actions/runs/7"] in n["links"]
     jobrecord.set_status(job, "script", "failed", "The robot key saved in GitHub is not a Claude key. Run: https://github.com/x/actions/runs/8")
     assert status_build.next_action([], job, None)["title"] == "Fix the robot key"
+
+
+def test_price_never_says_dollars_twice():
+    from pipeline import narrate
+    s = json.loads((ROOT / "scripts" / "aff-0000.json").read_text())
+    s = copy.deepcopy(s)
+    s["scenes"][1]["say"] = "It costs $22 dollars a month."
+    assert any("dollars twice" in e for e in compliance.check(s)["errors"])
+    assert narrate.spoken("It costs $22 dollars a month.") == "It costs $22 a month."
+    assert narrate.spoken("twenty dollars") == "twenty dollars"

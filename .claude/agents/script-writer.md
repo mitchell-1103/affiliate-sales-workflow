@@ -12,3 +12,5 @@ Write scripts/<id>.json in the shape of scripts/aff-0000.json (the SAMPLE):
 - Every price, %, plan detail or stat is in facts[] with a source URL from the official site. No income claims, ever.
 - 3-5 hashtags. Title 4-8 words with the same promise as the hook.
 Then run `python pipeline/compliance.py --job <id>`; fix until OK. Set script done.
+
+Prices aloud (Mitch, 2026-12-19, permanent): write "$20" or "twenty dollars" in `say`, never both ("$20 dollars"); the $ is already read as "dollars". compliance.py rejects it.

@@ -58,6 +58,10 @@ Each has its own colour and tool and moves only while it is really working. The 
 run is going); it never needs a refresh. Every problem names the cause and links to the exact failing step.
 Unapproved videos never go anywhere public: the page plays the private build artifact with Mitch's token.
 
+## Prices aloud (Mitch, 2026-12-19, permanent, every video)
+Say a price once: "$20" or "twenty dollars", never "dollars" twice ("$20 dollars", "$5 USD"). compliance.py rejects it
+in any scene's spoken line, and narrate.py strips a doubled word before the voice is made.
+
 ## Voice (Mitch, 2026-12-18)
 ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), slightly faster: speed 1.08 (ffmpeg atempo, pitch kept), 0.2 s
 between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.
