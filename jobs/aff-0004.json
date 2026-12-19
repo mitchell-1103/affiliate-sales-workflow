@@ -2,8 +2,8 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "video",
-  "status": "failed",
+  "stage": "script",
+  "status": "running",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -12,7 +12,7 @@
   },
   "outputs": {
     "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6",
-    "build_run_id": "50531180880",
+    "build_run_id": "50534558106",
     "video": "output/aff-0004.mp4"
   },
   "checks": {
@@ -101,10 +101,22 @@
       "stage": "video",
       "status": "failed",
       "msg": "Review: the video claims three invented voices with different accents, but the audio is one George voice, so it misleads viewers. Fix: make three real Voice Design voices (library or designed, no real people) and play them in scenes 2-4, or rewrite the script so it does not claim them. Also shorten scenes 7 and 9 to 4 s or less."
+    },
+    {
+      "at": "2026-12-19T20:14:58Z",
+      "stage": "script",
+      "status": "queued",
+      "msg": "Mitch asked to retry the build"
+    },
+    {
+      "at": "2026-12-19T20:14:58Z",
+      "stage": "script",
+      "status": "running",
+      "msg": "build started"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T19:47:21Z"
+    "updated": "2026-12-19T20:14:58Z"
   }
 }
