@@ -40,6 +40,13 @@ data/research/<date>/candidates.json · data/<id>/topic.json · scripts/<id>.jso
 ## Skills (installed from skills-lock.json by tools/install-skills.sh)
 - /last30days: research (researcher). /hyperframes: video (video-maker). /impeccable: any change to the dashboard or a landing page.
 - Claude's loop is NOT set up (Mitch, 2026-12-18: hold for now).
+- YouTube agent skills (Mitch, 2026-12-19): 8 of pedrambuilds/youtube-agent-skill's 12, copied unchanged at a pinned commit
+  (.claude/skills/yt-skills.lock.json; tools/check_yt_skills.py fails on any change). In the flow: yt-retention (weekly
+  "Retention notes" workflow + pipeline/retention.py -> data/retention/notes.md, read by script-writer and researcher),
+  yt-hook (three openings), yt-human, yt-title, yt-seo (pipeline/yt_checks.py), yt-ideas (researcher outliers). Local only,
+  with Claude in Chrome: yt-stats, yt-reply (drafts; posts only on Mitch's yes; any reply that names the product or link
+  starts with "#ad"), yt-retention by hand. Skipped: yt-script, yt-thumb, yt-shorts, yt-plan (reasons in the lock file).
+  This file wins where a skill differs (hook at 0.0 s, 20-45 s, Mitch approves every video).
 
 ## Secrets
 .env locally, GitHub secrets in Actions: CLAUDE_CODE_OAUTH_TOKEN, AFFILIATE_LINK, ELEVENLABS_API_KEY (optional),

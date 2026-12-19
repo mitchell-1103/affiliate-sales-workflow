@@ -18,3 +18,6 @@ dashboard/status/status.json
 .agents/
 client_secret.json
 token-youtube.json
+
+# retention curves and transcripts (pipeline/retention.py): private, never saved
+.retention/

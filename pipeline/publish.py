@@ -21,6 +21,9 @@ sys.path.insert(0, str(ROOT))
 from pipeline import compliance, jobrecord  # noqa: E402
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# Asked for only at sign-in, so pipeline/retention.py can read the audience-retention curve (read only).
+# Uploads keep refreshing with SCOPES alone, so a token signed in before this still posts.
+SIGN_IN_SCOPES = SCOPES + ["https://www.googleapis.com/auth/yt-analytics.readonly"]
 SECRET = ROOT / os.environ.get("YOUTUBE_CLIENT_SECRET", "client_secret.json")
 TOKEN = ROOT / os.environ.get("YOUTUBE_TOKEN", "token-youtube.json")
 
@@ -89,7 +92,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.auth:
         from google_auth_oauthlib.flow import InstalledAppFlow
-        creds = InstalledAppFlow.from_client_secrets_file(str(SECRET), SCOPES).run_local_server(port=0)
+        creds = InstalledAppFlow.from_client_secrets_file(str(SECRET), SIGN_IN_SCOPES).run_local_server(port=0)
         TOKEN.write_text(creds.to_json())
         print("signed in; saved", TOKEN.name)
         return 0
