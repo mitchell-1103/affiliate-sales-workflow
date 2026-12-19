@@ -6,6 +6,7 @@ Prints the action taken (or "ignored"). Only the approver's own reply with owner
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -13,6 +14,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from dashboard.server import decide, pick, retry  # noqa: E402
+from pipeline import jobrecord, youtube_limit  # noqa: E402
+
+
+def limit_refusal(root: Path = ROOT, sister=False) -> str | None:
+    """Approve posts the video, so it waits while YouTube's daily upload limit is reached (Mitch, 2026-12-19). The
+    limit is shared with the stock Shorts channel (same Google project): templates/youtube-limit.json."""
+    try:
+        cfg = json.loads((root / "templates" / "youtube-limit.json").read_text())
+    except (OSError, ValueError):
+        cfg = {}
+    shared = cfg.get("shared_with")
+    own = youtube_limit.report("AI voice channel", jobrecord.all_jobs(root), int(cfg.get("daily_upload_budget") or 6),
+                               shared_with=shared)
+    if sister is False:
+        sister = youtube_limit.fetch_sister((shared or {}).get("status_url"))
+    return youtube_limit.refusal(own, sister)
 
 
 def handle(job: str, body: str, author: str, approver: str, association: str, root: Path = ROOT) -> str:
@@ -25,6 +42,9 @@ def handle(job: str, body: str, author: str, approver: str, association: str, ro
     if re.match(r"^retry\b", text):
         return retry(job, root)
     if re.match(r"^approve\b", text):
+        why = limit_refusal(root)
+        if why:
+            return f"Can't post now, nothing changed. {why}"
         return decide(job, True, root)
     if re.match(r"^reject\b", text):
         return decide(job, False, root)

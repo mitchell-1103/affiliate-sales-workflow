@@ -50,6 +50,13 @@ data/research/<date>/candidates.json · data/<id>/topic.json · scripts/<id>.jso
   and yt-thumb when Mitch makes a video by hand, yt-retention by hand.
   This file wins where a skill differs (hook at 0.0 s, 20-45 s, Mitch approves every video).
 
+## YouTube upload limit (Mitch, 2026-12-19, permanent, every dashboard that uploads)
+The page (and the local one) shows YouTube's daily upload limit as a chip at the top, shared with the stock Shorts channel
+(same Google project, about 6 uploads a day, resets at midnight Pacific = 3 AM Toronto). At the limit Approve and "Approve again"
+go grey with the reason, and issuebot answers "approve" with "Can't post now" (nothing changes). templates/youtube-limit.json
+holds the budget and the Shorts status.json address; status.json carries "youtube_limit"; publish.py records each upload.
+pipeline/youtube_limit.py and dashboard/status/yt-limit.js are identical in both repos (templates/youtube-limit.lock.json).
+
 ## Secrets
 .env locally, GitHub secrets in Actions: CLAUDE_CODE_OAUTH_TOKEN, AFFILIATE_LINK, ELEVENLABS_API_KEY (optional),
 SCRAPECREATORS_API_KEY (optional, more last30days sources). Never print or commit them.

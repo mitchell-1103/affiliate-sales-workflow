@@ -28,7 +28,7 @@ body.example .ex{display:block}
 .next.you .meta{color:#e6cf7a}.next.fail .meta{color:#ffb1b3}
 .next .why{color:#d5dae6;max-width:70ch}.next .fix{background:#ffffff12;border-radius:12px;padding:10px 14px;font-weight:600;max-width:80ch}
 .next .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-.next .note{font-size:14px;color:#c3c8d6}.next .note a{color:#9fc4ff}
+.next .note{font-size:14px;color:#c3c8d6}.next .note.err{color:#ffb4b4}.next .note a{color:#9fc4ff}
 a.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;background:#2f6feb;color:#fff;font-weight:750;text-decoration:none;font-size:15px}
 a.b:first-child{background:var(--ok);color:#05200f}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:600px){.next{grid-template-columns:minmax(0,1fr);padding:18px}.next>.av{grid-row:auto;width:64px;height:64px}}
@@ -141,10 +141,12 @@ td a{color:#9fc4ff}
 .foot{color:var(--mut);font-size:13px;margin-top:8px}
 section{margin-bottom:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button.b:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.7)}
+.ytl{font-size:12px;border-radius:20px;padding:3px 11px;border:1px solid #2a3042;font-variant-numeric:tabular-nums;cursor:help;white-space:nowrap}.ytl.ok{color:#7ee2a8}.ytl.warn{color:#ffb84d;border-color:#7a5a1f}.ytl.bad{color:#fff;background:#5a1d22;border-color:#ff4d4f;font-weight:700}
 </style></head>
 <body>
 <main>
- <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="samplechip" hidden>Sample video</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span class="chip" id="snap">loading…</span></div></div>
+ <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="samplechip" hidden>Sample video</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span id="ytchip"></span> <span class="chip" id="snap">loading…</span></div></div>
  <div class="niche" id="niche"></div>
  <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
  <div id="next" class="next"><div class="t">Loading…</div></div>
@@ -160,7 +162,12 @@ section{margin-bottom:16px}
 </main>
 <div id="toast" role="status"></div>
 <div id="modal"></div>
+<script src="yt-limit.js"></script>
 <script>
+// YouTube's daily upload limit (Mitch, 2026-12-19): the same chip and grey buttons as the Shorts page (yt-limit.js is
+// identical in both repos). Approve posts the video, so it greys out at the limit; reject and pick never upload.
+const ytNo=()=>window.YTL?YTL.blocked("approve",["approve"],[]):"";
+function ytChip(){const c=document.getElementById("ytchip");if(c&&window.YTL)c.innerHTML=YTL.chip()}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -207,15 +214,16 @@ function renderNext(){
  const yt=(S.checks||[]).find(c=>c.id==="youtube");
  const watch=href((n.links&&n.links[0]||[])[1]);
  let act="";
- if(n.step===5&&n.who==="you")act=tok()?`<div class="btns"><button class="b" id="watch" style="background:#2f6feb;color:#fff">Watch the video</button><button class="b" id="apr2">Approve</button><button class="b red" id="rej">Reject</button></div>`
-   :`<div class="btns"><a class="b" id="apr" href="${watch}" target="_blank" rel="noopener">Approve (copies the reply)</a><a class="b" style="background:#3a3f4f;color:#fff" href="${watch}" target="_blank" rel="noopener">Watch first</a></div>`;
+ if(n.step===5&&n.who==="you")act=tok()?`<div class="btns"><button class="b" id="watch" style="background:#2f6feb;color:#fff">Watch the video</button><button class="b" id="apr2" ${ytNo()?`disabled title="${esc(ytNo())}"`:""}>Approve</button><button class="b red" id="rej">Reject</button></div>`
+   :`<div class="btns">${ytNo()?`<button class="b" disabled title="${esc(ytNo())}">Approve (copies the reply)</button>`:`<a class="b" id="apr" href="${watch}" target="_blank" rel="noopener">Approve (copies the reply)</a>`}<a class="b" style="background:#3a3f4f;color:#fff" href="${watch}" target="_blank" rel="noopener">Watch first</a></div>`;
  else if(n.step===2&&n.who==="you"){const C=(S.candidates||{}).candidates||[],ri=C.findIndex(x=>x.recommended&&!x.rejected),rec=ri>=0?ri+1:1;
   act=tok()?`<div class="btns"><button class="b" id="pickrec" data-n="${rec}">Pick #${rec}${C[rec-1]?": "+esc(C[rec-1].title):""}</button><button class="b" id="seeideas" style="background:#2f6feb;color:#fff">See all ${C.length||10} ideas</button></div>`
    :`<div class="btns"><button class="b" id="turnon">Turn on the buttons (one time, 2 min)</button></div><div class="note">Then you pick right here. No GitHub needed.</div>`}
- else if(showRetry)act=`<div class="btns"><button class="b" id="retry" data-cmd="${cmd}">${cmd==="approve"?"Approve again":"Try again"}</button>${btns(n.links)}</div>`;
+ else if(showRetry)act=`<div class="btns"><button class="b" id="retry" data-cmd="${cmd}" ${cmd==="approve"&&ytNo()?`disabled title="${esc(ytNo())}"`:""}>${cmd==="approve"?"Approve again":"Try again"}</button>${btns(n.links)}</div>`;
  else if(n.idle&&tok()&&!S.busy)act=`<div class="btns"><button class="b" id="startnow">Get ideas now</button></div>`;
  else if(n.links&&n.links.length)act=`<div class="btns">${btns(n.links)}</div>`;
- const ytNote=n.step===5&&n.who==="you"&&yt&&yt.state!=="ok"?`<div class="note">Heads-up: posting also needs YouTube connected. <a href="${href((yt.links[0]||[])[1])}" target="_blank" rel="noopener">Connect YouTube</a> before or after you approve.</div>`:"";
+ const yl=window.YTL&&YTL.state(),limNote=(n.step===5||n.step===6)&&n.who==="you"&&yl&&yl.full?`<div class="note err"><b>YouTube upload limit reached.</b> ${esc(yl.why)} Approve stays grey until then; the video waits safely.</div>`:"";
+ const ytNote=limNote+(n.step===5&&n.who==="you"&&yt&&yt.state!=="ok"?`<div class="note">Heads-up: posting also needs YouTube connected. <a href="${href((yt.links[0]||[])[1])}" target="_blank" rel="noopener">Connect YouTube</a> before or after you approve.</div>`:"");
  $("#next").className="next "+cls;
  $("#next").innerHTML=`<div class="av">${av}</div><div class="t">${esc(n.title)}</div><div class="meta">Step ${esc(n.step)} of 7 · ${who}${more}</div>
  <div class="why">${esc(n.why)}</div>${S.busy?`<div class="fix busyline"><span class="spin" aria-hidden="true"></span><span>In progress for <b id="elapsed">${clock(Date.now()-S.busy.since)}</b> · buttons are paused until it's done</span></div>`:""}${crewHtml()}${n.fix?`<div class="fix">${esc(n.fix)}</div>`:""}${act}${ytNote}`;
@@ -293,7 +301,7 @@ function render(){document.body.classList.toggle("busy",!!(S&&S.busy)||!!say.bus
 function show(ex){render.user=false;S=ex?window.__EXAMPLE__:(typeof applyLive==="function"?applyLive(REAL):REAL);document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
 async function load(){
  if(window.__STATUS__){REAL=window.__STATUS__;return show(false)}
- try{const first=!REAL;REAL=await (await fetch("status.json?t="+Date.now())).json();if(first)show(false);else if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}}
+ try{const first=!REAL;REAL=await (await fetch("status.json?t="+Date.now())).json();try{await YTL.load(REAL.youtube_limit)}catch(e){}ytChip();if(first)show(false);else if(!document.body.classList.contains("example")){S=applyLive(REAL);render()}}
  catch(e){$("#next").innerHTML='<div class="big">!</div><div class="t">No status yet</div><div class="why">Run: python pipeline/status_build.py</div>'}
 }
 $("#exb").addEventListener("click",()=>show(true));
@@ -417,6 +425,7 @@ async function poll(){
 async function rebuild(){try{await gh("/actions/workflows/status.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})}catch(e){}}
 async function say(text){
  if(say.busy||(S&&S.busy)){toast("Already working on it. The buttons come back when it's done.");return false}
+ if(/^approve\b/i.test(String(text).trim())&&ytNo()){toast(YTL.state().why);return false}
  say.busy=true;document.body.classList.add("busy");try{return await say2(text)}finally{say.busy=false;S=applyLive(REAL);render()}
 }
 async function say2(text){
