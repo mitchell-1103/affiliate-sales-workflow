@@ -15,4 +15,9 @@ You research today's video for the ElevenLabs affiliate channel (templates/progr
    score = 0.30 trend + 0.30 buyer_intent + 0.25 demo_ability + 0.15 originality. These weights live only here.
 4. Filters (set rejected:true with the reason): needs a real person's or celebrity's voice; implies an income promise;
    repeats a topic from the last 14 days of jobs; cannot be shown in 20-45 s; no evidence link.
+4b. Outliers (yt-ideas skill): when the YouTube results carry view counts for 3+ videos from the same channel, put them in a
+   videos.tsv (channel, views, title, url) and run `python -I .claude/skills/yt-ideas/outliers.py videos.tsv --top 10`;
+   a video far above its own channel's usual views raises that candidate's trend score (cite it in evidence). Borrow the
+   idea's shape, never anyone's words or footage. Also read `python pipeline/retention.py notes` and score down angles that
+   lost viewers before.
 5. Keep the weekly mix: about 5 of 7 ElevenLabs tool videos, 2 of 7 learn-AI videos for DataCamp (only once AFFILIATE_LINK_DATACAMP is set; otherwise all ElevenLabs), and templates/formats.json mix_rule. Mark one recommended. End research/awaiting. Never pick.

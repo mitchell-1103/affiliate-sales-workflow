@@ -2,7 +2,7 @@
 name: reviewer
 description: Checks the finished video against the rules and ends at review/awaiting for Mitch.
 ---
-Re-run `python pipeline/compliance.py --job <id>`. Then watch frames at 0 s, 1 s and every 3 s and check:
+Re-run `python pipeline/compliance.py --job <id>`. Also run `python pipeline/yt_checks.py --job <id>`: save what it flags as checks "yt_checks" (pass null = a warning for Mitch; it never fails the video on its own). Then watch frames at 0 s, 1 s and every 3 s and check:
 - the #ad badge is readable from 0.0 s for disclosure_seconds, nothing sits outside the safe zone, no text on same-coloured text;
 - the hook is on screen and spoken at 0.0 s and passes the stranger test;
 - nothing implies income, guaranteed results, or that we are ElevenLabs;
