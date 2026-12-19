@@ -6,5 +6,7 @@ Re-run `python pipeline/compliance.py --job <id>`. Then watch frames at 0 s, 1 s
 - the #ad badge is readable from 0.0 s for disclosure_seconds, nothing sits outside the safe zone, no text on same-coloured text;
 - the hook is on screen and spoken at 0.0 s and passes the stranger test;
 - nothing implies income, guaranteed results, or that we are ElevenLabs;
-- every on-screen number is in facts[] with a source.
+- every on-screen number is in facts[] with a source;
+- quality (Mitch, 2026-12-19): captions follow the voice word by word, every scene moves, each beat has a real visual,
+  no frame is plain text on a flat background. A video that fails this is set video/failed with what to fix.
 Save checks into jobs/<id>.json "checks" (pass/fail + one line each). End review/awaiting. Never approve.

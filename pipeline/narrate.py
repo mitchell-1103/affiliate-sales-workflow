@@ -8,6 +8,7 @@ at least as long as its spoken line plus a short pause, so compose.py never cuts
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import re
 import os
@@ -29,16 +30,46 @@ def spoken(text: str) -> str:
     return compliance.DOUBLE_DOLLAR.sub(lambda m: re.sub(r"\s+(?:us\s+)?(?:dollars?|bucks|usd)$", "", m.group(0), flags=re.I), text)
 
 
-def tts(text: str, voice: str, models: list[str], key: str) -> tuple[bytes, str]:
+TIMED = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
+
+
+def words_of(alignment: dict) -> list[dict]:
+    """Character timings from ElevenLabs -> one entry per word: {"w", "start", "end"} in seconds."""
+    out, cur = [], None
+    for ch, a, b in zip(alignment["characters"], alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]):
+        if ch.isspace():
+            if cur:
+                out.append(cur)
+            cur = None
+            continue
+        if cur is None:
+            cur = {"w": ch, "start": a, "end": b}
+        else:
+            cur["w"] += ch
+            cur["end"] = b
+    if cur:
+        out.append(cur)
+    return out
+
+
+def tts(text: str, voice: str, models: list[str], key: str) -> tuple[bytes, str, list[dict]]:
+    """Returns (mp3 bytes, model used, word timings). Word timings come from the with-timestamps endpoint
+    (for captions synced to the voice); if that endpoint refuses, the plain one is used and words is []."""
     text = spoken(text)
     last = None
     for model in models:
-        req = urllib.request.Request(API.format(voice=voice), method="POST",
-                                     data=json.dumps({"text": text, "model_id": model}).encode(),
-                                     headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+        body = json.dumps({"text": text, "model_id": model}).encode()
+        hdr = {"xi-api-key": key, "Content-Type": "application/json"}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(TIMED.format(voice=voice), method="POST", data=body, headers=hdr), timeout=120) as r:
+                j = json.loads(r.read())
+            return base64.b64decode(j["audio_base64"]), model, words_of(j.get("alignment") or j.get("normalized_alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
+        except (urllib.error.HTTPError, KeyError, ValueError):
+            pass
+        req = urllib.request.Request(API.format(voice=voice), method="POST", data=body, headers={**hdr, "Accept": "audio/mpeg"})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read(), model
+                return r.read(), model, []
         except urllib.error.HTTPError as e:
             last = f"{model}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
             if e.code in (401, 403) and "model" not in last.lower():
@@ -67,10 +98,12 @@ def main(argv=None) -> int:
     script = json.loads((ROOT / "scripts" / f"{a.job}.json").read_text())
     out = ROOT / "assets" / a.job
     out.mkdir(parents=True, exist_ok=True)
-    clips, timing = [], []
+    clips, timing, all_words = [], [], []
     for i, s in enumerate(script["scenes"]):
         raw = out / f"voice-{i:02d}-raw.mp3"
-        audio, used = tts(s["say"], voice, models, key)
+        audio, used, words = tts(s["say"], voice, models, key)
+        start = sum(timing)
+        all_words += [{"w": w["w"], "scene": i, "start": round(start + w["start"] / speed, 3), "end": round(start + w["end"] / speed, 3)} for w in words]
         raw.write_bytes(audio)
         clip = out / f"voice-{i:02d}.wav"
         # slightly faster, same pitch (Mitch, 2026-12-18)
@@ -92,6 +125,8 @@ def main(argv=None) -> int:
                     str(out / "voice.mp3")], check=True, cwd=out)
     for p in parts + [c for c, _ in clips] + [lst]:
         p.unlink()
+    # word-by-word timings on the final track, for captions that light up as each word is spoken
+    (out / "words.json").write_text(json.dumps({"words": all_words, "speed": speed}, indent=0) + "\n")
     (out / "timing.json").write_text(json.dumps({"scene_seconds": timing, "voice_id": voice, "model": used, "speed": speed, "pause_s": pause}, indent=1) + "\n")
     src = out / "sources.json"
     log = json.loads(src.read_text()) if src.exists() else []

@@ -63,5 +63,10 @@ Say a price once: "$20" or "twenty dollars", never "dollars" twice ("$20 dollars
 in any scene's spoken line, and narrate.py strips a doubled word before the voice is made.
 
 ## Voice (Mitch, 2026-12-18)
-ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), slightly faster: speed 1.08 (ffmpeg atempo, pitch kept), 0.2 s
+ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept), 0.2 s
 between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.
+
+## Quality bar (Mitch, 2026-12-19, before production)
+High-quality videos and animations only: captions synced word by word (words.json), motion in every scene, a real
+visual per beat, no plain text on a flat background. Details in .claude/agents/video-maker.md; the reviewer fails it otherwise.
+A preview of the current look is made by the "Sample video" workflow and plays on the dashboard.

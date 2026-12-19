@@ -2,11 +2,25 @@
 name: video-maker
 description: Makes the voice-over and the vertical video with ElevenLabs and HyperFrames, and renders output/<id>.mp4.
 ---
-1. Voice: `python pipeline/narrate.py --job <id>` makes assets/<id>/voice.mp3 and timing.json with ElevenLabs
-   (premade library voice from templates/brand.json). If it fails, set video/failed with its error line; never skip the voice.
-2. `python pipeline/compose.py --job <id>` builds video/<id>/index.html (safe zones, #ad badge from 0.0 s).
-3. Make it look good with the **/hyperframes** skill (.claude/skills/hyperframes): real UI screenshots of the product,
-   waveform or caption animation, brand colours from templates/brand.json. Keep every text inside the safe zone,
-   keep the #ad badge for disclosure_seconds, keep scene timing. `npx hyperframes@0.10.46 check --json` must pass.
-4. `python pipeline/render.py --job <id> --quality delivery`. Look at 3 frames (ffmpeg) before you finish.
+Mitch (2026-12-19): production starts only with HIGH-QUALITY videos and animations. Text on a flat background is a fail.
+
+1. Voice: `python pipeline/narrate.py --job <id>` makes assets/<id>/voice.mp3, timing.json (scene lengths) and
+   words.json (every word's start/end on the final track). Voice = George at 1.13x (templates/brand.json). If it fails,
+   set video/failed with its error line; never skip the voice.
+2. `python pipeline/compose.py --job <id>` builds the base video/<id>/index.html (safe zones, #ad badge from 0.0 s, timing).
+3. Make it look great with the **/hyperframes** skill, and pick ready blocks from **/hyperframes-registry** before
+   hand-building anything. The quality bar, every video:
+   - Captions synced to the voice from words.json: 2-4 words on screen, the word being spoken lights up in the brand
+     accent, big and bold (Montserrat or Inter, 64-90 px), centred in the safe zone. Never a sentence-sized block.
+   - Motion in every scene: kinetic type for the hook and key numbers, a smooth transition at every scene change
+     (at most 4 s per visual), and something alive while the voice talks (waveform, subtle camera push, particles).
+   - A real visual for each beat: product screenshots or screen captures from ElevenLabs' official site, press kit or
+     affiliate brand assets (credit "Image: ElevenLabs" while visible), or clean generated UI and icons that never pretend
+     to be ElevenLabs' real interface. Brand colours from templates/brand.json.
+   - The hook hits at 0.0 s with motion, and the last frame flows back into the first (loop).
+   Keep every text inside the safe zone, keep the #ad badge for disclosure_seconds, keep the scene timing.
+   `npx hyperframes@0.10.46 check --json` must pass.
+4. `python pipeline/render.py --job <id> --quality delivery`. Then grab frames at 0 s, 1 s and every 3 s with ffmpeg
+   and look at them: fix and re-render if any frame is static text only, has text outside the safe zone, has text on
+   same-coloured text, or captions out of sync.
 Set video done, or failed with the error.

@@ -144,7 +144,7 @@ section{margin-bottom:16px}
 </style></head>
 <body>
 <main>
- <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span class="chip" id="snap">loading…</span></div></div>
+ <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="samplechip" hidden>Sample video</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span class="chip" id="snap">loading…</span></div></div>
  <div class="niche" id="niche"></div>
  <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
  <div id="next" class="next"><div class="t">Loading…</div></div>
@@ -415,16 +415,17 @@ async function say2(text){
  catch(e){toast(e.message);return false}
 }
 // Plays the finished video right here: the page downloads the private build artifact with your token and unzips it.
-async function playVideo(fallback){
- const m=$("#modal"),cur=S.current||{},rid=((LIVE.job&&LIVE.job.id===cur.id&&LIVE.job.outputs)||{}).build_run_id||(String(fallback).match(/runs\/(\d+)/)||[])[1];
- m.innerHTML=`<div class="box vid" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh">${esc(cur.topic||cur.id||"Your video")}</h3><div id="vbody" class="busyline"><span class="spin" aria-hidden="true"></span><span>Loading the video…</span></div><div class="row2"><button class="b no" id="kclose">Close</button></div></div>`;
+async function playVideo(fallback,opt={}){
+ const m=$("#modal"),cur=S.current||{},rid=opt.run||((LIVE.job&&LIVE.job.id===cur.id&&LIVE.job.outputs)||{}).build_run_id||(String(fallback).match(/runs\/(\d+)/)||[])[1];
+ const name=opt.name||`${cur.id}-video`,title=opt.title||cur.topic||cur.id||"Your video";
+ m.innerHTML=`<div class="box vid" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh">${esc(title)}</h3><div id="vbody" class="busyline"><span class="spin" aria-hidden="true"></span><span>Loading the video…</span></div><div class="row2"><button class="b no" id="kclose">Close</button></div></div>`;
  m.classList.add("on");const close=()=>{const v=m.querySelector("video");if(v){v.pause();URL.revokeObjectURL(v.src)}m.classList.remove("on")};$("#kclose").onclick=close;
  const fail=msg=>{$("#vbody").outerHTML=`<p>${esc(msg)} <a href="${href(fallback)}" target="_blank" rel="noopener">Open it on GitHub instead</a> (download it under Artifacts).</p>`};
  try{
   if(!rid)throw new Error("This video has no build yet.");
   const a=await gh(`/actions/runs/${rid}/artifacts`);if(!a.ok)throw new Error(`GitHub said ${a.status}.`);
-  const art=((await a.json()).artifacts||[]).find(x=>x.name===`${cur.id}-video`);if(!art)throw new Error("The video file isn't in that build.");
-  if(art.expired)throw new Error("This video file has expired (GitHub keeps it 90 days). Tap Try again to make it again.");
+  const art=((await a.json()).artifacts||[]).find(x=>x.name===name);if(!art)throw new Error("The video file isn't in that build.");
+  if(art.expired)throw new Error(opt.name?"This sample has expired. Make a new one.":"This video file has expired (GitHub keeps it 90 days). Tap Try again to make it again.");
   const z=await fetch(`${API}/actions/artifacts/${art.id}/zip`,{headers:hdr()});if(!z.ok)throw new Error(`GitHub said ${z.status}.`);
   const mp4=await unzipFirst(new Uint8Array(await z.arrayBuffer()));
   const url=URL.createObjectURL(new Blob([mp4],{type:"video/mp4"}));
@@ -471,6 +472,19 @@ function connectPanel(){
    m.classList.remove("on");keyChip();toast("Buttons are on.");poll()}catch(e){err.textContent=e.message}};
 }
 $("#keychip").addEventListener("click",connectPanel);keyChip();
+// ---------- Sample video: a preview of the current look and voice (private artifact, never posted) ----------
+const SAMPLE={run:null,going:false};
+async function sampleState(){if(!tok()||window.__STATUS__)return;try{const r=await gh("/actions/workflows/sample.yml/runs?per_page=5");if(!r.ok)return;const R=(await r.json()).workflow_runs||[];
+ SAMPLE.going=R.some(x=>x.status!=="completed");SAMPLE.run=R.find(x=>x.conclusion==="success")||null;SAMPLE.failed=!SAMPLE.going&&R[0]&&R[0].conclusion==="failure"?R[0]:null}catch(e){}
+ const c=$("#samplechip");c.hidden=false;c.textContent=SAMPLE.going?"Sample video: making…":SAMPLE.run?"Watch the sample video":"Make a sample video";c.disabled=SAMPLE.going;c.style.opacity=SAMPLE.going?.6:1}
+$("#samplechip").addEventListener("click",async()=>{const c=$("#samplechip");if(SAMPLE.going)return;
+ if(SAMPLE.run){const m=$("#modal");await playVideo(SAMPLE.run.html_url,{run:SAMPLE.run.id,name:"sample-video",title:"Sample video (made "+ago(SAMPLE.run.updated_at)+")"});
+  const row=m.querySelector(".row2");if(row){const b=document.createElement("button");b.className="b no";b.textContent="Make a new sample";b.onclick=()=>confirmTap(b,"Tap again to start",makeSample);row.prepend(b)}return}
+ confirmTap(c,"Tap again to make it (about 15 min)",makeSample)});
+async function makeSample(){$("#modal").classList.remove("on");SAMPLE.going=true;const c=$("#samplechip");c.textContent="Sample video: making…";c.disabled=true;
+ try{const r=await gh("/actions/workflows/sample.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});toast(r.status===204?"The Director robot is making a sample video (about 15 minutes).":`Not started: GitHub said ${r.status}.`)}catch(e){toast(e.message)}
+ setTimeout(sampleState,8000)}
+sampleState();setInterval(sampleState,30000);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){const v=e.target.querySelector("video");if(v)v.pause();e.target.classList.remove("on")}});
 load().then(poll);if(!window.__STATUS__){setInterval(load,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();poll()}})}
 }

@@ -1,0 +1,46 @@
+# A preview of the current look and voice, made from the sample script (scripts/aff-0000.json).
+# Start it from the dashboard ("Make a sample video") or the Actions tab. Nothing is saved to the repo or posted:
+# the video stays a private build artifact that the dashboard plays with Mitch's token.
+name: Sample video
+on: workflow_dispatch
+permissions: { contents: read, actions: read }
+concurrency: { group: affiliate-sample, cancel-in-progress: false }
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ANTHROPIC_MODEL: claude-sonnet-5-5
+      TOOLS: "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Agent"
+      NOTE: "Unattended GitHub Actions run; nobody can answer. Follow CLAUDE.md. Run everything in the foreground. Never set approved or rejected, never publish, never print secrets."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Get the tools ready
+        run: tools/robot-ready.sh video
+      - name: Make the video
+        run: |
+          set -o pipefail
+          python - <<'PY'
+          import sys; sys.path.insert(0, '.')
+          from pipeline import jobrecord as J
+          j = {"id": "aff-0000", "topic": "SAMPLE preview", "program": "elevenlabs", "stage": "video", "status": "running",
+               "inputs": {"sample": True}, "outputs": {}, "checks": {}, "logs": [], "timestamps": {"created": J.now(), "updated": J.now()}}
+          J.save(j)
+          PY
+          claude -p "$NOTE This is a SAMPLE preview so Mitch can judge the look and voice before production. Use the video-maker agent (.claude/agents/video-maker.md) to make aff-0000 from scripts/aff-0000.json at the full quality bar, with a small 'SAMPLE' label inside the safe zone. Then stop." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+          test -s output/aff-0000.mp4 || { echo "The video maker finished without rendering a video."; exit 1; }
+      - name: Check the video
+        run: |
+          set -o pipefail
+          claude -p "$NOTE Use the reviewer agent (.claude/agents/reviewer.md) on the SAMPLE video aff-0000 and print its checks. Do not change the video." \
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+      - uses: actions/upload-artifact@v4
+        with: { name: sample-video, path: output/aff-0000.mp4, if-no-files-found: error, retention-days: 30 }
