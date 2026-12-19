@@ -39,8 +39,8 @@ jobs:
           mkdir -p jobs scripts data/$JOB assets/$JOB
           cp ../state/jobs/$JOB.json jobs/; cp ../state/scripts/$JOB.json scripts/; cp ../state/data/$JOB/topic.json data/$JOB/
           echo "[]" > assets/$JOB/sources.json   # the old build's cards and music are not kept: the editor remakes them
-          echo "=== B: ElevenLabs George, speed 1.08, 0.2 s between lines"
-                    python ../tools/voice-compare/eleven_narration.py --shorts . --job $JOB
+          echo "=== George via the Shorts pipeline's own narrate.py (locked voice, speed 1.13)"
+          python pipeline/narrate.py --job $JOB 2>&1 | tail -n 20
           python pipeline/editor.py --job $JOB 2>&1 | tail -n 30
           cp output/$JOB.mp4 ../out/D-george-1.13.mp4
           cp assets/$JOB/narration.json ../out/B-narration.json
