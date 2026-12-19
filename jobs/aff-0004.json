@@ -1,12 +1,18 @@
 {
   "id": "aff-0004",
-  "topic": "",
+  "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "research",
-  "status": "awaiting",
-  "inputs": {},
+  "stage": "script",
+  "status": "running",
+  "inputs": {
+    "candidate": {
+      "date": "2026-12-19",
+      "index": 0
+    }
+  },
   "outputs": {
-    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6"
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6",
+    "build_run_id": "50531180880"
   },
   "checks": {},
   "logs": [
@@ -21,10 +27,28 @@
       "stage": "research",
       "status": "awaiting",
       "msg": "10 ideas ready"
+    },
+    {
+      "at": "2026-12-19T19:41:34Z",
+      "stage": "research",
+      "status": "done",
+      "msg": "Mitch picked #1"
+    },
+    {
+      "at": "2026-12-19T19:41:34Z",
+      "stage": "script",
+      "status": "queued",
+      "msg": ""
+    },
+    {
+      "at": "2026-12-19T19:41:34Z",
+      "stage": "script",
+      "status": "running",
+      "msg": "build started"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T17:25:24Z"
+    "updated": "2026-12-19T19:41:34Z"
   }
 }

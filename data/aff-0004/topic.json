@@ -1,0 +1,22 @@
+{
+  "title": "Type a description, hear a voice: Voice Design v4 accents",
+  "offer": "elevenlabs",
+  "angle": "Guess the accent: designed from one sentence of text",
+  "format": "A01",
+  "intent": "reach",
+  "why": "Voice Design v4 launched Dec 16 with finer regional accents; viewers hear three invented voices and guess the accent. Uses library/designed voices only.",
+  "evidence": [
+    "https://elevenlabs.io/blog/voice-design-v4",
+    "https://releasebot.io/updates/eleven-labs"
+  ],
+  "score": 7.8,
+  "score_parts": {
+    "trend": 9,
+    "buyer_intent": 6,
+    "demo_ability": 9,
+    "originality": 7
+  },
+  "risks": "Check plan availability before saying who can use it; do not imitate a real person.",
+  "rejected": false,
+  "recommended": true
+}
