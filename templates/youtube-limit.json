@@ -1,0 +1,8 @@
+{
+ "about": "Mitch, 2026-12-19: every dashboard that uploads to YouTube shows the daily upload limit the same way and greys the buttons that would upload once it is hit. This channel and the stock Shorts channel sign in through the same Google Cloud project (docs/setup.md: reuse it), so their uploads share one budget: about 6 a day (10,000 API units, 1,600 per upload), reset at midnight Pacific (3 AM Toronto). Set shared_with to null if this channel ever gets its own Google project.",
+ "daily_upload_budget": 6,
+ "shared_with": {
+  "name": "Stock Shorts channel",
+  "status_url": "https://mitchell-1103.github.io/Short-Form-Content-Creation-Repository/status.json"
+ }
+}
