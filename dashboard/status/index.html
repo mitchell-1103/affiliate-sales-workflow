@@ -309,7 +309,7 @@ const tok=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 const LIVE={secrets:null,comments:[],runs:[],at:null,err:null,secErr:null,crew:null,job:null,secAt:0};
 const SECRET_OF={claude:["CLAUDE_CODE_OAUTH_TOKEN","AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN"],youtube:["YOUTUBE_TOKEN_JSON"],voice:["ELEVENLABS_API_KEY"],datacamp:["AFFILIATE_LINK_DATACAMP"],join:["AFFILIATE_LINK"]};
 const hdr=()=>tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
-async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
+async function gh(path,opt={}){const r=await fetch(API+path,{cache:"no-store",...opt,headers:{...hdr(),...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
  if(r.status===401){try{localStorage.removeItem(KEY)}catch(e){}keyChip();throw new Error("Your token stopped working. Tap Buttons to connect a new one.")}return r}
 const PEND="aff_pending";
 function pend(){try{return JSON.parse(localStorage.getItem(PEND)||"null")}catch(e){return null}}
@@ -334,7 +334,7 @@ function nextOf(s,cur,j){const R=s.repo,issue=cur.issue_url||R+"/issues";
  if(cur.state==="done")return{step:cur.step,who:"robot",bot:"scout",idle:true,title:cur.step===5?"Rejected. Nothing was posted.":"Done",why:"The Scout robot finds new ideas every morning at 8 AM. Want them sooner? Tap Get ideas now.",fix:"",links:[]};
  const b=BOTS[STEP_BOT[cur.step]]||BOTS.helper;return{step:cur.step,who:"robot",title:(s.flow[cur.step]||{}).name+"…",why:`The ${b.name} robot ${b.job} for ${cur.id}. This page updates by itself.`,fix:"",links:[]}}
 const runCmd=r=>{const t=(r.display_title||"").toLowerCase();return /·\s*approve/.test(t)?"approve":/·\s*reject/.test(t)?"reject":/·\s*(pick|retry)/.test(t)?"build":r.event==="issue_comment"?"other":"research"};
-function applyLive(base){
+function applyLive(base,opt={}){
  if(!base)return base;const s=JSON.parse(JSON.stringify(base));
  if(LIVE.secrets)for(const c of s.checks||[]){const n=SECRET_OF[c.id];if(n&&n.some(x=>LIVE.secrets.has(x))&&c.state!=="ok"){c.ok=true;c.state="ok";c.says="Saved. (Seen live just now.)"}}
  const bad=(s.checks||[]).filter(c=>c.state==="fail");
@@ -345,6 +345,7 @@ function applyLive(base){
  if(J&&cur&&J.id===cur.id&&Date.parse(J.timestamps.updated)>Date.parse(cur.updated)){const [st,state]=stepOf(J);cur.step=st;cur.state=state;cur.updated=J.timestamps.updated;cur.topic=J.topic||cur.topic;s.next=nextOf(s,cur,J);
   const row=(s.jobs||[]).find(x=>x.id===J.id);if(row){row.step=st;row.status=J.status;row.topic=J.topic||row.topic;row.timestamps=J.timestamps}}
  s.live={active,at:LIVE.at,crew:LIVE.crew};
+ if(opt.base)return s;
  if(bad.length){const c=bad[0];s.next={step:0,who:"you",title:c.name,why:c.says,fix:c.fix,links:c.links,left:bad.length};return s}
  const ip=pend();
  if(ip&&ip.kind==="ideas"){const r=runs.find(r=>runCmd(r)==="research"&&Date.parse(r.created_at)>=ip.at-30000);
@@ -353,12 +354,15 @@ function applyLive(base){
  // A tap you made (here or as a comment anywhere) counts as "in progress" until the job moves on or the run stops.
  let p=pend();
  if(p&&p.kind==="ideas")p=null;
- if(p&&(!cur||p.job!==cur.id||p.sig!==sig(cur)||Date.now()-p.at>90*60000)){setPend(null);p=null}
+ // Done waiting only when the job itself has moved off the step you acted on (or after 90 min).
+ const moved=x=>!cur||x.job!==cur.id||cur.step!==x.from||!["you","fail"].includes(cur.state);
+ if(p&&(moved(p)||Date.now()-p.at>90*60000)){setPend(null);p=null}
  if(!p&&cur){const c=LIVE.comments.filter(c=>c.user&&c.user.login.toLowerCase()===OWNER&&Date.parse(c.created_at)>Date.parse(cur.updated)-5000&&cmdOf(c.body)).pop();
-  if(c)p={...cmdOf(c.body),at:Date.parse(c.created_at),job:cur.id,sig:sig(cur)}}
+  if(c){const q={...cmdOf(c.body),at:Date.parse(c.created_at),job:cur.id,from:cur.step};if(!moved(q))p=q}}
  const failedCrew=LIVE.crew&&LIVE.crew.run.status==="completed"&&LIVE.crew.run.conclusion!=="success"&&LIVE.crew.run.conclusion!=="cancelled";
  if(p&&cur){
-  const last=runs.filter(r=>r.event==="issue_comment"&&Date.parse(r.created_at)>=p.at-30000)[0];
+  const mine=runs.filter(r=>r.event==="issue_comment"&&Date.parse(r.created_at)>=p.at-30000&&runCmd(r)!=="other");
+  const last=mine.find(r=>r.status!=="completed")||mine.find(r=>r.conclusion!=="cancelled"&&r.conclusion!=="skipped");
   if(last&&last.status==="completed"&&last.conclusion!=="success"){
    const st=LIVE.crew&&LIVE.crew.run.id===last.id&&LIVE.crew.steps.find(x=>x.conclusion==="failure");
    s.next={step:cur.step,who:"you",bot:st?st.bot:null,title:st?`The ${BOTS[st.bot].name} robot stopped`:"The robot hit a problem",why:"Nothing changed, so you can safely try again.",
@@ -421,7 +425,8 @@ async function say2(text){
  if(!num){toast("No open issue for this video.");return false}
  try{const r=await gh(`/issues/${num}/comments`,{method:"POST",body:JSON.stringify({body:text})});
   if(!r.ok){toast(`Not sent: GitHub said ${r.status}. Your token needs Issues: Read and write.`);return false}
-  LIVE.comments.push(await r.json());setPend({...cmdOf(text),at:Date.now(),job:REAL.current.id,sig:sig(applyLive(REAL).current||REAL.current)});toast(`Sent "${text}". The robots start within a minute.`);setTimeout(poll,4000);return true}
+  const base=applyLive(REAL,{base:true}).current||REAL.current;
+  LIVE.comments.push(await r.json());setPend({...cmdOf(text),at:Date.now(),job:base.id,from:base.step});toast(`Sent "${text}". The robots start within a minute.`);setTimeout(poll,4000);return true}
  catch(e){toast(e.message);return false}
 }
 // Plays the finished video right here: the page downloads the private build artifact with your token and unzips it.
@@ -436,7 +441,7 @@ async function playVideo(fallback,opt={}){
   const a=await gh(`/actions/runs/${rid}/artifacts`);if(!a.ok)throw new Error(`GitHub said ${a.status}.`);
   const art=((await a.json()).artifacts||[]).find(x=>x.name===name);if(!art)throw new Error("The video file isn't in that build.");
   if(art.expired)throw new Error(opt.name?"This sample has expired. Make a new one.":"This video file has expired (GitHub keeps it 90 days). Tap Try again to make it again.");
-  const z=await fetch(`${API}/actions/artifacts/${art.id}/zip`,{headers:hdr()});if(!z.ok)throw new Error(`GitHub said ${z.status}.`);
+  const z=await fetch(`${API}/actions/artifacts/${art.id}/zip`,{cache:"no-store",headers:hdr()});if(!z.ok)throw new Error(`GitHub said ${z.status}.`);
   const mp4=await unzipFirst(new Uint8Array(await z.arrayBuffer()));
   const url=URL.createObjectURL(new Blob([mp4],{type:"video/mp4"}));
   $("#vbody").outerHTML=`<video controls autoplay playsinline src="${url}"></video>`;
