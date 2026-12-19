@@ -2,8 +2,8 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "script",
-  "status": "done",
+  "stage": "video",
+  "status": "failed",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -161,10 +161,16 @@
       "stage": "script",
       "status": "done",
       "msg": "script kept: scenes 2-4 play three real Voice Design voices, scenes 7 and 9 short; the 100-character preview limit is now handled by narrate.py (auto preview text), so the lines stay short; compliance OK 32.0 s, yt_checks pass; retention notes: none yet, nothing to avoid"
+    },
+    {
+      "at": "2026-12-19T22:21:08Z",
+      "stage": "video",
+      "status": "failed",
+      "msg": "Voice failed in narrate.py scene 2 (Voice Design): the ElevenLabs API key is missing the voice_generation permission (HTTP 401). Fix: give the ELEVENLABS_API_KEY the Voice Generation permission, or change scenes 2-4 to library voices and say so, then tap Try again. No video was rendered."
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T22:20:32Z"
+    "updated": "2026-12-19T22:21:08Z"
   }
 }
