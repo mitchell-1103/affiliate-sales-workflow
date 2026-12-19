@@ -62,21 +62,43 @@ def voice_for(name: str, key: str) -> str:
     raise RuntimeError(f"no library voice called {name!r}; use one of {', '.join(LIBRARY)}")
 
 
-def designed(description: str, text: str, key: str) -> bytes:
-    """A Voice Design demo: ElevenLabs makes a new voice from a text description and speaks the line (a preview).
-    Needs the key's Voice Generation permission; says so plainly if it is missing."""
-    last = ""
-    for url, body in (("https://api.elevenlabs.io/v1/text-to-voice/design", {"voice_description": description, "text": text, "model_id": "eleven_ttv_v3"}),
-                      ("https://api.elevenlabs.io/v1/text-to-voice/create-previews", {"voice_description": description, "text": text})):
+def designed(description: str, text: str, key: str, models: list[str]) -> tuple[bytes, list[dict]]:
+    """A Voice Design demo: ElevenLabs makes a new voice from a text description, then that voice speaks the line.
+    Previews need 100+ characters of text, so a short line gets an auto-written preview; the new voice is saved for a
+    moment, speaks the real line (with word timings), and is deleted again so the voice library stays clean."""
+    if len(description) < 20:
+        description = description + ", clear and natural, speaking to a friend"
+    last, j = "", None
+    for url, body in (("https://api.elevenlabs.io/v1/text-to-voice/design", {"voice_description": description, "model_id": "eleven_ttv_v3"}),
+                      ("https://api.elevenlabs.io/v1/text-to-voice/create-previews", {"voice_description": description})):
+        body.update({"text": text} if len(text) >= 100 else {"auto_generate_text": True})
         try:
             j = _post(url, body, key)
-            return base64.b64decode(j["previews"][0]["audio_base_64"] if "audio_base_64" in j["previews"][0] else j["previews"][0]["audio_base64"])
+            break
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code} {e.read()[:200].decode(errors='replace')}"
-        except (KeyError, IndexError, ValueError) as e:
-            last = f"unexpected answer ({e})"
-    raise RuntimeError("Voice Design refused (" + last + "). Give the ElevenLabs key the Voice Generation permission, "
-                       "or use library voices (scene 'voice': 'Charlie') and say they are library voices.")
+    if not j or not j.get("previews"):
+        raise RuntimeError("Voice Design refused (" + last + "). Give the ElevenLabs key the Voice Generation permission, "
+                           "or use library voices (scene 'voice': 'Charlie') and say they are library voices.")
+    pv = j["previews"][0]
+    gid = pv.get("generated_voice_id")
+    try:
+        v = _post("https://api.elevenlabs.io/v1/text-to-voice", {"voice_name": f"affiliate demo {gid[:8]}", "voice_description": description,
+                                                               "generated_voice_id": gid}, key)
+    except urllib.error.HTTPError as e:
+        if len(text) >= 100:  # the preview already speaks the exact line
+            return base64.b64decode(pv.get("audio_base_64") or pv.get("audio_base64")), []
+        raise RuntimeError(f"Voice Design made the voice but could not save it to speak a short line (HTTP {e.code}). "
+                           "Give the ElevenLabs key the Voices: write permission, or make the line 100+ characters.") from e
+    vid = v["voice_id"]
+    try:
+        audio, _, words = tts(text, vid, models, key)
+        return audio, words
+    finally:
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/voices/{vid}", method="DELETE", headers={"xi-api-key": key}), timeout=60)
+        except (urllib.error.HTTPError, urllib.error.URLError):
+            print(f"note: could not delete the temporary designed voice {vid}")
 
 
 def words_of(alignment: dict) -> list[dict]:
@@ -150,7 +172,8 @@ def main(argv=None) -> int:
         # A demo line can use another voice: "voice" = a library voice name or id, "design" = a Voice Design description.
         # Demo voices are not sped up (they show the product as it sounds); words still come from the timings when given.
         if s.get("design"):
-            audio, used, words = designed(s["design"], spoken(s["say"]), key), "voice-design", []
+            audio, words = designed(s["design"], spoken(s["say"]), key, models)
+            used = "voice-design"
             demo.append({"scene": i + 1, "design": s["design"]})
         elif s.get("voice"):
             vid = voice_for(s["voice"], key)
