@@ -1,0 +1,29 @@
+{
+  "job": "aff-0004",
+  "format": "A01",
+  "title": "Guess this accent: one sentence made it",
+  "hook": "Guess where this voice is from.",
+  "hook_drafts": {
+    "result_first": "I typed one sentence and got this voice.",
+    "problem_first": "Can you place this accent?",
+    "moment_first": "Guess where this voice is from."
+  },
+  "scenes": [
+    {"text": "Guess where this voice is from", "say": "Guess where this voice is from.", "seconds": 3},
+    {"text": "Voice 1", "sub": "Where is it from?", "say": "Voice one. Listen to the vowels.", "seconds": 3.5},
+    {"text": "Voice 2", "sub": "Same sentence, new voice", "say": "Voice two. Same sentence, different place.", "seconds": 3.5},
+    {"text": "Voice 3", "sub": "Last one", "say": "Voice three. Make your guess.", "seconds": 3},
+    {"text": "None of them are real people", "sub": "All three were invented", "say": "None of these are real people. I invented all three.", "seconds": 3.5},
+    {"text": "I only typed a description", "sub": "Voice Design in ElevenLabs", "say": "I only typed a short description of the voice into ElevenLabs.", "seconds": 4},
+    {"text": "Describe it, hear it", "sub": "Age, accent, tone", "say": "Say the age, the accent and the tone. Then listen.", "seconds": 3.5},
+    {"text": "Try it yourself", "sub": "Link in description", "say": "Try it from the link in the description.", "seconds": 3},
+    {"text": "Which voice fooled you?", "say": "Which voice fooled you? Comment your guess, then guess where this voice is from.", "seconds": 4}
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nAll three voices are AI-generated from a text description, not real people. #MadeWithAI",
+  "hashtags": ["#ai", "#elevenlabs", "#aivoice", "#voicedesign", "#shorts"],
+  "facts": [
+    {"claim": "ElevenLabs Voice Design creates a voice from a text description", "source": "https://elevenlabs.io/blog/voice-design-v4"}
+  ]
+}

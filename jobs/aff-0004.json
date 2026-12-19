@@ -3,7 +3,7 @@
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
   "stage": "script",
-  "status": "running",
+  "status": "done",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -45,10 +45,16 @@
       "stage": "script",
       "status": "running",
       "msg": "build started"
+    },
+    {
+      "at": "2026-12-19T19:42:23Z",
+      "stage": "script",
+      "status": "done",
+      "msg": "script written; retention notes: none yet (no posted video has a curve), nothing to avoid"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T19:41:34Z"
+    "updated": "2026-12-19T19:42:23Z"
   }
 }
