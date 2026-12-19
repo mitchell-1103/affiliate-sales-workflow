@@ -2,8 +2,8 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "video",
-  "status": "failed",
+  "stage": "script",
+  "status": "running",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -12,7 +12,7 @@
   },
   "outputs": {
     "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6",
-    "build_run_id": "50545215385",
+    "build_run_id": "50547071895",
     "video": "output/aff-0004.mp4"
   },
   "checks": {
@@ -143,10 +143,22 @@
       "stage": "video",
       "status": "failed",
       "msg": "Voice failed in narrate.py scene 2 (Voice Design): ElevenLabs needs the preview text to be at least 100 characters, but the scene line 'Lovely weather today, isn't it? I might go for a walk.' is 54. Fix: lengthen the say line of scenes 2-4 to 100+ characters (or let narrate.py pad and trim the preview), then retry. No video was rendered."
+    },
+    {
+      "at": "2026-12-19T22:19:59Z",
+      "stage": "script",
+      "status": "queued",
+      "msg": "Mitch asked to retry the build"
+    },
+    {
+      "at": "2026-12-19T22:19:59Z",
+      "stage": "script",
+      "status": "running",
+      "msg": "build started"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T22:03:00Z"
+    "updated": "2026-12-19T22:19:59Z"
   }
 }
