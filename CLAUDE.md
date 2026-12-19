@@ -40,12 +40,14 @@ data/research/<date>/candidates.json · data/<id>/topic.json · scripts/<id>.jso
 ## Skills (installed from skills-lock.json by tools/install-skills.sh)
 - /last30days: research (researcher). /hyperframes: video (video-maker). /impeccable: any change to the dashboard or a landing page.
 - Claude's loop is NOT set up (Mitch, 2026-12-18: hold for now).
-- YouTube agent skills (Mitch, 2026-12-19): 8 of pedrambuilds/youtube-agent-skill's 12, copied unchanged at a pinned commit
-  (.claude/skills/yt-skills.lock.json; tools/check_yt_skills.py fails on any change). In the flow: yt-retention (weekly
-  "Retention notes" workflow + pipeline/retention.py -> data/retention/notes.md, read by script-writer and researcher),
-  yt-hook (three openings), yt-human, yt-title, yt-seo (pipeline/yt_checks.py), yt-ideas (researcher outliers). Local only,
-  with Claude in Chrome: yt-stats, yt-reply (drafts; posts only on Mitch's yes; any reply that names the product or link
-  starts with "#ad"), yt-retention by hand. Skipped: yt-script, yt-thumb, yt-shorts, yt-plan (reasons in the lock file).
+- YouTube agent skills (Mitch, 2026-12-19: all 12 of pedrambuilds/youtube-agent-skill, "apply whenever helpful"), copied
+  unchanged at a pinned commit (.claude/skills/yt-skills.lock.json; tools/check_yt_skills.py fails on any change). In the flow:
+  yt-retention (weekly "Retention notes" workflow + pipeline/retention.py -> data/retention/notes.md, read by script-writer
+  and researcher), yt-script (its read-the-notes-first step), yt-hook (three openings), yt-human, yt-title, yt-seo
+  (pipeline/yt_checks.py), yt-ideas (researcher outliers), yt-shorts (shorts.py check on every render: 9:16, length, sound).
+  Local, with Claude in Chrome or in chat: yt-stats, yt-reply (drafts; posts only on Mitch's yes; any reply that names the
+  product or link starts with "#ad"), yt-plan (a week plan that keeps the 3 reach / 2 consideration / 2 buyer mix), yt-script
+  and yt-thumb when Mitch makes a video by hand, yt-retention by hand.
   This file wins where a skill differs (hook at 0.0 s, 20-45 s, Mitch approves every video).
 
 ## Secrets
@@ -68,6 +70,11 @@ Unapproved videos never go anywhere public: the page plays the private build art
 ## Prices aloud (Mitch, 2026-12-19, permanent, every video)
 Say a price once: "$20" or "twenty dollars", never "dollars" twice ("$20 dollars", "$5 USD"). compliance.py rejects it
 in any scene's spoken line, and narrate.py strips a doubled word before the voice is made.
+
+## Fill the screen (Mitch, 2026-12-19, permanent, every video)
+Clean, efficient, and it fills up the space well. pipeline/space_check.py measures the finished pixels: the tallest empty
+band inside the safe zone at the middle of each scene. The video-maker fixes anything over 20 percent (bigger text, a bigger
+or extra real visual); the reviewer fails over 30 percent. Clean beats crowded: one idea per scene, three stacked elements at most.
 
 ## Voice (Mitch, 2026-12-18)
 ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept), 0.2 s

@@ -9,4 +9,7 @@ Re-run `python pipeline/compliance.py --job <id>`. Also run `python pipeline/yt_
 - every on-screen number is in facts[] with a source;
 - quality (Mitch, 2026-12-19): captions follow the voice word by word, every scene moves, each beat has a real visual,
   no frame is plain text on a flat background. A video that fails this is set video/failed with what to fix.
+Re-run `python pipeline/space_check.py --job <id>`: any scene over 30 percent empty is a fail (video/failed, name the scene
+and what to add); 20-30 percent is a warn. Re-run `python -I .claude/skills/yt-shorts/shorts.py check output/<id>.mp4`:
+anything other than ok is a fail.
 Save checks into jobs/<id>.json "checks" (pass/fail + one line each). End review/awaiting. Never approve.
