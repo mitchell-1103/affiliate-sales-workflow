@@ -3,7 +3,7 @@
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
   "stage": "video",
-  "status": "done",
+  "status": "failed",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -15,7 +15,44 @@
     "build_run_id": "50531180880",
     "video": "output/aff-0004.mp4"
   },
-  "checks": {},
+  "checks": {
+    "compliance": {
+      "pass": true,
+      "note": "compliance.py OK"
+    },
+    "yt_checks": {
+      "pass": true,
+      "note": "spoken lines, description, title, tags all pass"
+    },
+    "space_check": {
+      "pass": true,
+      "note": "worst scene 5 at 17.3% empty"
+    },
+    "shorts": {
+      "pass": true,
+      "note": "ok 1080x1920, 28.7 s"
+    },
+    "badge_and_safe_zone": {
+      "pass": true,
+      "note": "#ad badge visible at 0 s; text inside safe zone in sampled frames"
+    },
+    "quality": {
+      "pass": true,
+      "note": "word-by-word captions, motion and a real visual in each sampled scene"
+    },
+    "honesty": {
+      "pass": false,
+      "note": "Video says 'Voice one / Voice two. Same sentence, different place / Voice three / I invented all three' and shows three voice cards, but assets/aff-0004 has only one voice (George, plain text to speech). No Voice Design voices or accents are in the audio, so the video misleads viewers about what the product made."
+    },
+    "scene_length": {
+      "pass": false,
+      "note": "scene 9 lasts 5.09 s and scene 7 4.02 s; limit 4 s per visual (compliance warning)"
+    },
+    "facts": {
+      "pass": true,
+      "note": "only on-screen claim is Voice Design from a text description, sourced to elevenlabs.io blog"
+    }
+  },
   "logs": [
     {
       "at": "2026-12-19T17:24:03Z",
@@ -58,10 +95,16 @@
       "stage": "video",
       "status": "done",
       "msg": "voice (George 1.13x) and video rendered: 1080x1920, 28.7 s, space check 17.3% worst, yt-shorts ok"
+    },
+    {
+      "at": "2026-12-19T19:47:21Z",
+      "stage": "video",
+      "status": "failed",
+      "msg": "Review: the video claims three invented voices with different accents, but the audio is one George voice, so it misleads viewers. Fix: make three real Voice Design voices (library or designed, no real people) and play them in scenes 2-4, or rewrite the script so it does not claim them. Also shorten scenes 7 and 9 to 4 s or less."
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T19:46:48Z"
+    "updated": "2026-12-19T19:47:21Z"
   }
 }
