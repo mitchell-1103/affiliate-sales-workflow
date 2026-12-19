@@ -68,7 +68,7 @@ jobs:
           echo "JOB=$JOB" >> $GITHUB_ENV
           tools/save.sh "$JOB research started" jobs
           claude -p "$CLAUDE_NOTE Use the researcher agent (.claude/agents/researcher.md) for $JOB. Do not pick." \
-            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 40
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tee -a /tmp/claude.log | tail -n 40
           ls data/research/*/candidates.json >/dev/null 2>&1 || { echo "The idea finder finished without saving a list of ideas." > /tmp/why; exit 1; }
       - name: Open the pick issue
         if: env.SKIP != '1'
@@ -134,7 +134,7 @@ jobs:
         run: |
           set -o pipefail
           claude -p "$CLAUDE_NOTE Mitch picked the topic for $JOB (data/$JOB/topic.json). Use the script-writer agent (.claude/agents/script-writer.md) to write scripts/$JOB.json, then stop. If jobs/$JOB.json's logs say an earlier try failed review, fix every point it names." \
-            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tee -a /tmp/claude.log | tail -n 30
           test -s "scripts/$JOB.json" || { echo "The script writer finished without saving a script." > /tmp/why; exit 1; }
           tools/save.sh "$JOB: script" jobs scripts data
       - name: Make the video
@@ -142,7 +142,7 @@ jobs:
         run: |
           set -o pipefail
           claude -p "$CLAUDE_NOTE The script for $JOB is done (scripts/$JOB.json). Use the video-maker agent (.claude/agents/video-maker.md) to make the voice-over and render output/$JOB.mp4, then stop." \
-            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tee -a /tmp/claude.log | tail -n 30
           test -s "output/$JOB.mp4" || { echo "The video maker finished without rendering a video." > /tmp/why; exit 1; }
           tools/save.sh "$JOB: video" jobs assets data
       - name: Check the video
@@ -150,7 +150,7 @@ jobs:
         run: |
           set -o pipefail
           claude -p "$CLAUDE_NOTE The video for $JOB is rendered (output/$JOB.mp4). Use the reviewer agent (.claude/agents/reviewer.md); it ends at review/awaiting for Mitch or sets failed with the reason." \
-            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+            --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tee -a /tmp/claude.log | tail -n 30
       - uses: actions/upload-artifact@v4
         if: success() && startsWith(steps.cmd.outputs.out, 'Picked')
         with: { name: "${{ env.JOB }}-video", path: "output/${{ env.JOB }}.mp4", if-no-files-found: error, retention-days: 90 }
