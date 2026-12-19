@@ -42,7 +42,7 @@ jobs:
           echo "=== B: ElevenLabs George, speed 1.08, 0.2 s between lines"
                     python ../tools/voice-compare/eleven_narration.py --shorts . --job $JOB
           python pipeline/editor.py --job $JOB 2>&1 | tail -n 30
-          cp output/$JOB.mp4 ../out/C-george-dollars-fixed.mp4
+          cp output/$JOB.mp4 ../out/D-george-1.13.mp4
           cp assets/$JOB/narration.json ../out/B-narration.json
       - name: Encrypt for the Claude session and save
         if: always()
