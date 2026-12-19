@@ -1,0 +1,11 @@
+[
+ {
+  "file": "voice.mp3",
+  "source": "ElevenLabs text to speech (premade library voice)",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "speed": 1.13,
+  "license": "ElevenLabs terms for the account's plan",
+  "credit_required": false
+ }
+]

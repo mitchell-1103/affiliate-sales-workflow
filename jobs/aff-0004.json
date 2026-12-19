@@ -2,7 +2,7 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "script",
+  "stage": "video",
   "status": "done",
   "inputs": {
     "candidate": {
@@ -12,7 +12,8 @@
   },
   "outputs": {
     "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6",
-    "build_run_id": "50531180880"
+    "build_run_id": "50531180880",
+    "video": "output/aff-0004.mp4"
   },
   "checks": {},
   "logs": [
@@ -51,10 +52,16 @@
       "stage": "script",
       "status": "done",
       "msg": "script written; retention notes: none yet (no posted video has a curve), nothing to avoid"
+    },
+    {
+      "at": "2026-12-19T19:46:48Z",
+      "stage": "video",
+      "status": "done",
+      "msg": "voice (George 1.13x) and video rendered: 1080x1920, 28.7 s, space check 17.3% worst, yt-shorts ok"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T19:42:23Z"
+    "updated": "2026-12-19T19:46:48Z"
   }
 }

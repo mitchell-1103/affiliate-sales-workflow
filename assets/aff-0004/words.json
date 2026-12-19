@@ -1,0 +1,461 @@
+{
+"words": [
+{
+"w": "Guess",
+"scene": 0,
+"start": 0.0,
+"end": 0.283
+},
+{
+"w": "where",
+"scene": 0,
+"start": 0.354,
+"end": 0.496
+},
+{
+"w": "this",
+"scene": 0,
+"start": 0.566,
+"end": 0.708
+},
+{
+"w": "voice",
+"scene": 0,
+"start": 0.779,
+"end": 0.991
+},
+{
+"w": "is",
+"scene": 0,
+"start": 1.062,
+"end": 1.133
+},
+{
+"w": "from.",
+"scene": 0,
+"start": 1.204,
+"end": 1.699
+},
+{
+"w": "Voice",
+"scene": 1,
+"start": 1.83,
+"end": 2.184
+},
+{
+"w": "one.",
+"scene": 1,
+"start": 2.255,
+"end": 2.821
+},
+{
+"w": "Listen",
+"scene": 1,
+"start": 3.104,
+"end": 3.388
+},
+{
+"w": "to",
+"scene": 1,
+"start": 3.458,
+"end": 3.529
+},
+{
+"w": "the",
+"scene": 1,
+"start": 3.565,
+"end": 3.6
+},
+{
+"w": "vowels.",
+"scene": 1,
+"start": 3.671,
+"end": 4.52
+},
+{
+"w": "Voice",
+"scene": 2,
+"start": 4.65,
+"end": 4.933
+},
+{
+"w": "two.",
+"scene": 2,
+"start": 5.004,
+"end": 5.783
+},
+{
+"w": "Same",
+"scene": 2,
+"start": 5.854,
+"end": 6.066
+},
+{
+"w": "sentence,",
+"scene": 2,
+"start": 6.137,
+"end": 6.774
+},
+{
+"w": "different",
+"scene": 2,
+"start": 6.845,
+"end": 7.057
+},
+{
+"w": "place.",
+"scene": 2,
+"start": 7.128,
+"end": 7.836
+},
+{
+"w": "Voice",
+"scene": 3,
+"start": 7.97,
+"end": 8.324
+},
+{
+"w": "three.",
+"scene": 3,
+"start": 8.395,
+"end": 8.997
+},
+{
+"w": "Make",
+"scene": 3,
+"start": 9.244,
+"end": 9.386
+},
+{
+"w": "your",
+"scene": 3,
+"start": 9.457,
+"end": 9.598
+},
+{
+"w": "guess.",
+"scene": 3,
+"start": 9.811,
+"end": 10.306
+},
+{
+"w": "None",
+"scene": 4,
+"start": 10.44,
+"end": 10.652
+},
+{
+"w": "of",
+"scene": 4,
+"start": 10.723,
+"end": 10.794
+},
+{
+"w": "these",
+"scene": 4,
+"start": 10.9,
+"end": 11.006
+},
+{
+"w": "are",
+"scene": 4,
+"start": 11.077,
+"end": 11.148
+},
+{
+"w": "real",
+"scene": 4,
+"start": 11.29,
+"end": 11.431
+},
+{
+"w": "people.",
+"scene": 4,
+"start": 11.644,
+"end": 12.21
+},
+{
+"w": "I",
+"scene": 4,
+"start": 12.281,
+"end": 12.352
+},
+{
+"w": "invented",
+"scene": 4,
+"start": 12.422,
+"end": 12.847
+},
+{
+"w": "all",
+"scene": 4,
+"start": 12.918,
+"end": 13.13
+},
+{
+"w": "three.",
+"scene": 4,
+"start": 13.201,
+"end": 13.767
+},
+{
+"w": "I",
+"scene": 5,
+"start": 13.9,
+"end": 14.112
+},
+{
+"w": "only",
+"scene": 5,
+"start": 14.183,
+"end": 14.396
+},
+{
+"w": "typed",
+"scene": 5,
+"start": 14.502,
+"end": 14.608
+},
+{
+"w": "a",
+"scene": 5,
+"start": 14.679,
+"end": 14.75
+},
+{
+"w": "short",
+"scene": 5,
+"start": 14.82,
+"end": 15.033
+},
+{
+"w": "description",
+"scene": 5,
+"start": 15.281,
+"end": 15.528
+},
+{
+"w": "of",
+"scene": 5,
+"start": 15.564,
+"end": 15.599
+},
+{
+"w": "the",
+"scene": 5,
+"start": 15.635,
+"end": 15.67
+},
+{
+"w": "voice",
+"scene": 5,
+"start": 15.741,
+"end": 16.024
+},
+{
+"w": "into",
+"scene": 5,
+"start": 16.13,
+"end": 16.236
+},
+{
+"w": "ElevenLabs.",
+"scene": 5,
+"start": 16.342,
+"end": 17.227
+},
+{
+"w": "Say",
+"scene": 6,
+"start": 17.36,
+"end": 17.572
+},
+{
+"w": "the",
+"scene": 6,
+"start": 17.643,
+"end": 17.714
+},
+{
+"w": "age,",
+"scene": 6,
+"start": 17.856,
+"end": 18.351
+},
+{
+"w": "the",
+"scene": 6,
+"start": 18.422,
+"end": 18.493
+},
+{
+"w": "accent",
+"scene": 6,
+"start": 18.564,
+"end": 19.059
+},
+{
+"w": "and",
+"scene": 6,
+"start": 19.13,
+"end": 19.272
+},
+{
+"w": "the",
+"scene": 6,
+"start": 19.307,
+"end": 19.342
+},
+{
+"w": "tone.",
+"scene": 6,
+"start": 19.413,
+"end": 20.015
+},
+{
+"w": "Then",
+"scene": 6,
+"start": 20.263,
+"end": 20.475
+},
+{
+"w": "listen.",
+"scene": 6,
+"start": 20.687,
+"end": 21.254
+},
+{
+"w": "Try",
+"scene": 7,
+"start": 21.38,
+"end": 21.592
+},
+{
+"w": "it",
+"scene": 7,
+"start": 21.663,
+"end": 21.734
+},
+{
+"w": "from",
+"scene": 7,
+"start": 21.876,
+"end": 22.017
+},
+{
+"w": "the",
+"scene": 7,
+"start": 22.088,
+"end": 22.123
+},
+{
+"w": "link",
+"scene": 7,
+"start": 22.159,
+"end": 22.371
+},
+{
+"w": "in",
+"scene": 7,
+"start": 22.407,
+"end": 22.442
+},
+{
+"w": "the",
+"scene": 7,
+"start": 22.513,
+"end": 22.548
+},
+{
+"w": "description.",
+"scene": 7,
+"start": 22.584,
+"end": 23.433
+},
+{
+"w": "Which",
+"scene": 8,
+"start": 23.56,
+"end": 23.843
+},
+{
+"w": "voice",
+"scene": 8,
+"start": 23.914,
+"end": 24.126
+},
+{
+"w": "fooled",
+"scene": 8,
+"start": 24.197,
+"end": 24.48
+},
+{
+"w": "you?",
+"scene": 8,
+"start": 24.551,
+"end": 25.011
+},
+{
+"w": "Comment",
+"scene": 8,
+"start": 25.259,
+"end": 25.542
+},
+{
+"w": "your",
+"scene": 8,
+"start": 25.613,
+"end": 25.684
+},
+{
+"w": "guess,",
+"scene": 8,
+"start": 25.755,
+"end": 26.321
+},
+{
+"w": "then",
+"scene": 8,
+"start": 26.392,
+"end": 26.675
+},
+{
+"w": "guess",
+"scene": 8,
+"start": 26.887,
+"end": 27.1
+},
+{
+"w": "where",
+"scene": 8,
+"start": 27.206,
+"end": 27.312
+},
+{
+"w": "this",
+"scene": 8,
+"start": 27.383,
+"end": 27.525
+},
+{
+"w": "voice",
+"scene": 8,
+"start": 27.595,
+"end": 27.808
+},
+{
+"w": "is",
+"scene": 8,
+"start": 27.879,
+"end": 27.949
+},
+{
+"w": "from.",
+"scene": 8,
+"start": 28.091,
+"end": 28.516
+}
+],
+"speed": 1.13
+}
