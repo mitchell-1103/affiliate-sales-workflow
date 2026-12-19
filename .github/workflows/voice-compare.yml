@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: mitchell-1103/short-form-content-creation-repository, path: shorts }
+        with: { repository: mitchell-1103/short-form-content-creation-repository, ref: claude/project-thread-43506l, path: shorts }
       - uses: actions/checkout@v4
         with: { repository: mitchell-1103/short-form-content-creation-repository, ref: pipeline-state, path: state }
       - uses: actions/setup-python@v5
@@ -34,22 +34,15 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig >/dev/null
           cd shorts
           pip install -q -r pipeline/requirements.txt
-          pip install -q -r pipeline/requirements-voice.txt || echo "Chatterbox not installed"
           python -m playwright install --with-deps chromium >/dev/null
           python pipeline/narrate.py --download-models | tail -n 3
           mkdir -p jobs scripts data/$JOB assets/$JOB
           cp ../state/jobs/$JOB.json jobs/; cp ../state/scripts/$JOB.json scripts/; cp ../state/data/$JOB/topic.json data/$JOB/
           echo "[]" > assets/$JOB/sources.json   # the old build's cards and music are not kept: the editor remakes them
-          echo "=== A: current Shorts voice (Chatterbox af_heart, the voice this video went out with)"
-          python pipeline/narrate.py --job $JOB --voice af_heart 2>&1 | tail -n 20
-          python pipeline/editor.py --job $JOB 2>&1 | tail -n 30
-          cp output/$JOB.mp4 ../out/A-current-voice.mp4
-          cp assets/$JOB/narration.json ../out/A-narration.json
           echo "=== B: ElevenLabs George, speed 1.08, 0.2 s between lines"
-          rm -f assets/$JOB/narration.* output/$JOB.mp4
-          python ../tools/voice-compare/eleven_narration.py --shorts . --job $JOB
+                    python ../tools/voice-compare/eleven_narration.py --shorts . --job $JOB
           python pipeline/editor.py --job $JOB 2>&1 | tail -n 30
-          cp output/$JOB.mp4 ../out/B-george-1.08.mp4
+          cp output/$JOB.mp4 ../out/C-george-dollars-fixed.mp4
           cp assets/$JOB/narration.json ../out/B-narration.json
       - name: Encrypt for the Claude session and save
         if: always()
