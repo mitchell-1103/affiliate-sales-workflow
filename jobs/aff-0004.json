@@ -3,7 +3,7 @@
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
   "stage": "script",
-  "status": "running",
+  "status": "failed",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -113,10 +113,16 @@
       "stage": "script",
       "status": "running",
       "msg": "build started"
+    },
+    {
+      "at": "2026-12-19T20:15:27Z",
+      "stage": "script",
+      "status": "failed",
+      "msg": "The robot stopped with an error. Run: https://github.com/mitchell-1103/affiliate-sales-workflow/actions/runs/50534558106"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T20:14:58Z"
+    "updated": "2026-12-19T20:15:27Z"
   }
 }
