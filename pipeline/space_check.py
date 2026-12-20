@@ -24,6 +24,7 @@ EDGE = 18                   # grey-level step that counts as an edge (soft gradi
 MIN_EDGES = 2               # edges a row needs to count as "something is here"
 WARN_PERCENT = 20
 FAIL_PERCENT = 30
+AXIS_WARN_PERCENT = 1.5     # content centre may sit at most this far (percent of width) from the layout axis
 
 
 def frame_gray(video: Path, t: float) -> bytes:
@@ -60,6 +61,32 @@ def empty_band(px: bytes, safe: dict) -> tuple[float, int, int]:
             best, best_at = run, start
     pct = 100.0 * best / max(bottom - top, 1)
     return round(pct, 1), best_at * SCALE, (best_at + best) * SCALE
+
+
+def axis_x(b: dict) -> float:
+    """The vertical axis everything lines up on: true centre shifted left by composition.center_shift_left_percent
+    (Mitch: thumbs and the right-side buttons are on the right; 0.5 percent, same as the Shorts channel)."""
+    shift = float((b.get("composition") or {}).get("center_shift_left_percent", 0))
+    return W / 2 - W * shift / 100
+
+
+def content_center(px: bytes, safe: dict) -> float | None:
+    """Median horizontal centre (px) of the rows that hold something inside the safe zone: for each row, the middle
+    of its leftmost and rightmost edge. Median, so a small corner badge does not pull it."""
+    w = W // SCALE
+    top, bottom = safe["top"] // SCALE, (H - safe["bottom"]) // SCALE
+    left, right = safe["left"] // SCALE, (W - safe["right"]) // SCALE
+    mids = []
+    for y in range(top, bottom):
+        row, nxt = y * w, (y + 1) * w
+        xs = [x for x in range(left, right - 1)
+              if abs(px[row + x] - px[row + x + 1]) > EDGE or abs(px[row + x] - px[nxt + x]) > EDGE]
+        if len(xs) >= MIN_EDGES and xs[-1] - xs[0] > 6:
+            mids.append((xs[0] + xs[-1] + 1) / 2 * SCALE)
+    if not mids:
+        return None
+    mids.sort()
+    return mids[len(mids) // 2]
 
 
 def scene_middles(job: str | None, video: Path) -> list[float]:
@@ -102,14 +129,20 @@ def check(video: Path, job: str | None = None, root: Path = ROOT) -> dict:
     b = brand(root)
     safe = safe_px(b)
     warn_at = float((b.get("composition") or {}).get("max_empty_band_percent", WARN_PERCENT))
+    axis = axis_x(b)
     scenes = []
     for i, t in enumerate(scene_middles(job, video), 1):
-        pct, a, b = empty_band(frame_gray(video, t), safe)
+        px = frame_gray(video, t)
+        pct, top, bot = empty_band(px, safe)
         level = "fail" if pct > FAIL_PERCENT else "warn" if pct > warn_at else "ok"
-        scenes.append({"scene": i, "at_s": t, "empty_percent": pct, "band_px": [a, b], "level": level})
+        cx = content_center(px, safe)
+        off = None if cx is None else round(100 * (cx - axis) / W, 1)
+        scenes.append({"scene": i, "at_s": t, "empty_percent": pct, "band_px": [top, bot], "level": level,
+                       "center_px": cx, "off_axis_percent": off,
+                       "centered": off is None or abs(off) <= AXIS_WARN_PERCENT})
     worst = max(scenes, key=lambda s: s["empty_percent"]) if scenes else None
     res = {"ok": all(s["level"] != "fail" for s in scenes), "warn_percent": warn_at, "fail_percent": FAIL_PERCENT,
-           "worst": worst, "scenes": scenes}
+           "worst": worst, "axis_px": round(axis, 1), "centered": all(s["centered"] for s in scenes), "scenes": scenes}
     return res
 
 
@@ -124,13 +157,18 @@ def main(argv=None) -> int:
     res = check(video, a.job)
     for s in res["scenes"]:
         print(f"scene {s['scene']:>2} at {s['at_s']:>5.1f}s: {s['empty_percent']:>5.1f}% empty "
-              f"(y {s['band_px'][0]}-{s['band_px'][1]} px) {s['level'].upper() if s['level'] != 'ok' else 'ok'}")
+              f"(y {s['band_px'][0]}-{s['band_px'][1]} px) {s['level'].upper() if s['level'] != 'ok' else 'ok'}"
+              + ("" if s["off_axis_percent"] is None else
+                 f", centre {s['off_axis_percent']:+.1f}% from axis{'' if s['centered'] else ' OFF-CENTRE'}"))
     if a.job:
         (ROOT / "output").mkdir(exist_ok=True)
         (ROOT / "output" / f"{a.job}.space.json").write_text(json.dumps(res, indent=1) + "\n")
     w = res["worst"]
     print(("OK" if res["ok"] else "FAIL") + (f": worst scene {w['scene']} is {w['empty_percent']}% empty "
           f"(limit {res['warn_percent']:g}%, fail above {FAIL_PERCENT}%)" if w else ""))
+    if not res["centered"]:
+        print(f"WARN: content is not centred on the axis at x={res['axis_px']:g} px "
+              f"(more than {AXIS_WARN_PERCENT:g}% of the width off): move the column, see templates/brand.json composition")
     return 0 if res["ok"] else 1
 
 

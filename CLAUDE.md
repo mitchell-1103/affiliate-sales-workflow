@@ -83,6 +83,12 @@ Clean, efficient, and it fills up the space well. pipeline/space_check.py measur
 band inside the safe zone at the middle of each scene. The video-maker fixes anything over 20 percent (bigger text, a bigger
 or extra real visual); the reviewer fails over 30 percent. Clean beats crowded: one idea per scene, three stacked elements at most.
 
+## Centred (Mitch, 2026-12-20, permanent, every video)
+Everything lines up on one vertical axis 0.5 percent left of the true centre (templates/brand.json composition, same as the
+Shorts channel). The safe zone's own middle sat about 4 percent too far left; Mitch: "bring all elements right like 3%".
+compose.py builds the column (--col-left/--col-right); space_check.py reports each scene's centre and flags more than
+1.5 percent off the axis. The video-maker fixes it; the reviewer fails it.
+
 ## Show, don't claim (2026-12-19)
 A demo line plays the real thing: scene "voice" (premade library voice) or "design" (Voice Design from a description) in
 pipeline/narrate.py. Never say a voice, accent or effect is playing when the audio is only George.

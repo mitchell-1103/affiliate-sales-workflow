@@ -82,12 +82,42 @@ def check(script: dict) -> dict:
     if scenes and hook and hook.lower() not in (scenes[0].get("say", "") + " " + scenes[0].get("text", "")).lower():
         warnings.append("scene 1 should show and say the hook at 0.0 s")
 
+    # Hook styles (Mitch, 2026-12-20): rotate them; "I tested ... so you don't have to" must be true.
+    styles = _load("hooks.json")["styles"]
+    style = script.get("hook_style")
+    tested = style == "tested" or re.search(r"\bI (tested|tried)\b", hook, re.I)
+    if style and style not in styles:
+        warnings.append(f"hook_style {style!r} is not in templates/hooks.json ({', '.join(styles)})")
+    elif not style and not script.get("sample"):
+        warnings.append("set hook_style (templates/hooks.json) so the hooks can rotate")
+    if tested and not script.get("tested_proof"):
+        errors.append("an 'I tested' hook needs tested_proof: the real results this video shows (generated audio, screen capture)")
+
     tags = script.get("hashtags", [])
     if not 3 <= len(tags) <= 5:
         warnings.append("use 3 to 5 hashtags")
     if script.get("uses_ai_media") and disc["ai_content_tag"].lower() not in desc.lower():
         errors.append(f"AI-made visuals or voice shown as the product: add {disc['ai_content_tag']}")
     return {"ok": not errors, "errors": errors, "warnings": warnings, "seconds": total}
+
+
+def rotation(job: str, root: Path = ROOT) -> list[str]:
+    """Warnings about hook rotation, from the hook_style of the earlier scripts (aff-0000 is the sample, not counted)."""
+    rot = json.loads((root / "templates" / "hooks.json").read_text())["rotation"]
+    prev = []
+    for p in sorted((root / "scripts").glob("aff-*.json")):
+        if p.stem in ("aff-0000", job) or p.stem > job:
+            continue
+        prev.append(json.loads(p.read_text()).get("hook_style"))
+    me = json.loads((root / "scripts" / f"{job}.json").read_text()).get("hook_style")
+    out = []
+    n = rot["same_style_max_in_a_row"]
+    if me and len(prev) >= n and all(x == me for x in prev[-n:]):
+        out.append(f"hook_style {me!r} would be {n + 1} in a row; pick another style from templates/hooks.json")
+    k = rot["tested_at_least_every"]
+    if me != "tested" and len(prev) >= k - 1 and "tested" not in prev[-(k - 1):]:
+        out.append(f"no 'tested' hook in the last {k} videos: open this one with 'I tested ... so you don't have to' if it is true")
+    return out
 
 
 def main(argv=None) -> int:
@@ -98,6 +128,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     p = Path(a.file) if a.file else ROOT / "scripts" / f"{a.job}.json"
     res = check(json.loads(p.read_text()))
+    if a.job:
+        res["warnings"] += rotation(a.job)
     for e in res["errors"]:
         print("ERROR", e)
     for w in res["warnings"]:

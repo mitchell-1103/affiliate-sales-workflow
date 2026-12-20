@@ -17,11 +17,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def column(brand: dict) -> dict:
+    """The centred content column: axis = true centre moved left by composition.center_shift_left_percent, and the
+    column reaches the safe zone's right edge with the same distance on the left (never past the left safe edge)."""
+    W, sz = brand["width"], brand["safe_zone_px"]
+    axis = W / 2 - W * float((brand.get("composition") or {}).get("center_shift_left_percent", 0)) / 100
+    half = min(axis - sz["left"], (W - sz["right"]) - axis)
+    left = round(axis - half)
+    return {"axis": round(axis, 1), "left": left, "right": W - round(axis + half), "width": round(2 * half)}
+
+
 def build(script: dict, audio: str | None = None) -> str:
     brand = json.loads((ROOT / "templates" / "brand.json").read_text())
     disc = json.loads((ROOT / "templates" / "disclosure.json").read_text())
     c, sz = brand["colors"], brand["safe_zone_px"]
     W, H = brand["width"], brand["height"]
+    col = column(brand)
     scenes = script["scenes"]
     total = round(sum(float(s["seconds"]) for s in scenes), 2)
     dsec = max(float(script.get("disclosure_seconds", disc["on_screen_min_seconds"])), disc["on_screen_min_seconds"])
@@ -45,16 +56,17 @@ def build(script: dict, audio: str | None = None) -> str:
 <head><meta charset="UTF-8"><meta name="viewport" content="width={W}, height={H}">
 <script src="gsap.min.js"></script>
 <style>
-:root{{--ground:{c['ground']};--ink:{c['ink']};--accent:{c['accent']};--muted:{c['muted']}}}
+:root{{--ground:{c['ground']};--ink:{c['ink']};--accent:{c['accent']};--muted:{c['muted']};
+ --axis:{col['axis']}px;--col-left:{col['left']}px;--col-right:{col['right']}px}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 20%,#1a2140,var(--ground))}}
 #root{{position:relative;width:100%;height:100%;font-family:{brand['fonts']['display']};color:var(--ink)}}
-.scene{{position:absolute;top:{sz['top']}px;bottom:{sz['bottom']}px;left:{sz['left']}px;right:{sz['right']}px;
+.scene{{position:absolute;top:{sz['top']}px;bottom:{sz['bottom']}px;left:var(--col-left);right:var(--col-right);
  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px}}
 .scene h1{{font-size:92px;font-weight:800;line-height:1.08;letter-spacing:-.02em}}
 .scene.big h1{{font-size:110px;color:#fff}}
 .scene .sub{{font-size:46px;color:var(--muted);font-family:{brand['fonts']['body']}}}
-#ad{{position:absolute;top:{sz['top'] + 10}px;left:{sz['left']}px;font:700 34px {brand['fonts']['body']};
+#ad{{position:absolute;top:{sz['top'] + 10}px;left:var(--col-left);font:700 34px {brand['fonts']['body']};
  background:#000c;color:#fff;border:2px solid var(--accent);border-radius:14px;padding:8px 16px}}
 </style></head>
 <body>

@@ -8,6 +8,11 @@
     "left": 65,
     "right": 151
   },
+  "composition": {
+    "center_shift_left_percent": 0.5,
+    "max_empty_band_percent": 20,
+    "_note": "Mitch, 2026-12-20: bring everything about 3% right so it reads centred. Everything lines up on one vertical axis, the true centre moved left by center_shift_left_percent (0.5 = 534.6 px, same as the Shorts channel; the safe zone's own middle is 497 px, which looked off). The content column is that axis +/- the distance to the safe zone's right edge. pipeline/compose.py builds it; pipeline/space_check.py measures each scene's centre against it."
+  },
   "colors": {
     "ground": "#0b0d12",
     "card": "#151922",

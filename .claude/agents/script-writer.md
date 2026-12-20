@@ -15,6 +15,10 @@ Write scripts/<id>.json in the shape of scripts/aff-0000.json (the SAMPLE):
 - 3-5 hashtags. Title 4-8 words with the same promise as the hook.
 Hook (yt-hook skill's method, our rules win): draft three openings, result first, problem first and moment first, each
 shown and spoken at 0.0 s in one short sentence (not the skill's 15 s), and keep the one that best passes the stranger test.
+Rotate styles from templates/hooks.json and set "hook_style" (Mitch, 2026-12-20): about 1 video in 3 opens with a strong
+creator-test hook like "I tested AI voices so you don't have to." When the run warns that no 'tested' hook ran lately,
+make one of your three drafts that style. A 'tested' hook must be true: the video shows the real results (library or
+designed voices made by narrate.py, a real screen capture); list them in "tested_proof". No style 3 times in a row.
 Then run `python pipeline/compliance.py --job <id>`; fix until OK. Then `python pipeline/yt_checks.py --job <id>`
 (yt-human AI-word score, yt-title phone check, yt-seo tag limit): rewrite any flagged AI word, em dash or title by hand
 (never the disclosure line), re-run compliance if you changed anything. Set script done.

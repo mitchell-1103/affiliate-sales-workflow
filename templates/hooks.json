@@ -1,0 +1,35 @@
+{
+  "_note": "Hook styles to rotate (Mitch, 2026-12-20: 'sometimes implement strong hook attempts like \"I tested AI voices so you don't have to\". Ours was a good hook too'). Every style still obeys CLAUDE.md: shown and spoken at 0.0 s, stranger test, no filler, one short sentence. The script records its style in hook_style. All styles are unvalidated until our own YouTube Studio numbers compare them (pipeline/retention.py notes).",
+  "rotation": {
+    "tested_at_least_every": 3,
+    "same_style_max_in_a_row": 2,
+    "_why": "About 1 in 3 videos opens with a creator-test hook; no style three times in a row."
+  },
+  "styles": {
+    "tested": {
+      "label": "I tested it so you don't have to",
+      "examples": [
+        "I tested AI voices so you don't have to.",
+        "I tried five AI voice tools so you don't have to.",
+        "I let AI read my essay. Here's what happened."
+      ],
+      "honesty": "Only when the video shows real results we made for it (real generated audio or a real screen capture). List them in tested_proof; compliance.py blocks a 'tested' hook without it. Never claim more tools or hours than we really tested."
+    },
+    "guess": {
+      "label": "Guess / real or AI",
+      "examples": ["Is this voice real or AI?", "Guess where this voice is from."]
+    },
+    "result_first": {
+      "label": "Result first",
+      "examples": ["This voice was made from one sentence.", "Clone your voice from 10 seconds."]
+    },
+    "mistake": {
+      "label": "Mistake or warning",
+      "examples": ["Stop recording voiceovers for school projects.", "Your AI voice sounds fake for one reason."]
+    },
+    "challenge": {
+      "label": "Challenge",
+      "examples": ["Can AI read this tongue twister?", "Can you hear which one is me?"]
+    }
+  }
+}

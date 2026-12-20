@@ -198,3 +198,19 @@ def test_price_never_says_dollars_twice():
     assert any("dollars twice" in e for e in compliance.check(s)["errors"])
     assert narrate.spoken("It costs $22 dollars a month.") == "It costs $22 a month."
     assert narrate.spoken("twenty dollars") == "twenty dollars"
+
+
+def test_tested_hook_needs_proof_and_column_is_centred():
+
+    s = json.loads((ROOT / "scripts" / "aff-0000.json").read_text())
+    assert compliance.check(s)["ok"]
+    s.pop("tested_proof")
+    assert any("tested_proof" in e for e in compliance.check(s)["errors"])
+    brand = json.loads((ROOT / "templates" / "brand.json").read_text())
+    col = compose.column(brand)
+    sz = brand["safe_zone_px"]
+    assert col["left"] >= sz["left"] and col["right"] >= sz["right"]
+    assert abs((col["left"] + (1080 - col["right"])) / 2 - col["axis"]) <= 1
+    assert col["axis"] == 534.6          # 0.5 percent left of centre, like the Shorts channel
+    html = compose.build(json.loads((ROOT / "scripts" / "aff-0000.json").read_text()))
+    assert "--col-left:140px" in html and "left:var(--col-left)" in html
