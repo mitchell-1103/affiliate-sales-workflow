@@ -2,8 +2,8 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "video",
-  "status": "done",
+  "stage": "review",
+  "status": "awaiting",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -18,19 +18,19 @@
   "checks": {
     "compliance": {
       "pass": true,
-      "note": "compliance.py OK"
+      "note": "re-run: compliance.py OK (30.5 s)"
     },
     "yt_checks": {
       "pass": true,
-      "note": "spoken lines, description, title, tags all pass"
+      "note": "re-run: spoken lines, description, title, tags pass"
     },
     "space_check": {
       "pass": true,
-      "note": "worst scene 5 at 11.5% empty, all scenes centred on the axis"
+      "note": "re-run: worst scene 5 at 11.5% empty, all scenes centred (-0.2% from axis)"
     },
     "shorts": {
       "pass": true,
-      "note": "ok 1080x1920, 29.6 s"
+      "note": "re-run: ok 1080x1920, 29.6 s"
     },
     "badge_and_safe_zone": {
       "pass": true,
@@ -197,10 +197,16 @@
       "stage": "video",
       "status": "done",
       "msg": "George voice (1.13x) and video rendered: 1080x1920, 29.6 s, word-by-word captions, a visual in every scene, space check 11.5% worst and centred, compliance OK, yt-shorts ok, hyperframes check 0 errors"
+    },
+    {
+      "at": "2026-12-20T16:20:08Z",
+      "stage": "review",
+      "status": "awaiting",
+      "msg": "Review passed: compliance, yt_checks, space check (11.5% worst, centred), yt-shorts ok; #ad badge at 0 s, hook on screen and spoken at 0 s, George only and scene 7 says so, no income or ElevenLabs-partnership claims. Waiting for Mitch."
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-20T16:19:42Z"
+    "updated": "2026-12-20T16:20:08Z"
   }
 }
