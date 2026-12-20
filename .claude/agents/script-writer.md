@@ -30,5 +30,8 @@ must really play it. Use the scene field `"voice": "Charlie"` (a premade ElevenL
 real person) or `"design": "warm Scottish grandmother, slow"` (Voice Design makes it from that description) together with
 the line in `say`. Say what it really is: "three library voices" for `voice`, "a voice I designed from one sentence" only
 for `design`. If neither is possible, rewrite so the video doesn't claim it.
+ElevenLabs plan (checked 2026-12-20): Mitch's key is on the free plan. The API refuses library voices ("Free users cannot
+use library voices via the API", HTTP 402) and Voice Design needs the voice_generation permission. Until Mitch upgrades,
+write George-only scripts: no "voice" or "design" scenes, and no claim that another voice plays.
 Pace: keep each scene's `say` to about 9 words, so no visual stays over 4 s at George's speed.
 On a retry, read the last log line in jobs/<id>.json first: it is the reviewer's reason the last try failed. Fix it.

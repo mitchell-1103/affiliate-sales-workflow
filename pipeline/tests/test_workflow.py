@@ -44,7 +44,7 @@ def test_compliance_blocks(mutate, needle):
 def test_compose_disclosure_and_safe_zone():
     h = compose.build(SAMPLE)
     assert "#ad · affiliate link" in h and 'data-duration="4.00"' in h
-    assert "top:250px" in h and "bottom:538px" in h and 'data-duration="25.5"' in h
+    assert "top:250px" in h and "bottom:538px" in h and f'data-duration="{round(sum(float(x["seconds"]) for x in SAMPLE["scenes"]), 2)}"' in h
 
 
 def test_agents_cannot_approve(root):

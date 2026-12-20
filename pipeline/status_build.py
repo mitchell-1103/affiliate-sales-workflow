@@ -151,6 +151,23 @@ def checks(root: Path, metrics: dict | None, program: dict, jobs: list[dict]) ->
     return out
 
 
+# What the hero says while a robot works (same words as the page's WORKING map in dashboard/status/index.html).
+WORKING = {1: "Finding today's ideas…", 3: "Writing the script…", 4: "Making the video…", 6: "Posting to YouTube…", 7: "Counting sales…"}
+STEP_BOTS = {1: "scout", 3: "writer", 4: "director", 5: "checker", 6: "poster", 7: "counter"}
+
+
+def mark_used(cands: dict | None, jobs: list[dict]) -> dict | None:
+    """Ideas a job already took (picked from this list) are marked used, so the page never offers them again."""
+    if not cands:
+        return cands
+    taken = {(j.get("inputs", {}).get("candidate") or {}).get("index") for j in jobs
+             if (j.get("inputs", {}).get("candidate") or {}).get("date") == cands.get("date")}
+    for i, c in enumerate(cands.get("candidates", [])):
+        if i in taken:
+            c["used"] = True
+    return cands
+
+
 def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
     bad = [c for c in chk if c["state"] == "fail"]
     if bad:
@@ -175,27 +192,31 @@ def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
             return {"step": 6, "who": "you", "title": "Connect YouTube to post", "why": "Your video is approved, but the robot can't post until YouTube is connected.",
                     "fix": "Follow the YouTube steps (about 10 minutes, once), save the YOUTUBE_TOKEN_JSON secret, then tap Approve again.",
                     "links": [["YouTube steps", f"{GH}/blob/main/docs/setup.md#youtube"], ["Open the secrets page", f"{GH}/settings/secrets/actions"]]}
+        if "used up its claude" in log.lower():
+            return {"step": step, "who": "you", "bot": STEP_BOTS.get(step), "title": "The robot hit its Claude limit",
+                    "why": why, "fix": "",
+                    "links": [["See the error", run]]}
         if step == 6:
             return {"step": 6, "who": "you", "title": "Posting failed", "why": why or "The upload stopped with an error.",
                     "fix": "Open the error to see what YouTube said. When it's fixed, tap Approve again.",
-                    "links": [["See the error", run], ["Open the issue", issue]]}
+                    "links": [["See the error", run]]}
         return {"step": step, "who": "you", "title": f"{FLOW[step]['name']} failed", "why": why or "The robot stopped with an error.",
                 "fix": "Tap Try again. If it fails twice in a row, open the error and send it to Claude.",
-                "links": [["See the error", run], ["Open the issue", issue]]}
+                "links": [["See the error", run]]}
     if state == "done":
-        return {"step": step, "who": "robot", "bot": "scout", "title": "Rejected. Nothing was posted." if step == 5 else "Done",
+        return {"step": step, "who": "robot", "bot": "scout", "title": "Rejected. Nothing was posted." if step == 5 else "Posted to YouTube" if step == 6 else "Done",
                 "why": "The Scout robot finds new ideas every morning at 8 AM. Want them sooner? Tap Get ideas now.", "fix": "", "links": [], "idle": True}
     if step == 2:
-        rec = next((i + 1 for i, c in enumerate((cands or {}).get("candidates", [])) if c.get("recommended")), None)
+        rec = next((i + 1 for i, c in enumerate((cands or {}).get("candidates", [])) if c.get("recommended") and not c.get("used")), None)
         return {"step": 2, "who": "you", "title": "Pick an idea", "why": f"{job['id']} has 10 ideas ready" + (f"; the robot suggests #{rec}." if rec else "."),
                 "fix": "", "links": []}
     if step == 5:
         rid = job.get("outputs", {}).get("build_run_id")
         watch = f"{GH}/actions/runs/{rid}#artifacts" if rid else issue
         return {"step": 5, "who": "you", "title": "Watch and approve", "why": f"The video for {job['id']} is ready and passed the checks.",
-                "fix": f"Tap Watch the video, download {job['id']}-video under Artifacts (sign in to GitHub) and watch it. Then Approve or Reject.",
+                "fix": "Tap Watch the video: it plays right here. Then Approve or Reject.",
                 "links": [["Watch the video", watch], ["Open the issue", issue]]}
-    return {"step": step, "who": "robot", "title": FLOW[step]["name"] + "…", "why": f"The robot is working on {job['id']}. Nothing to do.",
+    return {"step": step, "who": "robot", "title": WORKING.get(step, FLOW[step]["name"] + "…"), "why": f"The robot is working on {job['id']}. Nothing to do.",
             "fix": "", "links": []}
 
 
@@ -233,7 +254,7 @@ def build(root: Path = ROOT) -> dict:
     jobs = jobrecord.all_jobs(root)
     program = _read(root / "templates" / "program.json") or {}
     metrics = _read(root / "data" / "metrics.json")
-    cands = newest_candidates(root)
+    cands = mark_used(newest_candidates(root), jobs)
     chk = checks(root, metrics, program, jobs)
     live = next((j for j in jobs if not (j["status"] == "rejected" or (j["stage"] == "track"))), None)
     nxt = next_action(chk, live, cands)

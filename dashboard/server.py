@@ -27,6 +27,8 @@ def pick(job_id: str, index: int, root: Path = ROOT) -> str:
     if not c or c.get("sample"):
         raise ValueError("no real candidates list")
     cand = c["candidates"][index]
+    if any((j.get("inputs", {}).get("candidate") or {}) == {"date": c["date"], "index": index} for j in jobrecord.all_jobs(root)):
+        raise ValueError("that idea was already made into a video; pick another")
     if cand.get("rejected"):
         raise ValueError("that candidate was rejected by the researcher")
     topic = root / "data" / job_id / "topic.json"
