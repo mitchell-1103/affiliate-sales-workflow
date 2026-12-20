@@ -2,8 +2,8 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "video",
-  "status": "failed",
+  "stage": "script",
+  "status": "running",
   "inputs": {
     "candidate": {
       "date": "2026-12-19",
@@ -12,7 +12,7 @@
   },
   "outputs": {
     "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/6",
-    "build_run_id": "50547071895",
+    "build_run_id": "50648280769",
     "video": "output/aff-0004.mp4"
   },
   "checks": {
@@ -173,10 +173,22 @@
       "stage": "video",
       "status": "failed",
       "msg": "Mitch (2026-12-20): George only. Rewrite the script with George's voice alone: no 'voice' or 'design' scenes and no line that claims another voice, accent or invented voice is playing (the free ElevenLabs plan can't make them). The topic can still explain Voice Design in words and visuals."
+    },
+    {
+      "at": "2026-12-20T16:09:07Z",
+      "stage": "script",
+      "status": "queued",
+      "msg": "Mitch asked to retry the build"
+    },
+    {
+      "at": "2026-12-20T16:09:07Z",
+      "stage": "script",
+      "status": "running",
+      "msg": "build started"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-19T22:21:08Z"
+    "updated": "2026-12-20T16:09:07Z"
   }
 }
