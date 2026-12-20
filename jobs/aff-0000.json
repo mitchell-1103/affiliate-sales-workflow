@@ -1,0 +1,24 @@
+{
+  "id": "aff-0000",
+  "topic": "SAMPLE preview",
+  "program": "elevenlabs",
+  "stage": "video",
+  "status": "done",
+  "inputs": {
+    "sample": true
+  },
+  "outputs": {},
+  "checks": {},
+  "logs": [
+    {
+      "at": "2026-12-20T01:44:33Z",
+      "stage": "video",
+      "status": "done",
+      "msg": "SAMPLE preview rendered"
+    }
+  ],
+  "timestamps": {
+    "created": "2026-12-20T01:38:19Z",
+    "updated": "2026-12-20T01:44:33Z"
+  }
+}

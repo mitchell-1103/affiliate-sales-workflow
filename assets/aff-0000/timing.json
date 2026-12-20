@@ -1,0 +1,17 @@
+{
+ "scene_seconds": [
+  2.96,
+  2.61,
+  2.47,
+  2.89,
+  2.47,
+  3.32,
+  3.03,
+  3.11
+ ],
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model": "eleven_v4",
+ "speed": 1.13,
+ "pause_s": 0.2,
+ "demo_voices": []
+}

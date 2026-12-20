@@ -1,0 +1,413 @@
+{
+"words": [
+{
+"w": "I",
+"scene": 0,
+"start": 0.0,
+"end": 0.142
+},
+{
+"w": "tested",
+"scene": 0,
+"start": 0.212,
+"end": 0.496
+},
+{
+"w": "an",
+"scene": 0,
+"start": 0.566,
+"end": 0.708
+},
+{
+"w": "AI",
+"scene": 0,
+"start": 0.779,
+"end": 1.062
+},
+{
+"w": "voice",
+"scene": 0,
+"start": 1.133,
+"end": 1.487
+},
+{
+"w": "so",
+"scene": 0,
+"start": 1.558,
+"end": 1.77
+},
+{
+"w": "you",
+"scene": 0,
+"start": 1.841,
+"end": 1.912
+},
+{
+"w": "don't",
+"scene": 0,
+"start": 1.982,
+"end": 2.124
+},
+{
+"w": "have",
+"scene": 0,
+"start": 2.195,
+"end": 2.336
+},
+{
+"w": "to.",
+"scene": 0,
+"start": 2.407,
+"end": 2.832
+},
+{
+"w": "This",
+"scene": 1,
+"start": 2.96,
+"end": 3.172
+},
+{
+"w": "voice",
+"scene": 1,
+"start": 3.243,
+"end": 3.456
+},
+{
+"w": "you're",
+"scene": 1,
+"start": 3.526,
+"end": 3.597
+},
+{
+"w": "hearing?",
+"scene": 1,
+"start": 3.668,
+"end": 4.376
+},
+{
+"w": "Not",
+"scene": 1,
+"start": 4.518,
+"end": 4.659
+},
+{
+"w": "a",
+"scene": 1,
+"start": 4.695,
+"end": 4.73
+},
+{
+"w": "person.",
+"scene": 1,
+"start": 4.801,
+"end": 5.438
+},
+{
+"w": "Listen",
+"scene": 2,
+"start": 5.57,
+"end": 5.924
+},
+{
+"w": "to",
+"scene": 2,
+"start": 5.959,
+"end": 5.995
+},
+{
+"w": "the",
+"scene": 2,
+"start": 6.066,
+"end": 6.136
+},
+{
+"w": "breathing",
+"scene": 2,
+"start": 6.243,
+"end": 6.774
+},
+{
+"w": "and",
+"scene": 2,
+"start": 6.844,
+"end": 6.915
+},
+{
+"w": "the",
+"scene": 2,
+"start": 6.986,
+"end": 7.057
+},
+{
+"w": "pauses.",
+"scene": 2,
+"start": 7.128,
+"end": 7.906
+},
+{
+"w": "I",
+"scene": 3,
+"start": 8.04,
+"end": 8.182
+},
+{
+"w": "made",
+"scene": 3,
+"start": 8.288,
+"end": 8.394
+},
+{
+"w": "it",
+"scene": 3,
+"start": 8.465,
+"end": 8.536
+},
+{
+"w": "in",
+"scene": 3,
+"start": 8.571,
+"end": 8.606
+},
+{
+"w": "ElevenLabs",
+"scene": 3,
+"start": 8.677,
+"end": 9.385
+},
+{
+"w": "from",
+"scene": 3,
+"start": 9.527,
+"end": 9.668
+},
+{
+"w": "a",
+"scene": 3,
+"start": 9.715,
+"end": 9.763
+},
+{
+"w": "typed",
+"scene": 3,
+"start": 9.81,
+"end": 10.093
+},
+{
+"w": "script.",
+"scene": 3,
+"start": 10.164,
+"end": 10.801
+},
+{
+"w": "Step",
+"scene": 4,
+"start": 10.93,
+"end": 11.213
+},
+{
+"w": "one,",
+"scene": 4,
+"start": 11.284,
+"end": 11.921
+},
+{
+"w": "paste",
+"scene": 4,
+"start": 11.992,
+"end": 12.346
+},
+{
+"w": "your",
+"scene": 4,
+"start": 12.417,
+"end": 12.488
+},
+{
+"w": "script.",
+"scene": 4,
+"start": 12.558,
+"end": 13.266
+},
+{
+"w": "Step",
+"scene": 5,
+"start": 13.4,
+"end": 13.683
+},
+{
+"w": "two,",
+"scene": 5,
+"start": 13.754,
+"end": 14.462
+},
+{
+"w": "pick",
+"scene": 5,
+"start": 14.533,
+"end": 14.674
+},
+{
+"w": "a",
+"scene": 5,
+"start": 14.71,
+"end": 14.745
+},
+{
+"w": "voice",
+"scene": 5,
+"start": 14.816,
+"end": 15.17
+},
+{
+"w": "and",
+"scene": 5,
+"start": 15.312,
+"end": 15.453
+},
+{
+"w": "hit",
+"scene": 5,
+"start": 15.524,
+"end": 15.665
+},
+{
+"w": "generate.",
+"scene": 5,
+"start": 15.807,
+"end": 16.586
+},
+{
+"w": "There's",
+"scene": 6,
+"start": 16.72,
+"end": 16.897
+},
+{
+"w": "a",
+"scene": 6,
+"start": 16.932,
+"end": 17.003
+},
+{
+"w": "free",
+"scene": 6,
+"start": 17.074,
+"end": 17.216
+},
+{
+"w": "plan",
+"scene": 6,
+"start": 17.286,
+"end": 17.499
+},
+{
+"w": "to",
+"scene": 6,
+"start": 17.57,
+"end": 17.64
+},
+{
+"w": "try",
+"scene": 6,
+"start": 17.747,
+"end": 17.853
+},
+{
+"w": "it,",
+"scene": 6,
+"start": 17.924,
+"end": 18.348
+},
+{
+"w": "link",
+"scene": 6,
+"start": 18.419,
+"end": 18.632
+},
+{
+"w": "in",
+"scene": 6,
+"start": 18.702,
+"end": 18.773
+},
+{
+"w": "the",
+"scene": 6,
+"start": 18.808,
+"end": 18.844
+},
+{
+"w": "description.",
+"scene": 6,
+"start": 19.127,
+"end": 19.623
+},
+{
+"w": "Could",
+"scene": 7,
+"start": 19.75,
+"end": 19.892
+},
+{
+"w": "you",
+"scene": 7,
+"start": 19.962,
+"end": 20.104
+},
+{
+"w": "tell",
+"scene": 7,
+"start": 20.21,
+"end": 20.316
+},
+{
+"w": "it",
+"scene": 7,
+"start": 20.387,
+"end": 20.458
+},
+{
+"w": "was",
+"scene": 7,
+"start": 20.529,
+"end": 20.6
+},
+{
+"w": "AI?",
+"scene": 7,
+"start": 20.67,
+"end": 21.52
+},
+{
+"w": "Tell",
+"scene": 7,
+"start": 21.591,
+"end": 21.662
+},
+{
+"w": "me",
+"scene": 7,
+"start": 21.732,
+"end": 21.803
+},
+{
+"w": "in",
+"scene": 7,
+"start": 21.838,
+"end": 21.874
+},
+{
+"w": "the",
+"scene": 7,
+"start": 21.909,
+"end": 21.945
+},
+{
+"w": "comments.",
+"scene": 7,
+"start": 22.015,
+"end": 22.723
+}
+],
+"speed": 1.13
+}
