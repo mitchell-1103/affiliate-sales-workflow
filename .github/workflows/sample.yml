@@ -43,6 +43,7 @@ jobs:
           claude -p "$NOTE This is a SAMPLE preview so Mitch can judge the look and voice before production. Use the video-maker agent (.claude/agents/video-maker.md) to make aff-0000 from scripts/aff-0000.json at the full quality bar, with a small 'SAMPLE' label inside the safe zone. Then stop." \
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
           test -s output/aff-0000.mp4 || { echo "The video maker finished without rendering a video."; exit 1; }
+          python pipeline/render.py --check --job aff-0000
       - name: Check the video
         run: |
           set -o pipefail

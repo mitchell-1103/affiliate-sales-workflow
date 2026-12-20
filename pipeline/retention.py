@@ -128,7 +128,7 @@ def due(root: Path = ROOT, now: dt.datetime | None = None) -> list[str]:
 # ---------------------------------------------------------------- word times -> transcript
 
 def final_speed(root: Path = ROOT) -> float:
-    """Playback speed applied after narration (Shorts: templates/brand.json final_speed; affiliate: none)."""
+    """Playback speed applied after narration (Shorts: templates/brand.json final_speed; affiliate: timing.json final_speed)."""
     try:
         brand = json.loads((root / "templates" / "brand.json").read_text())
         return float((brand.get("final_speed") or {}).get("factor", 1.0)) or 1.0
@@ -143,9 +143,11 @@ def word_times(job: str, root: Path = ROOT) -> tuple[list[tuple[float, float, st
     kept = root / "data" / job / "word-times.json"
     if kept.exists():                                    # saved by keep-words at build time (finished-video clock)
         return [(float(s), float(e), str(w)) for s, e, w in json.loads(kept.read_text())["words"]], "word-times.json"
-    if (a / "words.json").exists():                      # affiliate: ElevenLabs word times, already sped up
+    if (a / "words.json").exists():                      # affiliate: voice times; render.py's final speed-up is in timing.json
+        t = a / "timing.json"
+        k = float((json.loads(t.read_text()).get("final_speed") if t.exists() else None) or 1.0)
         for w in json.loads((a / "words.json").read_text()).get("words", []):
-            words.append((float(w["start"]), float(w["end"]), str(w.get("w") or w.get("word") or "")))
+            words.append((float(w["start"]) / k, float(w["end"]) / k, str(w.get("w") or w.get("word") or "")))
         return words, "words.json"
     if (a / "narration.json").exists():                  # Shorts: narration times, before the final speed-up
         k = final_speed(root)

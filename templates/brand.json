@@ -25,6 +25,10 @@
     "display": "Montserrat, Inter, system-ui, sans-serif",
     "body": "Inter, system-ui, sans-serif"
   },
+  "final_speed": {
+    "factor": 1.075,
+    "_note": "HARD RULE (Mitch, 2026-12-20, every short-form video, for low attention spans): the finished video plays 7.5 percent faster. pipeline/render.py applies it once, after the HyperFrames render, to picture, voice, captions, cuts and animations together (ffmpeg setpts + atempo, pitch kept), so captions stay on the voice. George stays at voice.speed 1.13 (never sped up twice), so viewers hear about 1.21x, the same as the Shorts channel. Lengths (video_seconds, scene_max_seconds, the 3 s #ad badge) are measured on the finished video. Never lower it; change only on Mitch's ask (pipeline/tests/test_speed_rule.py)."
+  },
   "scene_min_seconds": 1.5,
   "scene_max_seconds": 4,
   "video_seconds": {

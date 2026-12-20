@@ -93,8 +93,17 @@ compose.py builds the column (--col-left/--col-right); space_check.py reports ea
 A demo line plays the real thing: scene "voice" (premade library voice) or "design" (Voice Design from a description) in
 pipeline/narrate.py. Never say a voice, accent or effect is playing when the audio is only George.
 
+## Everything plays faster: HARD RULE (Mitch, 2026-12-20, permanent, every short-form video, both repos)
+"Speed up everything 5-10%, hard rule, to help with low attention span." templates/brand.json final_speed.factor 1.075:
+pipeline/render.py speeds the finished mp4 up once after the HyperFrames render (setpts + atempo, pitch kept), so voice,
+burned-in captions, cuts and animations get faster together and stay in sync. George stays at voice.speed 1.13 (never
+sped up twice; heard about 1.21x, same as the Shorts channel at 1.08 x 1.13). Lengths (20-45 s, 4 s per visual, the 3 s #ad
+badge) are measured on the finished video: compliance.py divides scene seconds by the factor, compose.py stretches the
+badge. Always render with render.py; the build fails otherwise (`render.py --check`). Never lower it; change only on Mitch's
+ask (pipeline/tests/test_speed_rule.py).
+
 ## Voice (Mitch, 2026-12-18)
-ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept), 0.2 s
+ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept; the whole video then plays 1.075x, see above), 0.2 s
 between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.
 
 ## Quality bar (Mitch, 2026-12-19, before production)

@@ -96,10 +96,11 @@ def scene_middles(job: str | None, video: Path) -> list[float]:
         if n.exists() and not t.exists():           # Shorts: scene times before the final speed-up
             k = speed()
             return [round((sc["start"] + sc["end"]) / 2 / k, 2) for sc in json.loads(n.read_text())["scenes"]]
-        if t.exists():
-            secs, out, at = json.loads(t.read_text())["scene_seconds"], [], 0.0
+        if t.exists():                              # affiliate: build clock; render.py records the final speed-up
+            tj = json.loads(t.read_text())
+            secs, out, at, k = tj["scene_seconds"], [], 0.0, float(tj.get("final_speed") or 1.0)
             for s in secs:
-                out.append(round(at + s / 2, 2))
+                out.append(round((at + s / 2) / k, 2))
                 at += s
             return out
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],

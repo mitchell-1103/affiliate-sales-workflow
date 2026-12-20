@@ -20,9 +20,12 @@ Mitch (2026-12-19): production starts only with HIGH-QUALITY videos and animatio
    - The hook hits at 0.0 s with motion, and the last frame flows back into the first (loop).
    Centred (Mitch, 2026-12-20): every element (headline, visual, captions, badge, labels) sits in compose.py's column
    (`var(--col-left)`/`var(--col-right)`, centred on `var(--axis)` = 534.6 px), never on the raw safe zone edges.
-   Keep every text inside the safe zone, keep the #ad badge for disclosure_seconds, keep the scene timing.
+   Keep every text inside the safe zone, keep the #ad badge as long as compose.py sets it (disclosure_seconds x final_speed, so 3 s or more on the finished video), keep the scene timing.
    `npx hyperframes@0.10.46 check --json` must pass.
-4. `python pipeline/render.py --job <id> --quality delivery`. Then grab frames at 0 s, 1 s and every 3 s with ffmpeg
+4. `python pipeline/render.py --job <id> --quality delivery`. Always render through render.py, never `hyperframes render`
+   alone: it plays the finished video templates/brand.json final_speed (1.075) times faster, picture, voice, captions,
+   cuts and animations together (hard rule, Mitch 2026-12-20, for low attention spans), and the build checks it
+   (`render.py --check`). Design every scene on the voice's own clock; never speed up the voice or animations yourself. Then grab frames at 0 s, 1 s and every 3 s with ffmpeg
    and look at them: fix and re-render if any frame is static text only, has text outside the safe zone, has text on
    same-coloured text, or captions out of sync.
 5. Fill the screen (Mitch, 2026-12-19: clean, efficient, fills up the space well): `python pipeline/space_check.py --job <id>`

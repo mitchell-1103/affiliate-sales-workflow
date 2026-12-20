@@ -14,6 +14,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+
+def final_speed(brand: dict) -> float:
+    """How much faster the finished video plays than the build clock (templates/brand.json final_speed, Mitch 2026-12-20)."""
+    try:
+        v = float((brand.get("final_speed") or {}).get("factor", 1.0))
+    except (TypeError, ValueError):
+        return 1.0
+    return v if 1.0 <= v <= 1.2 else 1.0
+
 def _load(name: str) -> dict:
     return json.loads((ROOT / "templates" / name).read_text())
 
@@ -41,12 +50,14 @@ def check(script: dict) -> dict:
     scenes = script.get("scenes") or []
     if not scenes:
         errors.append("script has no scenes")
-    total = sum(float(s.get("seconds", 0)) for s in scenes)
+    # Scene seconds are on the build clock; the finished video plays final_speed faster (Mitch, 2026-12-20, hard rule).
+    k = final_speed(brand)
+    total = sum(float(s.get("seconds", 0)) for s in scenes) / k
     lo, hi = brand["video_seconds"]["min"], brand["video_seconds"]["max"]
     if scenes and not (lo <= total <= hi):
         errors.append(f"video is {total:.1f}s; must be {lo}-{hi}s")
     for i, s in enumerate(scenes):
-        sec = float(s.get("seconds", 0))
+        sec = round(float(s.get("seconds", 0)) / k, 2)
         if sec > brand["scene_max_seconds"]:
             warnings.append(f"scene {i + 1} lasts {sec}s: change the visual at least every {brand['scene_max_seconds']}s")
         if sec < brand["scene_min_seconds"]:
