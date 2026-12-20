@@ -218,6 +218,16 @@ ul{{text-align:left;padding-left:20px}}a{{color:#9fc4ff}}</style></head><body><m
 """)
 
 
+def youtube_limit_part(root: Path, jobs: list[dict]) -> dict:
+    """YouTube's daily upload limit (Mitch, 2026-12-19): our posts today, the approved videos about to post, and any
+    "quota used up" YouTube said today. The page adds the stock Shorts channel's count (same Google project)."""
+    from pipeline import youtube_limit
+    cfg = _read(root / "templates" / "youtube-limit.json") or {}
+    waiting = [j["id"] for j in jobs if j.get("status") == "approved"]
+    return youtube_limit.report("AI voice channel", jobs, int(cfg.get("daily_upload_budget") or 6), waiting,
+                                shared_with=cfg.get("shared_with", None))
+
+
 def build(root: Path = ROOT) -> dict:
     from pipeline import jobrecord
     jobs = jobrecord.all_jobs(root)
@@ -242,6 +252,7 @@ def build(root: Path = ROOT) -> dict:
         "jobs": [{k: j.get(k) for k in ("id", "topic", "stage", "status", "timestamps")} |
                  {"step": step_of(j)[0], "url": j.get("outputs", {}).get("youtube_url")} for j in jobs[:20]],
         "candidates": cands,
+        "youtube_limit": youtube_limit_part(root, jobs),
         "metrics": metrics,
         "program": {"chosen": program.get("chosen"), "runners_up": program.get("runners_up"), "checked_on": program.get("checked_on"),
                     "niche": program.get("niche"), "offers": program.get("offers")},

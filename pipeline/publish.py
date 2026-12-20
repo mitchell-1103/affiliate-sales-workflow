@@ -77,6 +77,7 @@ def publish(job_id: str, dry_run: bool = False, root: Path = ROOT) -> dict:
     while resp is None:
         _, resp = req.next_chunk()
     vid = resp["id"]
+    job["outputs"].setdefault("youtube_uploads", []).append(jobrecord.now())   # counts toward YouTube's daily limit
     job["outputs"].update({"youtube_video_id": vid, "youtube_url": f"https://youtube.com/shorts/{vid}"})
     jobrecord.set_status(job, "publish", "done", f"Posted: https://youtube.com/shorts/{vid}")
     jobrecord.set_status(job, "track", "running", "Counting views and sales")

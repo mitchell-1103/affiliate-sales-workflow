@@ -24,7 +24,7 @@ jobs:
           HAS_YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON != '' }}
           HAS_ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY != '' }}
         run: |
-          mkdir -p _site && cp dashboard/status/index.html _site/
+          mkdir -p _site && cp dashboard/status/index.html dashboard/status/yt-limit.js _site/
           python pipeline/fx.py
           python pipeline/status_build.py --out _site/status.json
       - uses: actions/configure-pages@v5
