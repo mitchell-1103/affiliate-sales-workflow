@@ -1,73 +1,72 @@
 {
   "job": "aff-0004",
   "format": "A01",
-  "title": "Guess this accent: one sentence made it",
-  "hook": "Guess where this voice is from.",
+  "title": "Type a sentence, get a new voice",
+  "hook": "Type one sentence, get a brand new voice.",
+  "hook_style": "result_first",
   "hook_drafts": {
-    "result_first": "I typed one sentence and got this voice.",
-    "problem_first": "Can you place this accent?",
-    "moment_first": "Guess where this voice is from."
+    "result_first": "Type one sentence, get a brand new voice.",
+    "problem_first": "Stuck with the same boring AI voice?",
+    "moment_first": "Watch me describe a voice in words."
   },
   "scenes": [
     {
-      "text": "Guess where this voice is from",
-      "say": "Guess where this voice is from.",
+      "text": "Type a sentence, get a new voice",
+      "say": "Type one sentence, get a brand new voice.",
       "seconds": 3
     },
     {
-      "text": "Voice 1",
-      "sub": "Where is it from?",
-      "say": "Lovely weather today, isn't it? I might go for a walk.",
-      "design": "middle-aged woman with a warm Scottish accent, calm and friendly",
-      "seconds": 4
-    },
-    {
-      "text": "Voice 2",
-      "sub": "Same sentence, new voice",
-      "say": "Lovely weather today, isn't it? I might go for a walk.",
-      "design": "young man with a clear Australian accent, relaxed and upbeat",
-      "seconds": 4
-    },
-    {
-      "text": "Voice 3",
-      "sub": "Last one",
-      "say": "Lovely weather today, isn't it? I might go for a walk.",
-      "design": "older man with a deep South African accent, slow and gentle",
-      "seconds": 4
-    },
-    {
-      "text": "None of them are real people",
-      "sub": "All three were invented",
-      "say": "None of them are real. I invented all three.",
+      "text": "Voice Design in ElevenLabs",
+      "sub": "A voice from a description",
+      "say": "It's called Voice Design. Find it in ElevenLabs.",
       "seconds": 3.5
     },
     {
-      "text": "I only typed a description",
-      "sub": "Voice Design in ElevenLabs",
-      "say": "Each one came from a single typed description.",
+      "text": "Step 1: describe the voice",
+      "sub": "\"Warm Scottish woman, calm\"",
+      "say": "Step one, describe the voice you want in words.",
       "seconds": 3.5
     },
     {
-      "text": "Describe it, hear it",
-      "sub": "Age, accent, tone",
+      "text": "Age. Accent. Tone.",
+      "sub": "Say it like you'd brief an actor",
       "say": "Age. Accent. Tone.",
       "seconds": 3.5
     },
     {
-      "text": "Try it yourself",
+      "text": "Step 2: pick a preview",
+      "sub": "Keep the one you like",
+      "say": "Step two: hear the previews. Keep one.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Invented, not copied",
+      "sub": "Never a real person's voice",
+      "say": "Invented from text. Never copied from a real person.",
+      "seconds": 3.5
+    },
+    {
+      "text": "You're hearing George",
+      "sub": "A library voice, not Voice Design",
+      "say": "Quick note: you're hearing George, a library voice.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Try it from the link",
       "sub": "Link in description",
-      "say": "Try it from the link below.",
+      "say": "Try Voice Design from the link below.",
       "seconds": 3
     },
     {
-      "text": "Which voice fooled you?",
-      "say": "Which voice fooled you? Comment your guess.",
+      "text": "What voice would you describe?",
+      "sub": "Tell me in the comments",
+      "say": "What voice would you describe? Tell me in the comments.",
       "seconds": 3.5
     }
   ],
   "disclosure_seconds": 4,
   "uses_ai_media": true,
-  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nAll three voices were designed from a text description with ElevenLabs Voice Design, not real people. #MadeWithAI",
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nThe narration is an AI voice (ElevenLabs library voice George). Voice Design is explained, not played. #MadeWithAI",
   "hashtags": [
     "#ai",
     "#elevenlabs",
