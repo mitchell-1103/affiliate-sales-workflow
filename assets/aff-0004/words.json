@@ -1,460 +1,418 @@
 {
 "words": [
 {
-"w": "Guess",
+"w": "Type",
 "scene": 0,
 "start": 0.0,
 "end": 0.283
 },
 {
-"w": "where",
+"w": "one",
 "scene": 0,
 "start": 0.354,
 "end": 0.496
 },
 {
-"w": "this",
+"w": "sentence,",
 "scene": 0,
 "start": 0.566,
-"end": 0.708
+"end": 1.487
 },
 {
-"w": "voice",
+"w": "get",
 "scene": 0,
-"start": 0.779,
-"end": 0.991
+"start": 1.558,
+"end": 1.628
 },
 {
-"w": "is",
+"w": "a",
 "scene": 0,
-"start": 1.062,
-"end": 1.133
+"start": 1.699,
+"end": 1.841
 },
 {
-"w": "from.",
+"w": "brand",
 "scene": 0,
-"start": 1.204,
-"end": 1.699
+"start": 2.018,
+"end": 2.195
+},
+{
+"w": "new",
+"scene": 0,
+"start": 2.265,
+"end": 2.407
+},
+{
+"w": "voice.",
+"scene": 0,
+"start": 2.478,
+"end": 3.186
+},
+{
+"w": "It's",
+"scene": 1,
+"start": 3.32,
+"end": 3.532
+},
+{
+"w": "called",
+"scene": 1,
+"start": 3.674,
+"end": 3.816
 },
 {
 "w": "Voice",
 "scene": 1,
-"start": 1.83,
-"end": 2.184
+"start": 4.028,
+"end": 4.24
 },
 {
-"w": "one.",
+"w": "Design.",
 "scene": 1,
-"start": 2.255,
-"end": 2.821
+"start": 4.311,
+"end": 5.09
 },
 {
-"w": "Listen",
+"w": "Find",
 "scene": 1,
-"start": 3.104,
-"end": 3.388
+"start": 5.161,
+"end": 5.373
 },
 {
-"w": "to",
+"w": "it",
 "scene": 1,
-"start": 3.458,
-"end": 3.529
+"start": 5.479,
+"end": 5.585
+},
+{
+"w": "in",
+"scene": 1,
+"start": 5.692,
+"end": 5.798
+},
+{
+"w": "ElevenLabs.",
+"scene": 1,
+"start": 5.869,
+"end": 6.789
+},
+{
+"w": "Step",
+"scene": 2,
+"start": 6.92,
+"end": 7.203
+},
+{
+"w": "one,",
+"scene": 2,
+"start": 7.274,
+"end": 7.982
+},
+{
+"w": "describe",
+"scene": 2,
+"start": 8.053,
+"end": 8.478
 },
 {
 "w": "the",
-"scene": 1,
-"start": 3.565,
-"end": 3.6
-},
-{
-"w": "vowels.",
-"scene": 1,
-"start": 3.671,
-"end": 4.52
-},
-{
-"w": "Voice",
 "scene": 2,
-"start": 4.65,
-"end": 4.933
+"start": 8.513,
+"end": 8.548
 },
 {
-"w": "two.",
+"w": "voice",
 "scene": 2,
-"start": 5.004,
-"end": 5.783
+"start": 8.619,
+"end": 8.902
 },
 {
-"w": "Same",
+"w": "you",
 "scene": 2,
-"start": 5.854,
-"end": 6.066
+"start": 8.973,
+"end": 9.044
 },
 {
-"w": "sentence,",
+"w": "want",
 "scene": 2,
-"start": 6.137,
-"end": 6.774
+"start": 9.115,
+"end": 9.398
 },
 {
-"w": "different",
+"w": "in",
 "scene": 2,
-"start": 6.845,
-"end": 7.057
+"start": 9.469,
+"end": 9.539
 },
 {
-"w": "place.",
+"w": "words.",
 "scene": 2,
-"start": 7.128,
-"end": 7.836
+"start": 9.61,
+"end": 10.389
 },
 {
-"w": "Voice",
+"w": "Age.",
 "scene": 3,
-"start": 7.97,
-"end": 8.324
+"start": 10.52,
+"end": 11.016
 },
 {
-"w": "three.",
+"w": "Accent.",
 "scene": 3,
-"start": 8.395,
-"end": 8.997
+"start": 11.263,
+"end": 12.078
 },
 {
-"w": "Make",
+"w": "Tone.",
 "scene": 3,
-"start": 9.244,
-"end": 9.386
+"start": 12.502,
+"end": 13.21
 },
 {
-"w": "your",
-"scene": 3,
-"start": 9.457,
-"end": 9.598
-},
-{
-"w": "guess.",
-"scene": 3,
-"start": 9.811,
-"end": 10.306
-},
-{
-"w": "None",
+"w": "Step",
 "scene": 4,
-"start": 10.44,
-"end": 10.652
+"start": 13.34,
+"end": 13.623
 },
 {
-"w": "of",
+"w": "two:",
 "scene": 4,
-"start": 10.723,
-"end": 10.794
+"start": 13.694,
+"end": 14.402
 },
 {
-"w": "these",
+"w": "hear",
 "scene": 4,
-"start": 10.9,
-"end": 11.006
+"start": 14.473,
+"end": 14.685
 },
 {
-"w": "are",
+"w": "the",
 "scene": 4,
-"start": 11.077,
-"end": 11.148
+"start": 14.721,
+"end": 14.756
 },
 {
-"w": "real",
+"w": "previews.",
 "scene": 4,
-"start": 11.29,
-"end": 11.431
+"start": 14.827,
+"end": 15.676
 },
 {
-"w": "people.",
+"w": "Keep",
 "scene": 4,
-"start": 11.644,
-"end": 12.21
+"start": 15.889,
+"end": 16.101
 },
 {
-"w": "I",
+"w": "one.",
 "scene": 4,
-"start": 12.281,
-"end": 12.352
+"start": 16.172,
+"end": 16.667
 },
 {
-"w": "invented",
-"scene": 4,
-"start": 12.422,
-"end": 12.847
-},
-{
-"w": "all",
-"scene": 4,
-"start": 12.918,
-"end": 13.13
-},
-{
-"w": "three.",
-"scene": 4,
-"start": 13.201,
-"end": 13.767
-},
-{
-"w": "I",
+"w": "Invented",
 "scene": 5,
-"start": 13.9,
-"end": 14.112
+"start": 16.8,
+"end": 17.366
 },
 {
-"w": "only",
+"w": "from",
 "scene": 5,
-"start": 14.183,
-"end": 14.396
+"start": 17.437,
+"end": 17.508
 },
 {
-"w": "typed",
+"w": "text.",
 "scene": 5,
-"start": 14.502,
-"end": 14.608
+"start": 17.65,
+"end": 18.322
+},
+{
+"w": "Never",
+"scene": 5,
+"start": 18.57,
+"end": 18.782
+},
+{
+"w": "copied",
+"scene": 5,
+"start": 18.853,
+"end": 19.207
+},
+{
+"w": "from",
+"scene": 5,
+"start": 19.278,
+"end": 19.349
 },
 {
 "w": "a",
 "scene": 5,
-"start": 14.679,
-"end": 14.75
+"start": 19.419,
+"end": 19.49
 },
 {
-"w": "short",
+"w": "real",
 "scene": 5,
-"start": 14.82,
-"end": 15.033
+"start": 19.561,
+"end": 19.703
 },
 {
-"w": "description",
+"w": "person.",
 "scene": 5,
-"start": 15.281,
-"end": 15.528
+"start": 19.773,
+"end": 20.481
 },
 {
-"w": "of",
-"scene": 5,
-"start": 15.564,
-"end": 15.599
-},
-{
-"w": "the",
-"scene": 5,
-"start": 15.635,
-"end": 15.67
-},
-{
-"w": "voice",
-"scene": 5,
-"start": 15.741,
-"end": 16.024
-},
-{
-"w": "into",
-"scene": 5,
-"start": 16.13,
-"end": 16.236
-},
-{
-"w": "ElevenLabs.",
-"scene": 5,
-"start": 16.342,
-"end": 17.227
-},
-{
-"w": "Say",
+"w": "Quick",
 "scene": 6,
-"start": 17.36,
-"end": 17.572
+"start": 20.61,
+"end": 20.822
 },
 {
-"w": "the",
+"w": "note:",
 "scene": 6,
-"start": 17.643,
-"end": 17.714
+"start": 20.893,
+"end": 21.53
 },
 {
-"w": "age,",
+"w": "you're",
 "scene": 6,
-"start": 17.856,
-"end": 18.351
+"start": 21.601,
+"end": 21.743
 },
 {
-"w": "the",
+"w": "hearing",
 "scene": 6,
-"start": 18.422,
-"end": 18.493
+"start": 21.778,
+"end": 22.026
 },
 {
-"w": "accent",
+"w": "George,",
 "scene": 6,
-"start": 18.564,
-"end": 19.059
+"start": 22.168,
+"end": 22.875
 },
 {
-"w": "and",
+"w": "a",
 "scene": 6,
-"start": 19.13,
-"end": 19.272
+"start": 22.911,
+"end": 22.946
 },
 {
-"w": "the",
+"w": "library",
 "scene": 6,
-"start": 19.307,
-"end": 19.342
+"start": 23.017,
+"end": 23.371
 },
 {
-"w": "tone.",
+"w": "voice.",
 "scene": 6,
-"start": 19.413,
-"end": 20.015
-},
-{
-"w": "Then",
-"scene": 6,
-"start": 20.263,
-"end": 20.475
-},
-{
-"w": "listen.",
-"scene": 6,
-"start": 20.687,
-"end": 21.254
+"start": 23.442,
+"end": 24.079
 },
 {
 "w": "Try",
 "scene": 7,
-"start": 21.38,
-"end": 21.592
+"start": 24.21,
+"end": 24.422
 },
 {
-"w": "it",
+"w": "Voice",
 "scene": 7,
-"start": 21.663,
-"end": 21.734
+"start": 24.564,
+"end": 24.776
+},
+{
+"w": "Design",
+"scene": 7,
+"start": 24.847,
+"end": 25.272
 },
 {
 "w": "from",
 "scene": 7,
-"start": 21.876,
-"end": 22.017
+"start": 25.343,
+"end": 25.414
 },
 {
 "w": "the",
 "scene": 7,
-"start": 22.088,
-"end": 22.123
+"start": 25.484,
+"end": 25.52
 },
 {
 "w": "link",
 "scene": 7,
-"start": 22.159,
-"end": 22.371
+"start": 25.555,
+"end": 25.768
+},
+{
+"w": "below.",
+"scene": 7,
+"start": 25.838,
+"end": 26.405
+},
+{
+"w": "What",
+"scene": 8,
+"start": 26.53,
+"end": 26.742
+},
+{
+"w": "voice",
+"scene": 8,
+"start": 26.813,
+"end": 27.096
+},
+{
+"w": "would",
+"scene": 8,
+"start": 27.167,
+"end": 27.309
+},
+{
+"w": "you",
+"scene": 8,
+"start": 27.344,
+"end": 27.38
+},
+{
+"w": "describe?",
+"scene": 8,
+"start": 27.627,
+"end": 28.3
+},
+{
+"w": "Tell",
+"scene": 8,
+"start": 28.371,
+"end": 28.442
+},
+{
+"w": "me",
+"scene": 8,
+"start": 28.512,
+"end": 28.583
 },
 {
 "w": "in",
-"scene": 7,
-"start": 22.407,
-"end": 22.442
+"scene": 8,
+"start": 28.618,
+"end": 28.654
 },
 {
 "w": "the",
-"scene": 7,
-"start": 22.513,
-"end": 22.548
-},
-{
-"w": "description.",
-"scene": 7,
-"start": 22.584,
-"end": 23.433
-},
-{
-"w": "Which",
 "scene": 8,
-"start": 23.56,
-"end": 23.843
+"start": 28.725,
+"end": 28.795
 },
 {
-"w": "voice",
+"w": "comments.",
 "scene": 8,
-"start": 23.914,
-"end": 24.126
-},
-{
-"w": "fooled",
-"scene": 8,
-"start": 24.197,
-"end": 24.48
-},
-{
-"w": "you?",
-"scene": 8,
-"start": 24.551,
-"end": 25.011
-},
-{
-"w": "Comment",
-"scene": 8,
-"start": 25.259,
-"end": 25.542
-},
-{
-"w": "your",
-"scene": 8,
-"start": 25.613,
-"end": 25.684
-},
-{
-"w": "guess,",
-"scene": 8,
-"start": 25.755,
-"end": 26.321
-},
-{
-"w": "then",
-"scene": 8,
-"start": 26.392,
-"end": 26.675
-},
-{
-"w": "guess",
-"scene": 8,
-"start": 26.887,
-"end": 27.1
-},
-{
-"w": "where",
-"scene": 8,
-"start": 27.206,
-"end": 27.312
-},
-{
-"w": "this",
-"scene": 8,
-"start": 27.383,
-"end": 27.525
-},
-{
-"w": "voice",
-"scene": 8,
-"start": 27.595,
-"end": 27.808
-},
-{
-"w": "is",
-"scene": 8,
-"start": 27.879,
-"end": 27.949
-},
-{
-"w": "from.",
-"scene": 8,
-"start": 28.091,
-"end": 28.516
+"start": 29.008,
+"end": 29.503
 }
 ],
 "speed": 1.13

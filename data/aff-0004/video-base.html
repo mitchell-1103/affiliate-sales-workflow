@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+:root{--ground:#0b0d12;--ink:#eef0f6;--accent:#7c5cff;--muted:#8b93a7;
+ --axis:534.6px;--col-left:140px;--col-right:151px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 20%,#1a2140,var(--ground))}
+#root{position:relative;width:100%;height:100%;font-family:Montserrat, Inter, system-ui, sans-serif;color:var(--ink)}
+.scene{position:absolute;top:250px;bottom:538px;left:var(--col-left);right:var(--col-right);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px}
+.scene h1{font-size:92px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.scene.big h1{font-size:110px;color:#fff}
+.scene .sub{font-size:46px;color:var(--muted);font-family:Inter, system-ui, sans-serif}
+#ad{position:absolute;top:260px;left:var(--col-left);font:700 34px Inter, system-ui, sans-serif;
+ background:#000c;color:#fff;border:2px solid var(--accent);border-radius:14px;padding:8px 16px}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.63" data-width="1080" data-height="1920">
+<section id="s0" class="clip scene big" data-start="0.00" data-duration="3.32" data-track-index="1"><h1>Type a sentence, get a new voice</h1></section><section id="s1" class="clip scene " data-start="3.32" data-duration="3.60" data-track-index="1"><h1>Voice Design in ElevenLabs</h1><p class="sub">A voice from a description</p></section><section id="s2" class="clip scene " data-start="6.92" data-duration="3.60" data-track-index="1"><h1>Step 1: describe the voice</h1><p class="sub">&quot;Warm Scottish woman, calm&quot;</p></section><section id="s3" class="clip scene " data-start="10.52" data-duration="2.82" data-track-index="1"><h1>Age. Accent. Tone.</h1><p class="sub">Say it like you&#x27;d brief an actor</p></section><section id="s4" class="clip scene " data-start="13.34" data-duration="3.46" data-track-index="1"><h1>Step 2: pick a preview</h1><p class="sub">Keep the one you like</p></section><section id="s5" class="clip scene " data-start="16.80" data-duration="3.81" data-track-index="1"><h1>Invented, not copied</h1><p class="sub">Never a real person&#x27;s voice</p></section><section id="s6" class="clip scene " data-start="20.61" data-duration="3.60" data-track-index="1"><h1>You&#x27;re hearing George</h1><p class="sub">A library voice, not Voice Design</p></section><section id="s7" class="clip scene " data-start="24.21" data-duration="2.32" data-track-index="1"><h1>Try it from the link</h1><p class="sub">Link in description</p></section><section id="s8" class="clip scene " data-start="26.53" data-duration="3.10" data-track-index="1"><h1>What voice would you describe?</h1><p class="sub">Tell me in the comments</p></section>
+<div id="ad" class="clip" data-start="0" data-duration="4.00" data-track-index="2">#ad · affiliate link</div>
+<audio class="clip" src="voice.mp3" data-start="0" data-duration="29.63" data-track-index="3"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s0 h1",{scale:1},{scale:1.04,duration:3.32,ease:"none"},0.00);
+tl.fromTo("#s1 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},3.32);
+tl.fromTo("#s1 h1",{scale:1},{scale:1.04,duration:3.60,ease:"none"},3.32);
+tl.fromTo("#s2 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},6.92);
+tl.fromTo("#s2 h1",{scale:1},{scale:1.04,duration:3.60,ease:"none"},6.92);
+tl.fromTo("#s3 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},10.52);
+tl.fromTo("#s3 h1",{scale:1},{scale:1.04,duration:2.82,ease:"none"},10.52);
+tl.fromTo("#s4 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},13.34);
+tl.fromTo("#s4 h1",{scale:1},{scale:1.04,duration:3.46,ease:"none"},13.34);
+tl.fromTo("#s5 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},16.80);
+tl.fromTo("#s5 h1",{scale:1},{scale:1.04,duration:3.81,ease:"none"},16.80);
+tl.fromTo("#s6 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},20.61);
+tl.fromTo("#s6 h1",{scale:1},{scale:1.04,duration:3.60,ease:"none"},20.61);
+tl.fromTo("#s7 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},24.21);
+tl.fromTo("#s7 h1",{scale:1},{scale:1.04,duration:2.32,ease:"none"},24.21);
+tl.fromTo("#s8 h1",{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},26.53);
+tl.fromTo("#s8 h1",{scale:1},{scale:1.04,duration:3.10,ease:"none"},26.53);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>

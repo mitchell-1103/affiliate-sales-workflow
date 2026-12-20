@@ -2,7 +2,7 @@
   "id": "aff-0004",
   "topic": "Type a description, hear a voice: Voice Design v4 accents",
   "program": "elevenlabs",
-  "stage": "script",
+  "stage": "video",
   "status": "done",
   "inputs": {
     "candidate": {
@@ -26,11 +26,11 @@
     },
     "space_check": {
       "pass": true,
-      "note": "worst scene 5 at 17.3% empty"
+      "note": "worst scene 5 at 11.5% empty, all scenes centred on the axis"
     },
     "shorts": {
       "pass": true,
-      "note": "ok 1080x1920, 28.7 s"
+      "note": "ok 1080x1920, 29.6 s"
     },
     "badge_and_safe_zone": {
       "pass": true,
@@ -41,12 +41,12 @@
       "note": "word-by-word captions, motion and a real visual in each sampled scene"
     },
     "honesty": {
-      "pass": false,
-      "note": "Video says 'Voice one / Voice two. Same sentence, different place / Voice three / I invented all three' and shows three voice cards, but assets/aff-0004 has only one voice (George, plain text to speech). No Voice Design voices or accents are in the audio, so the video misleads viewers about what the product made."
+      "pass": true,
+      "note": "George only; scene 7 says it is George; Voice Design is explained, not played"
     },
     "scene_length": {
-      "pass": false,
-      "note": "scene 9 lasts 5.09 s and scene 7 4.02 s; limit 4 s per visual (compliance warning)"
+      "pass": true,
+      "note": "every scene 3.8 s or less"
     },
     "facts": {
       "pass": true,
@@ -191,10 +191,16 @@
       "stage": "script",
       "status": "done",
       "msg": "script rewritten George-only per Mitch's note: no voice/design scenes, no claim another voice plays (scene 7 says it's George); Voice Design explained in words; compliance OK 30.5 s, yt_checks pass; retention notes: none yet, nothing to avoid"
+    },
+    {
+      "at": "2026-12-20T16:19:42Z",
+      "stage": "video",
+      "status": "done",
+      "msg": "George voice (1.13x) and video rendered: 1080x1920, 29.6 s, word-by-word captions, a visual in every scene, space check 11.5% worst and centred, compliance OK, yt-shorts ok, hyperframes check 0 errors"
     }
   ],
   "timestamps": {
     "created": "2026-12-19T17:24:03Z",
-    "updated": "2026-12-20T16:09:50Z"
+    "updated": "2026-12-20T16:19:42Z"
   }
 }
