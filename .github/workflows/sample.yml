@@ -2,8 +2,14 @@
 # Start it from the dashboard ("Make a sample video") or the Actions tab. Nothing is saved to the repo or posted:
 # the video stays a private build artifact that the dashboard plays with Mitch's token.
 name: Sample video
-on: workflow_dispatch
-permissions: { contents: read, actions: read }
+on:
+  workflow_dispatch:
+    inputs:
+      pubkey:
+        description: "Optional RSA public key (PEM). The video is then also sent to the preview-out branch, encrypted so only that key's owner can open it."
+        required: false
+        default: ""
+permissions: { contents: write, actions: read }
 concurrency: { group: affiliate-sample, cancel-in-progress: false }
 jobs:
   sample:
@@ -44,3 +50,16 @@ jobs:
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
       - uses: actions/upload-artifact@v4
         with: { name: sample-video, path: output/aff-0000.mp4, if-no-files-found: error, retention-days: 30 }
+      - name: Send it encrypted (only if a public key was given)
+        if: inputs.pubkey != ''
+        env: { PUBKEY: "${{ inputs.pubkey }}" }
+        run: |
+          d=$(mktemp -d); printf '%s\n' "$PUBKEY" > "$d/pub.pem"
+          openssl rand 32 > "$d/k"; openssl rand -hex 16 > "$d/iv"
+          openssl pkeyutl -encrypt -pubin -inkey "$d/pub.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$d/k" -out key.bin
+          openssl enc -aes-256-cbc -K "$(xxd -p -c 64 "$d/k")" -iv "$(cat "$d/iv")" -in output/aff-0000.mp4 -out video.mp4.enc
+          cp "$d/iv" iv.txt; rm -rf "$d"
+          git config user.name "affiliate-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan preview-out; git rm -rqf --cached . >/dev/null
+          git add -f key.bin iv.txt video.mp4.enc && git commit -qm "Sample video (encrypted) [skip ci]"
+          git push -q -f origin preview-out
