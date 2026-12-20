@@ -1,0 +1,84 @@
+{
+  "job": "bank-001",
+  "intent": "reach",
+  "format": "A01",
+  "title": "Why your AI voice sounds fake",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Your AI voice sounds fake for one reason.",
+      "text": "Your AI voice sounds fake"
+    },
+    {
+      "style": "result_first",
+      "say": "Fix three small things and an AI voice sounds human.",
+      "text": "Make an AI voice sound human"
+    },
+    {
+      "style": "guess",
+      "say": "Can you tell why this voice sounds robotic?",
+      "text": "Why does AI sound robotic?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Reason 1: no pauses",
+      "sub": "commas = breathing room",
+      "say": "The first problem is no pauses. Add commas and breaks.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Reason 2: one long sentence",
+      "sub": "short lines sound spoken",
+      "say": "The second is one long sentence. Split it in two.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Reason 3: numbers and symbols",
+      "sub": "write it how you'd say it",
+      "say": "The third is symbols. Spell out numbers and abbreviations.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Read it out loud first",
+      "sub": "if you stumble, so will the AI",
+      "say": "Read your script out loud before you generate anything.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Then generate",
+      "sub": "link in description",
+      "say": "Then paste it into a text to speech tool like ElevenLabs.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Which tip helped most?",
+      "say": "Which tip helps most? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Why does AI sound fake?",
+      "say": "And that's why an AI voice sounds fake.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWrite for the ear, not the eye: pauses, short lines, spelled-out numbers.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#aivoice",
+    "#texttospeech",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs turns typed text into speech",
+      "source": "https://elevenlabs.io/text-to-speech"
+    }
+  ]
+}

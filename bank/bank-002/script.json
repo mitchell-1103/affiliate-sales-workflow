@@ -1,0 +1,84 @@
+{
+  "job": "bank-002",
+  "intent": "reach",
+  "format": "A03",
+  "title": "Faceless video voiceover in three steps",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "Make a faceless video voiceover in three steps.",
+      "text": "Faceless voiceover in 3 steps"
+    },
+    {
+      "style": "mistake",
+      "say": "Stop filming yourself for every single video.",
+      "text": "Stop filming yourself"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you make a whole video without showing your face?",
+      "text": "No face. Still a video."
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Step 1: write it short",
+      "sub": "one idea only",
+      "say": "Step one, write a script of about eighty words.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Step 2: generate the voice",
+      "sub": "pick a calm voice",
+      "say": "Step two, paste it in and generate the voice.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Step 3: add visuals",
+      "sub": "change visual every few seconds",
+      "say": "Step three, drop the audio over clips or images.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Captions on",
+      "sub": "sound off is common",
+      "say": "Add captions, since most people watch on mute.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Free plan to try",
+      "sub": "link in description",
+      "say": "There's a free plan to try it, link in the description.",
+      "seconds": 3.5
+    },
+    {
+      "text": "What's your topic?",
+      "say": "What would you make first? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "No face needed",
+      "say": "No camera, no face, just a good script.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nThree steps to a faceless voiceover: short script, generated voice, visuals.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#facelessvideo",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

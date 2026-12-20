@@ -1,0 +1,88 @@
+{
+  "job": "bank-004",
+  "intent": "buyer",
+  "format": "A06",
+  "title": "Is the free plan enough for you?",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Don't pay for an AI voice tool until you check this.",
+      "text": "Check this before you pay"
+    },
+    {
+      "style": "challenge",
+      "say": "Do you need a paid AI voice plan? Find out.",
+      "text": "Free or paid? Find out"
+    },
+    {
+      "style": "result_first",
+      "say": "Here's when the free AI voice plan is enough.",
+      "text": "When free is enough"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Free is for trying",
+      "sub": "test voices, learn the controls",
+      "say": "The free plan is for trying the tool out.",
+      "seconds": 3,
+      "movable": true
+    },
+    {
+      "text": "Check the license",
+      "sub": "free plan = non-commercial",
+      "say": "Check the license before you post anything for money.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Paid: for monetised videos",
+      "sub": "read the current terms",
+      "say": "Paid plans cover commercial use, like monetised videos.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Skip paid if...",
+      "sub": "no need to rush",
+      "say": "Skip paid if you're only experimenting for fun.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Start free first",
+      "sub": "link in description",
+      "say": "So start free, and upgrade only when you need it.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Free or paid?",
+      "say": "Which are you, free or paid? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Is free enough?",
+      "say": "So, is the free plan enough for you?",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhen the free AI voice plan is enough, and when commercial use means checking the paid terms.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#elevenlabs",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    },
+    {
+      "claim": "Free plan content is non-commercial with attribution; paid plans have commercial rights",
+      "source": "https://elevenlabs.io/docs/overview/administration/billing"
+    }
+  ]
+}
