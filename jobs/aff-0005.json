@@ -3,7 +3,7 @@
   "topic": "",
   "program": "elevenlabs",
   "stage": "research",
-  "status": "running",
+  "status": "awaiting",
   "inputs": {},
   "outputs": {},
   "checks": {},
@@ -13,10 +13,16 @@
       "stage": "research",
       "status": "running",
       "msg": "finding ideas"
+    },
+    {
+      "at": "2026-12-20T17:34:47Z",
+      "stage": "research",
+      "status": "awaiting",
+      "msg": "10 ideas ready; robot suggests #1"
     }
   ],
   "timestamps": {
     "created": "2026-12-20T17:33:43Z",
-    "updated": "2026-12-20T17:33:43Z"
+    "updated": "2026-12-20T17:34:47Z"
   }
 }

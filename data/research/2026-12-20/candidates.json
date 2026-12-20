@@ -1,0 +1,220 @@
+{
+  "candidates": [
+    {
+      "title": "I said it plain, Voice Changer v2 made it a different voice",
+      "offer": "elevenlabs",
+      "angle": "Record a line in your own voice, hear it come back as a library voice (new default Dec 14)",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Newest release (Dec 14), instantly audible, shows acting control; guess-the-voice reach shape.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/14",
+        "https://elevenlabs.io/docs/ja/changelog/2026/12/14"
+      ],
+      "score": 7.65,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 8
+      },
+      "risks": "Use a library voice only, never a real person's. Source is the official changelog; little community chatter found (Reddit unreachable).",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "35 new languages: can AI say it in Basque or Khmer?",
+      "offer": "elevenlabs",
+      "angle": "Hear one sentence in languages you did not expect (v4 added 35 languages Dec 14)",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Fresh, surprising, playable in seconds; the language count comes from the changelog.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/14",
+        "https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/"
+      ],
+      "score": 6.95,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 5,
+        "demo_ability": 8,
+        "originality": 7
+      },
+      "risks": "State the count only from the changelog; check pronunciation is not mocking a language.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Noisy phone recording to clean audio in one click",
+      "offer": "elevenlabs",
+      "angle": "Before/after with Voice Isolator on a bad recording",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Everyone has bad audio; before/after is the strongest demo and sells to creators.",
+      "evidence": [
+        "https://elevenlabs.io/docs/product-guides/products/studio.md",
+        "https://sites.duke.edu/ddmc/2026/02/20/elevenlabs-vocal-isolation-real-world-test-review/"
+      ],
+      "score": 7.05,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Must record a real noisy sample; do not overpromise on heavy noise.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Turn your essay into an audiobook you can edit",
+      "offer": "elevenlabs",
+      "angle": "Manuscript to audio in Studio, edit text and audio",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "Real reviewer praise for manuscript-to-audiobook; students and writers.",
+      "evidence": [
+        "https://learn.g2.com/elevenlabs-ai-features",
+        "https://fast.io/resources/elevenlabs-ai-review-2026/"
+      ],
+      "score": 6.55,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 7,
+        "originality": 6
+      },
+      "risks": "Long form, show only a short excerpt; no income claims about selling audiobooks.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Is ElevenLabs worth it? Free plan vs paid, honestly",
+      "offer": "elevenlabs",
+      "angle": "Who should skip it, who should pay",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Buyer intent: viewers searching price and review. Reviewers flag pronunciation and retries, which we can say honestly.",
+      "evidence": [
+        "https://fast.io/resources/elevenlabs-ai-review-2026/",
+        "https://learn.g2.com/elevenlabs-ai-features"
+      ],
+      "score": 6.75,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 6,
+        "originality": 5
+      },
+      "risks": "Prices must come only from the live pricing page; check before scripting.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Class notes to audio for the bus",
+      "offer": "elevenlabs",
+      "angle": "Paste notes, pick a library voice, listen on the go",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Student niche, three-step tutorial, easy to show.",
+      "evidence": [
+        "https://elevenlabs.io/docs/product-guides/products/studio.md"
+      ],
+      "score": 6.65,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 8,
+        "demo_ability": 8,
+        "originality": 5
+      },
+      "risks": "Similar to a candidate from 2026-12-18; check it is not a recent job (it is not).",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Dub your own clip into another language",
+      "offer": "elevenlabs",
+      "angle": "Dubbing v2 keeps the performance of the original audio",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Dubbing v2 (May 2026) conditions on the original performance; very hearable.",
+      "evidence": [
+        "https://fast.io/resources/elevenlabs-ai-review-2026/",
+        "https://elevenlabs.io/docs/eleven-creative/products/dubbing/dubbing-studio"
+      ],
+      "score": 6.5,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 6
+      },
+      "risks": "Docs say Dubbing Studio is in maintenance mode; demo only the current dubbing flow.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Clone your own voice from 10 seconds of audio",
+      "offer": "elevenlabs",
+      "angle": "Voice clone tutorial",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Strong buyer intent.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "score": 6.95,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 8,
+        "originality": 3
+      },
+      "risks": "REJECTED: repeats job aff-0001 (same topic, last 14 days).",
+      "rejected": true,
+      "recommended": false
+    },
+    {
+      "title": "Voice Design: describe a voice, hear it",
+      "offer": "elevenlabs",
+      "angle": "Voice Design accents",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Popular demo.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "score": 6.9,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 3
+      },
+      "risks": "REJECTED: repeats job aff-0004 (Voice Design, last 14 days).",
+      "rejected": true,
+      "recommended": false
+    },
+    {
+      "title": "Make a celebrity read your homework",
+      "offer": "elevenlabs",
+      "angle": "Famous voice reads text",
+      "format": "A01",
+      "intent": "reach",
+      "why": "High reach.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "score": 5.75,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 4,
+        "demo_ability": 8,
+        "originality": 3
+      },
+      "risks": "REJECTED: needs a celebrity's voice.",
+      "rejected": true,
+      "recommended": false
+    }
+  ]
+}
