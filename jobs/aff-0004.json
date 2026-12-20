@@ -167,6 +167,12 @@
       "stage": "video",
       "status": "failed",
       "msg": "Voice failed in narrate.py scene 2 (Voice Design): the ElevenLabs API key is missing the voice_generation permission (HTTP 401). Fix: give the ELEVENLABS_API_KEY the Voice Generation permission, or change scenes 2-4 to library voices and say so, then tap Try again. No video was rendered."
+    },
+    {
+      "at": "2026-12-20T16:10:00Z",
+      "stage": "video",
+      "status": "failed",
+      "msg": "Mitch (2026-12-20): George only. Rewrite the script with George's voice alone: no 'voice' or 'design' scenes and no line that claims another voice, accent or invented voice is playing (the free ElevenLabs plan can't make them). The topic can still explain Voice Design in words and visuals."
     }
   ],
   "timestamps": {
