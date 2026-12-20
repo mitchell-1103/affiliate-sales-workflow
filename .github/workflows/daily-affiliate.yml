@@ -144,6 +144,7 @@ jobs:
           claude -p "$CLAUDE_NOTE The script for $JOB is done (scripts/$JOB.json). Use the video-maker agent (.claude/agents/video-maker.md) to make the voice-over and render output/$JOB.mp4, then stop." \
             --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tee -a /tmp/claude.log | tail -n 30
           test -s "output/$JOB.mp4" || { echo "The video maker finished without rendering a video." > /tmp/why; exit 1; }
+          python pipeline/render.py --check --job "$JOB" > /tmp/speed.txt || { tail -n 1 /tmp/speed.txt > /tmp/why; cat /tmp/speed.txt; exit 1; }
           tools/save.sh "$JOB: video" jobs assets data
       - name: Check the video
         if: startsWith(steps.cmd.outputs.out, 'Picked')

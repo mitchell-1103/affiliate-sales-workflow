@@ -35,7 +35,10 @@ def build(script: dict, audio: str | None = None) -> str:
     col = column(brand)
     scenes = script["scenes"]
     total = round(sum(float(s["seconds"]) for s in scenes), 2)
-    dsec = max(float(script.get("disclosure_seconds", disc["on_screen_min_seconds"])), disc["on_screen_min_seconds"])
+    # The badge is timed on the build clock; the finished video plays final_speed faster, so it stays long enough there.
+    k = float((brand.get("final_speed") or {}).get("factor", 1.0)) or 1.0
+    dsec = max(float(script.get("disclosure_seconds", disc["on_screen_min_seconds"])), disc["on_screen_min_seconds"]) * k
+    dsec = min(dsec, total)
     clips, anims, t = [], [], 0.0
     for i, s in enumerate(scenes):
         d = float(s["seconds"])

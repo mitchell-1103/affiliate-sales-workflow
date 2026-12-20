@@ -7,7 +7,7 @@ Then run `python pipeline/retention.py notes` (yt-retention / yt-script: where v
 Don't repeat any of those spots; log which notes you avoided in the job record (one line).
 Write scripts/<id>.json in the shape of scripts/aff-0000.json (the SAMPLE):
 - hook: the first scene, shown and spoken at 0.0 s, passes the stranger test (anyone gets it with zero context).
-- 20-45 s total, a new visual at most every 4 s, the last line loops into the first, one comment question.
+- 20-45 s total on the finished video (it plays templates/brand.json final_speed, 1.075x, faster than the voice track: Mitch's hard rule, 2026-12-20), a new visual at most every 4 s, the last line loops into the first, one comment question.
 - Useful first, sales second (master prompt flaw 3): teach or show something real; the product appears as the tool that did it.
 - description first line is exactly disclosure.json description_first_line, then the {{AFFILIATE_LINK}} line.
   Add #MadeWithAI and uses_ai_media:true when an AI voice or AI visual is shown as the product.
