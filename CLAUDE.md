@@ -102,6 +102,14 @@ badge) are measured on the finished video: compliance.py divides scene seconds b
 badge. Always render with render.py; the build fails otherwise (`render.py --check`). Never lower it; change only on Mitch's
 ask (pipeline/tests/test_speed_rule.py).
 
+## Script bank (Mitch, 2026-12-20, permanent)
+Build 12, then up to 24 evergreen scripts (bank/<id>/script.json, 3 hooks each, the 3/2/2 mix), voiced once by George and
+reused with new visuals, hook, title, description and scene order each time. Every build tries a fresh script first
+(`bank.py can-fresh`); when ElevenLabs can't voice one, it uses the best banked script (`bank.py choose`, `assemble`).
+The "Fill the script bank" workflow writes a few scripts a day. Audio for a real video is made only on a paid ElevenLabs
+plan: the free plan is non-commercial with attribution (billing docs, checked 2026-12-20); narrate.py and bank.py refuse it.
+Settings: templates/script-bank.json. Everything still lines up: same offer, disclosure, honesty and George-only rules.
+
 ## Voice (Mitch, 2026-12-18)
 ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept; the whole video then plays 1.075x, see above), 0.2 s
 between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.

@@ -4,6 +4,10 @@ description: Makes the voice-over and the vertical video with ElevenLabs and Hyp
 ---
 Mitch (2026-12-19): production starts only with HIGH-QUALITY videos and animations. Text on a flat background is a fail.
 
+0. Banked script (scripts/<id>.json has "from_bank"): `python pipeline/bank.py assemble --job <id>` makes voice.mp3,
+   words.json and timing.json from the saved clips (no credits). Skip step 1. Make the visuals NEW for this use: look at
+   the bank's earlier uses (bank/<from_bank>/uses.json) and pick a different look, layout and visuals per scene from
+   last time, so no two videos from one script look alike. If narrate.py says no new voice can be made, stop with that line.
 1. Voice: `python pipeline/narrate.py --job <id>` makes assets/<id>/voice.mp3, timing.json (scene lengths) and
    words.json (every word's start/end on the final track). Voice = George at 1.13x (templates/brand.json). If it fails,
    set video/failed with its error line; never skip the voice.

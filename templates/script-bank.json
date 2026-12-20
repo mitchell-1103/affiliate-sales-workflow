@@ -1,0 +1,12 @@
+{
+  "_note": "Mitch, 2026-12-20: build a bank of 12, then up to 24, evergreen scripts voiced by George, and keep making videos from them, with new visuals, hooks, titles and order each time, whenever a fresh script can't be voiced. Every production run tries a fresh script first and falls back to the bank. pipeline/bank.py runs it; bank/<id>/ holds each script, its audio clips (one per line, plus one per hook) and where it was used.",
+  "target": 24,
+  "first_goal": 12,
+  "scripts_per_fill_run": 4,
+  "hooks_per_script": 3,
+  "min_days_between_uses": 10,
+  "credit_reserve": 1500,
+  "commercial_plans_only": true,
+  "_commercial_why": "ElevenLabs billing docs (checked 2026-12-20, https://elevenlabs.io/docs/overview/administration/billing): 'If you are on the free plan, you can use the content non-commercially with attribution.' Paid plans get commercial rights. Affiliate videos are commercial, so audio for the bank or a real video is only made on a paid plan (Starter: 30k credits a month, commercial license, https://elevenlabs.io/pricing). The private sample preview is not published and may use the free plan.",
+  "mix": {"reach": 3, "consideration": 2, "buyer": 2}
+}

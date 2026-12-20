@@ -146,7 +146,7 @@ button.b:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.7)}
 </style></head>
 <body>
 <main>
- <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="samplechip" hidden>Sample video</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span id="ytchip"></span> <span class="chip" id="snap">loading…</span></div></div>
+ <div class="top"><h1>Affiliate sales workflow</h1><div><button class="chip" id="exb" hidden>Show an example run</button> <button class="chip" id="samplechip" hidden>Sample video</button> <button class="chip" id="keychip" hidden>Buttons: off</button> <span id="ytchip"></span> <span class="chip" id="bankchip" hidden title="Ready-made scripts the robots fall back on when a new voice can't be made"></span> <span class="chip" id="snap">loading…</span></div></div>
  <div class="niche" id="niche"></div>
  <div class="ex">This is an <b>example</b> of a run in progress, with made-up numbers, so you can see what each step looks like. <button class="chip" id="exb2">Back to the real status</button></div>
  <div id="next" class="next"><div class="t">Loading…</div></div>
@@ -297,7 +297,9 @@ function renderJobs(){
  const name=i=>((S.flow||[])[i]||{}).name||"";
  $("#jobs").innerHTML=`<tr><th>Idea</th><th>Step</th><th>Updated</th></tr>`+J.map(j=>`<tr><td>${j.url?`<a href="${href(j.url)}" target="_blank" rel="noopener">${esc(j.topic)}</a>`:esc(j.topic||"not picked yet")}</td><td>${j.status==="failed"?ICON.warn+" ":""}${esc(j.step)}. ${esc(name(j.step))}${j.status==="rejected"?" (rejected)":""}</td><td>${ago(j.timestamps&&j.timestamps.updated)}</td></tr>`).join("");
 }
-function render(){document.body.classList.toggle("busy",!!(S&&S.busy)||!!say.busy);if(!render.user)SEL=(S.next||{}).step??0;$("#snap").textContent=LIVE.err&&tok()?LIVE.err+" · showing the status from "+ago(S.generated)+". It retries by itself.":S.live&&S.live.at?"live · checked "+ago(S.live.at):"updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
+function bankChip(){const c=document.getElementById("bankchip"),b=S&&S.bank;if(!c)return;c.hidden=!b;if(!b)return;
+ c.textContent=`Script bank: ${b.scripts}/${b.target} written · ${b.voiced} voiced`+(b.uses?` · used ${b.uses}×`:"")}
+function render(){bankChip();document.body.classList.toggle("busy",!!(S&&S.busy)||!!say.busy);if(!render.user)SEL=(S.next||{}).step??0;$("#snap").textContent=LIVE.err&&tok()?LIVE.err+" · showing the status from "+ago(S.generated)+". It retries by itself.":S.live&&S.live.at?"live · checked "+ago(S.live.at):"updated "+ago(S.generated);renderNext();renderFlow();renderChecks();renderMoney();renderIdeas();renderJobs()}
 function show(ex){render.user=false;S=ex?window.__EXAMPLE__:(typeof applyLive==="function"?applyLive(REAL):REAL);document.body.classList.toggle("example",!!ex);$("#exb").hidden=!window.__EXAMPLE__||!!ex;render();scrollTo(0,0)}
 async function load(){
  if(window.__STATUS__){REAL=window.__STATUS__;return show(false)}

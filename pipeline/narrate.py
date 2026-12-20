@@ -164,6 +164,17 @@ def main(argv=None) -> int:
     voice, models, pause = v.get("voice_id", "JBFqnCBsd6RMkjVDRZzb"), v.get("models", ["eleven_v4", "eleven_multilingual_v2"]), v.get("pause_s", 0.2)
     speed = float(v.get("speed", 1.0))
     script = json.loads((ROOT / "scripts" / f"{a.job}.json").read_text())
+    if script.get("from_bank"):
+        print(f"{a.job} uses banked script {script['from_bank']}: run python pipeline/bank.py assemble --job {a.job} (no credits)")
+        return 3
+    # ElevenLabs' free plan is non-commercial only (billing docs, checked 2026-12-20): a real affiliate video needs a paid
+    # plan. The private sample preview (never posted) may use the free plan.
+    if not (script.get("sample") or script.get("_sample")):
+        from pipeline import bank
+        why = bank.gate(key, bank.cost(script))
+        if why:
+            print(f"No new voice made: {why}. Use the script bank instead: python pipeline/bank.py choose --job {a.job}")
+            return 4
     out = ROOT / "assets" / a.job
     out.mkdir(parents=True, exist_ok=True)
     clips, timing, all_words, demo, narrator_model = [], [], [], [], ""

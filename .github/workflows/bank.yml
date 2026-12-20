@@ -1,0 +1,45 @@
+# Fills the script bank (Mitch, 2026-12-20): a few evergreen scripts a day, written by the script-writer in bank mode,
+# until templates/script-bank.json target. Audio is made only when ElevenLabs is on a paid plan with credits to spare
+# (pipeline/bank.py voice checks it); otherwise the scripts wait, written and checked, for the day it is.
+name: Fill the script bank
+on:
+  schedule: [{ cron: "30 11 * * *" }]   # 6:30 AM Toronto, before the 8 AM ideas
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: affiliate-bank, cancel-in-progress: false }
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.AFFILIATE_CLAUDE_CODE_OAUTH_TOKEN }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ANTHROPIC_MODEL: claude-sonnet-5-5
+      TOOLS: "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+      NOTE: "Unattended GitHub Actions run; nobody can answer. Follow CLAUDE.md. Run everything in the foreground. Never set approved or rejected, never publish, never print secrets."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Get the tools ready
+        run: tools/robot-ready.sh
+      - name: Write bank scripts
+        run: |
+          set -o pipefail
+          N=$(python -c "import sys,json;sys.path.insert(0,'.');from pipeline import bank;c=bank.cfg();print(max(0,min(c['scripts_per_fill_run'],c['target']-len(bank.items()))))")
+          echo "scripts to write: $N"
+          if [ "$N" -gt 0 ]; then
+            claude -p "$NOTE Use the script-writer agent (.claude/agents/script-writer.md), bank mode part 1, to write $N new bank scripts as bank/bank-NNN/script.json (next free numbers). Then run python pipeline/bank.py check and fix every error it prints. Then stop." \
+              --model "$ANTHROPIC_MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" | tail -n 30
+          fi
+          python pipeline/bank.py check
+      - name: Voice bank scripts
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          python pipeline/bank.py voice
+      - name: Save
+        if: always()
+        run: tools/save.sh "script bank" bank

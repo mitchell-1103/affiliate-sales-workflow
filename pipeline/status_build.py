@@ -168,6 +168,17 @@ def mark_used(cands: dict | None, jobs: list[dict]) -> dict | None:
     return cands
 
 
+def bank_part(root: Path) -> dict | None:
+    """Script bank counts for the dashboard chip (no ElevenLabs call: the status build has no key)."""
+    try:
+        from pipeline import bank
+        its, c = bank.items(root), bank.cfg(root)
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
+    return {"scripts": len(its), "voiced": sum(i["voiced"] for i in its), "target": c["target"],
+            "uses": sum(len(i["uses"]) for i in its)}
+
+
 def next_action(chk: list[dict], job: dict | None, cands: dict | None) -> dict:
     bad = [c for c in chk if c["state"] == "fail"]
     if bad:
@@ -274,6 +285,7 @@ def build(root: Path = ROOT) -> dict:
                  {"step": step_of(j)[0], "url": j.get("outputs", {}).get("youtube_url")} for j in jobs[:20]],
         "candidates": cands,
         "youtube_limit": youtube_limit_part(root, jobs),
+        "bank": bank_part(root),
         "metrics": metrics,
         "program": {"chosen": program.get("chosen"), "runners_up": program.get("runners_up"), "checked_on": program.get("checked_on"),
                     "niche": program.get("niche"), "offers": program.get("offers")},

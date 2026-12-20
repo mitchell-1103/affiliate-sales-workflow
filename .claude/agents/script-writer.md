@@ -35,3 +35,18 @@ use library voices via the API", HTTP 402) and Voice Design needs the voice_gene
 write George-only scripts: no "voice" or "design" scenes, and no claim that another voice plays.
 Pace: keep each scene's `say` to about 9 words, so no visual stays over 4 s at George's speed.
 On a retry, read the last log line in jobs/<id>.json first: it is the reviewer's reason the last try failed. Fix it.
+
+Bank mode (Mitch, 2026-12-20; CLAUDE.md "Script bank"). Two jobs:
+1. Filling the bank (the "Fill the script bank" workflow): write bank/<id>/script.json for evergreen ideas (true for months:
+   how-tos, comparisons, "I tested", use cases; never news, dates or prices that change). Same rules as a normal script,
+   plus: "intent" (reach, consideration or buyer: fill what `python pipeline/bank.py status` by_intent lacks against the
+   3/2/2 mix), "format" (templates/formats.json), and "hooks": 3 openings, each {"style", "say", "text"}, different
+   styles from templates/hooks.json (at least one "tested" when it is true), each one works with the same next line and
+   with the last line looping back to it. "scenes" start AFTER the hook. Mark middle scenes that make sense in any order
+   "movable": true. George only: no "voice" or "design" scenes. Never write the same idea twice: read every
+   bank/*/script.json title first.
+2. Using a banked script for a video (scripts/<id>.json has "from_bank"): the audio is already made, so never change any
+   scene's "say" or "clip", and never add or remove scenes. Write fresh packaging for this use: title, description,
+   hashtags, and each scene's on-screen "text"/"sub" (they may differ from the spoken words, but must keep the same
+   promise). Check the bank's earlier uses (bank/<from_bank>/uses.json, their scripts/<job>.json) and do not repeat a title.
+   Run compliance.py and yt_checks.py as usual.
