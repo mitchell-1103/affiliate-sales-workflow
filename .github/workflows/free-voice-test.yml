@@ -1,0 +1,49 @@
+# One-off (Mitch, 2026-12-20): can a free, commercially usable voice replace ElevenLabs George? Each job speaks the
+# sample script with one open-source voice on GitHub's free CPU runner. Runs only on pushes to this Claude branch.
+# Output is encrypted for the Claude session (this repo is public), which mixes it onto the sample video's picture.
+# Changes no default voice and nothing in the real pipeline.
+name: Free voice test
+on:
+  push:
+    branches: [claude/project-thread-yr7bgp]
+    paths: [tools/free-voice-test/run.txt]
+permissions: { contents: write }
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [kokoro-michael, kokoro-george, chatterbox-turbo, qwen3-ryan, qwen3-aiden, pocket-alba]
+    env: { TQDM_DISABLE: "1", HF_HUB_DISABLE_PROGRESS_BARS: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Speak with ${{ matrix.engine }}
+        run: |
+          mkdir -p out; exec > >(tee -a out/${{ matrix.engine }}-log.txt) 2>&1
+          set -eo pipefail
+          sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          case "${{ matrix.engine }}" in
+            kokoro-*) pip install -q "kokoro>=0.9" soundfile ;;
+            chatterbox*) pip install -q chatterbox-tts soundfile ;;
+            qwen3-*) pip install -q qwen-tts soundfile ;;
+            pocket-*) pip install -q pocket-tts soundfile ;;
+          esac
+          pip install -q faster-whisper
+          pip freeze | grep -iE "^(kokoro|chatterbox|qwen|pocket|torch)" || true
+          python tools/free-voice-test/speak.py ${{ matrix.engine }} out
+      - name: Encrypt for the Claude session and save
+        if: always()
+        run: |
+          O=free-voice-out/$GITHUB_SHA/${{ matrix.engine }}; mkdir -p out $O
+          tar czf /tmp/o.tgz -C out .
+          K=$(openssl rand -hex 32)
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$K" -in /tmp/o.tgz -out $O/out.tgz.enc
+          printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey tools/free-voice-test/claude-session-pub.pem -out $O/key.bin
+          git config user.name "github-actions[bot]"; git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add free-voice-out; git commit -qm "Free voice test output: ${{ matrix.engine }} (encrypted) [skip ci]"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*7)); done
