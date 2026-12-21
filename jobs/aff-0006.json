@@ -3,7 +3,7 @@
   "topic": "",
   "program": "elevenlabs",
   "stage": "research",
-  "status": "running",
+  "status": "failed",
   "inputs": {},
   "outputs": {},
   "checks": {},
@@ -13,10 +13,16 @@
       "stage": "research",
       "status": "running",
       "msg": "finding ideas"
+    },
+    {
+      "at": "2026-12-21T21:21:56Z",
+      "stage": "research",
+      "status": "failed",
+      "msg": "The robot used up its Claude weekly limit (it resets Dec 25, 2pm (UTC)). Nothing is broken: tap Try again after that time. Run: https://github.com/mitchell-1103/affiliate-sales-workflow/actions/runs/50902016862"
     }
   ],
   "timestamps": {
     "created": "2026-12-21T21:21:53Z",
-    "updated": "2026-12-21T21:21:53Z"
+    "updated": "2026-12-21T21:21:56Z"
   }
 }
