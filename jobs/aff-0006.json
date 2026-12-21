@@ -1,0 +1,22 @@
+{
+  "id": "aff-0006",
+  "topic": "",
+  "program": "elevenlabs",
+  "stage": "research",
+  "status": "running",
+  "inputs": {},
+  "outputs": {},
+  "checks": {},
+  "logs": [
+    {
+      "at": "2026-12-21T21:21:53Z",
+      "stage": "research",
+      "status": "running",
+      "msg": "finding ideas"
+    }
+  ],
+  "timestamps": {
+    "created": "2026-12-21T21:21:53Z",
+    "updated": "2026-12-21T21:21:53Z"
+  }
+}
