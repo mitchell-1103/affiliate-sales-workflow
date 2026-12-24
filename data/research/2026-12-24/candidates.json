@@ -1,0 +1,223 @@
+{
+  "candidates": [
+    {
+      "title": "Sing it in another language: AI song translation, same melody",
+      "offer": "elevenlabs",
+      "angle": "Take a short original (own-lyrics) line and hear it re-sung in a new language; December 21 changelog feature.",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Newest feature in the changelog, instantly audible in 3 s, strong reach.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/21"
+      ],
+      "score": 7.65,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 8
+      },
+      "risks": "Feature details on the changelog page were ambiguous (page titled Eleven Lipsync); verify the feature and plan availability before scripting. Use only original lyrics, no real singer's voice.",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "Same sentence, robot voice vs ElevenLabs v4",
+      "offer": "elevenlabs",
+      "angle": "Flat TTS clip vs Eleven v4 with one expression tag changed.",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Before/after is the most demonstrable format; v4 expression control is a talking point.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28",
+        "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026"
+      ],
+      "score": 6.75,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Needs a fair comparison; name the one setting that changed. No claims about other brands beyond what is heard.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Is ElevenLabs worth it? Free plan vs paid, honestly",
+      "offer": "elevenlabs",
+      "angle": "What 10k free credits get you, why free is non-commercial, when paid makes sense, who should skip it.",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Users complain credits drain faster than expected and free is non-commercial; honesty angle converts.",
+      "evidence": [
+        "https://elevenlabs.io/docs/product-guides/administration/billing",
+        "https://neuraplus-ai.github.io/blog/elevenlabs-free-plan-limits.html",
+        "https://redlib.ssps.io/r/ElevenLabs/hot"
+      ],
+      "score": 7.0,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 7,
+        "originality": 5
+      },
+      "risks": "Quote only figures in the billing docs and program.json; repeats a 2026-12-20 candidate (not a job).",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Why your free credits vanish and 3 ways to stop wasting them",
+      "offer": "elevenlabs",
+      "angle": "Use free regenerations, shorter test lines, check the credit cost before you hit generate.",
+      "format": "A04",
+      "intent": "buyer",
+      "why": "Reddit and review complaints about credits draining; practical, buyer-minded.",
+      "evidence": [
+        "https://redlib.ssps.io/r/ElevenLabs/hot",
+        "https://www.trustpilot.com/review/elevenlabs.io?page=9",
+        "https://neuraplus-ai.github.io/blog/elevenlabs-free-plan-limits.html"
+      ],
+      "score": 7.3,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 8,
+        "demo_ability": 7,
+        "originality": 7
+      },
+      "risks": "Verify the free-regeneration rule against the billing docs before stating it; Reddit pages are mirrors and undated.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Hear a Voice Changer v2 swap: I said it plain, it came out different",
+      "offer": "elevenlabs",
+      "angle": "Record a plain line, change it into a library voice with Voice Changer v2.",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Launched 2026-12-14, fresh and audible; was the prior recommended idea.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/14"
+      ],
+      "score": 6.75,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 5,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Library voices only, never a real person; check which voices are premade.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Dub your own clip into Spanish and French in minutes",
+      "offer": "elevenlabs",
+      "angle": "Short own-voice clip dubbed into two languages.",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Dubbing has steady demand; shows value for creators.",
+      "evidence": [
+        "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026",
+        "https://elevenlabs.io/docs/changelog/2026/12/7"
+      ],
+      "score": 6.35,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 5
+      },
+      "risks": "Languages count must come from source; no real person's voice, use George or own clip.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Class notes to audio for the bus",
+      "offer": "elevenlabs",
+      "angle": "Paste study notes, get a listenable audio in three steps.",
+      "format": "A03",
+      "intent": "consideration",
+      "why": "Student use case with a clean 30 s tutorial.",
+      "evidence": [
+        "https://elevenlabs.io/docs/product-guides/administration/billing"
+      ],
+      "score": 6.5,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 7,
+        "demo_ability": 8,
+        "originality": 6
+      },
+      "risks": "Evidence is thin for current trend; score down for trend.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Fix a noisy phone recording in one click",
+      "offer": "elevenlabs",
+      "angle": "Noisy clip vs cleaned clip with the voice isolator.",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Clear before/after; creators and podcasters.",
+      "evidence": [
+        "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026"
+      ],
+      "score": 6.3,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Confirm feature name and plan from docs before scripting.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Clone your own voice from 10 seconds of audio",
+      "offer": "elevenlabs",
+      "angle": "Voice cloning tutorial.",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Strong buyer intent.",
+      "evidence": [
+        "https://elevenlabs.io/docs/product-guides/administration/billing"
+      ],
+      "score": 6.65,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 8,
+        "demo_ability": 8,
+        "originality": 3
+      },
+      "risks": "Repeats aff-0001 (2026-12-18, within 14 days).",
+      "rejected": true,
+      "recommended": false,
+      "reject_reason": "repeats a topic from the last 14 days of jobs (aff-0001)"
+    },
+    {
+      "title": "Type a description, hear a voice: Voice Design accents",
+      "offer": "elevenlabs",
+      "angle": "Voice Design demo.",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Fun, audible.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.0,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 5,
+        "demo_ability": 9,
+        "originality": 3
+      },
+      "risks": "Repeats aff-0004 (2026-12-19, within 14 days).",
+      "rejected": true,
+      "recommended": false,
+      "reject_reason": "repeats a topic from the last 14 days of jobs (aff-0004)"
+    }
+  ],
+  "_note": "Reddit blocked (403), YouTube/TikTok/X unavailable in this run; last30days reached HN, GitHub, jobs only. Social evidence via WebSearch mirrors. No videos.tsv outliers (no YouTube view counts)."
+}
