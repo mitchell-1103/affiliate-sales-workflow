@@ -1,0 +1,88 @@
+{
+  "job": "bank-008",
+  "intent": "buyer",
+  "format": "A06",
+  "title": "Three questions before you subscribe",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Don't subscribe to an AI voice tool before these questions.",
+      "text": "Ask these before paying"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you answer three questions about your voice plan?",
+      "text": "Three questions first"
+    },
+    {
+      "style": "result_first",
+      "say": "Three questions tell you if a paid plan is worth it.",
+      "text": "Is paid worth it?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Q1: will I post for money?",
+      "sub": "commercial use",
+      "say": "One, will you post videos for money? Check the license.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Q2: how many scripts?",
+      "sub": "count your scripts",
+      "say": "Two, how many scripts will you voice each month?",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Q3: did I try free first?",
+      "sub": "test before you pay",
+      "say": "Three, did you try the free plan first?",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Read the current terms",
+      "sub": "plans change",
+      "say": "Always read the current plan details on the pricing page.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Start free first",
+      "sub": "link in description",
+      "say": "Start on the free plan and upgrade only if you need to.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Which one decides it?",
+      "say": "Which question matters most to you? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Three questions",
+      "say": "Those three questions decide it.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nQuestions to ask before paying for an AI voice plan.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#elevenlabs",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    },
+    {
+      "claim": "Free plan content is non-commercial with attribution; paid plans have commercial rights",
+      "source": "https://elevenlabs.io/docs/overview/administration/billing"
+    }
+  ]
+}

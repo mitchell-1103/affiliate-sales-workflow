@@ -1,0 +1,88 @@
+{
+  "job": "bank-007",
+  "intent": "consideration",
+  "format": "A02",
+  "title": "AI voice or your own voice?",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Don't pick an AI voice until you ask this.",
+      "text": "Ask this before AI voice"
+    },
+    {
+      "style": "guess",
+      "say": "Should you use an AI voice or record yourself?",
+      "text": "AI voice or your own?"
+    },
+    {
+      "style": "result_first",
+      "say": "Here's when an AI voice beats recording yourself.",
+      "text": "When AI voice wins"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Your own voice wins when",
+      "sub": "people want you",
+      "say": "Use your own voice when viewers come for you.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "AI voice wins when",
+      "sub": "you want speed",
+      "say": "Use an AI voice when you want a fast, clean take.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "AI voice helps if",
+      "sub": "no mic, noisy room",
+      "say": "It helps when you have no mic or a noisy room.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Or mix both",
+      "sub": "your voice, AI for the rest",
+      "say": "Or use both, your voice for the main parts.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Start free first",
+      "sub": "link in description",
+      "say": "Test an AI voice with ElevenLabs, there's a free plan to try.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Which camp are you?",
+      "say": "Which are you, own voice or AI? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Own voice or AI?",
+      "say": "So, AI voice or your own?",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nChoosing between an AI voice and your own voice for videos.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#aivoice",
+    "#contentcreator",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs turns typed text into speech",
+      "source": "https://elevenlabs.io/text-to-speech"
+    },
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

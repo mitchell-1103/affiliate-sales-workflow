@@ -1,0 +1,88 @@
+{
+  "job": "bank-006",
+  "intent": "reach",
+  "format": "A01",
+  "title": "Why captions matter more than voice",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Most people watch your video on mute.",
+      "text": "Most people watch on mute"
+    },
+    {
+      "style": "result_first",
+      "say": "Add captions and more viewers can follow along.",
+      "text": "Add captions, keep viewers"
+    },
+    {
+      "style": "challenge",
+      "say": "Can your video work with the sound off?",
+      "text": "Does it work on mute?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Tip 1: caption every line",
+      "sub": "words match the voice",
+      "say": "First, add captions to every spoken line.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Tip 2: big, high contrast",
+      "sub": "readable on a phone",
+      "say": "Make them big, with strong contrast.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Tip 3: keep lines short",
+      "sub": "two lines at most",
+      "say": "Keep each caption short, two lines at most.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Tip 4: still use a voice",
+      "sub": "sound keeps people",
+      "say": "Then add a clear voice for the people who do have sound.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Start free first",
+      "sub": "link in description",
+      "say": "Make the voice with a text to speech tool like ElevenLabs. There's a free plan to try.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Sound on or off?",
+      "say": "Do you watch with sound on or off? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Captions first",
+      "say": "So caption first, then add the voice.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nShort video tips: captions plus a clear voice-over.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#shorts",
+    "#videotips",
+    "#captions"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs turns typed text into speech",
+      "source": "https://elevenlabs.io/text-to-speech"
+    },
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

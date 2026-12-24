@@ -1,0 +1,88 @@
+{
+  "job": "bank-005",
+  "intent": "reach",
+  "format": "A01",
+  "title": "Proofread your essay by ear",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Stop proofreading your essay with your eyes only.",
+      "text": "Proofread with your ears"
+    },
+    {
+      "style": "result_first",
+      "say": "Hear your essay read back and catch mistakes fast.",
+      "text": "Hear your mistakes"
+    },
+    {
+      "style": "guess",
+      "say": "Can you spot the typo when you only listen?",
+      "text": "Spot the typo by ear"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Step 1: paste your essay",
+      "sub": "a section at a time",
+      "say": "First, paste one section of your essay into a text to speech tool.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Step 2: close your eyes",
+      "sub": "just listen",
+      "say": "Then listen without reading along.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Wherever it sounds off",
+      "sub": "that's a fix",
+      "say": "Anywhere you stumble, mark it. Your reader would stumble too.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Fix, then listen again",
+      "sub": "repeat",
+      "say": "Fix those spots, then play it once more.",
+      "seconds": 3.5,
+      "movable": true
+    },
+    {
+      "text": "Start free first",
+      "sub": "link in description",
+      "say": "Try it with a text to speech tool like ElevenLabs. There's a free plan to test it.",
+      "seconds": 3.5
+    },
+    {
+      "text": "Which class gets this first?",
+      "say": "Which essay would you try this on? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Proofread by ear",
+      "say": "That's how you proofread by ear.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nCatch awkward sentences by listening to your own writing read back.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#studytips",
+    "#texttospeech",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs turns typed text into speech",
+      "source": "https://elevenlabs.io/text-to-speech"
+    },
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}
