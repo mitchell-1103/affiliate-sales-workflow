@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-25",
+  "candidates": [
+    {
+      "title": "Is ElevenLabs worth it? Free plan vs paid, honestly",
+      "offer": "elevenlabs",
+      "angle": "Honest verdict: what free gives, when paid makes sense, who should skip it",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Billing docs and 2026 pricing roundups agree the free plan has no commercial license, the number-one question before paying. Quote only figures re-checked on the live pricing page.",
+      "evidence": [
+        "https://elevenlabs.io/docs/overview/administration/billing",
+        "https://dupple.com/learn/is-elevenlabs-free"
+      ],
+      "score": 7.7,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 9,
+        "demo_ability": 8,
+        "originality": 6
+      },
+      "risks": "Pricing sources disagree on some tiers; use only the official pricing page. Same format as 2026-12-24 candidate, not picked.",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "Voice Changer v2: say it flat, hear it acted",
+      "offer": "elevenlabs",
+      "angle": "Voice Changer v2 shipped 2026-12-14 (changelog); a fresh feature with a before/after you can hear in 3 s, using George / library voices only.",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Voice Changer v2 shipped 2026-12-14 (changelog); a fresh feature with a before/after you can hear in 3 s, using George / library voices only.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/14"
+      ],
+      "score": 7.2,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 5,
+        "demo_ability": 9,
+        "originality": 7
+      },
+      "risks": "Check the changelog for exact v2 details before any claim; no real-person voices.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Same sentence, robot voice vs Eleven v4",
+      "offer": "elevenlabs",
+      "angle": "Eleven v4 (90 languages, more expression control, TechCrunch 2026-09-28) gives a clear A/B against flat TTS.",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Eleven v4 (90 languages, more expression control, TechCrunch 2026-09-28) gives a clear A/B against flat TTS.",
+      "evidence": [
+        "https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/",
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.6,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Model launched 3 months ago, so less fresh.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Re-sing a song in another language (translated lyrics)",
+      "offer": "elevenlabs",
+      "angle": "Own original line sung in two languages",
+      "format": "A05",
+      "intent": "reach",
+      "why": "The 2026-12-21 changelog lists a music feature that re-sings translated lyrics: new, visual, shareable.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/21"
+      ],
+      "score": 6.8,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 4,
+        "demo_ability": 8,
+        "originality": 8
+      },
+      "risks": "Snippet only; read the full changelog first. Music rights: use only our own original lyrics, never a real artist's song or voice. Close to a recent candidate.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Why your free credits vanish and 3 ways to stop wasting them",
+      "offer": "elevenlabs",
+      "angle": "Every product draws from one credit pool (10,000 free a month per 2026 pricing coverage), so credit questions are common.",
+      "format": "A04",
+      "intent": "buyer",
+      "why": "Every product draws from one credit pool (10,000 free a month per 2026 pricing coverage), so credit questions are common.",
+      "evidence": [
+        "https://elevenlabs.io/docs/overview/administration/billing",
+        "https://dailyaifixs.com/blog/elevenlabs-pricing-2026-is-the-free-plan-enough"
+      ],
+      "score": 6.55,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 8,
+        "demo_ability": 7,
+        "originality": 6
+      },
+      "risks": "Free plan is non-commercial: the demo must not be posted using free-plan audio (narrate.py refuses it).",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Dub your own clip into Spanish and French",
+      "offer": "elevenlabs",
+      "angle": "Dubbing is a core use case and our hook can play the original and the dub back to back.",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Dubbing is a core use case and our hook can play the original and the dub back to back.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/21"
+      ],
+      "score": 6.35,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 5
+      },
+      "risks": "Needs a paid plan to use commercially; keep the language count sourced.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Class notes to audio for the bus",
+      "offer": "elevenlabs",
+      "angle": "Student angle: turn notes into audio to listen to; fits the niche in templates/program.json.",
+      "format": "A03",
+      "intent": "consideration",
+      "why": "Student angle: turn notes into audio to listen to; fits the niche in templates/program.json.",
+      "evidence": [
+        "https://aiweekly.co/learning-ai/generative-ai/how-to-use-elevenlabs"
+      ],
+      "score": 6.2,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 6
+      },
+      "risks": "Generic evidence; no trend proof.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Fix a noisy phone recording in one click",
+      "offer": "elevenlabs",
+      "angle": "Before/after audio cleanup is instantly audible and a creator pain point.",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Before/after audio cleanup is instantly audible and a creator pain point.",
+      "evidence": [
+        "https://aiweekly.co/learning-ai/generative-ai/how-to-use-elevenlabs"
+      ],
+      "score": 6.3,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Confirm the current tool name and features before scripting.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "5 voice jobs for a faceless channel",
+      "offer": "elevenlabs",
+      "angle": "One tool, five jobs: narration, dubbing, sound effects, audiobook, podcast fix; faceless channels is a named niche in program.json.",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "One tool, five jobs: narration, dubbing, sound effects, audiobook, podcast fix; faceless channels is a named niche in program.json.",
+      "evidence": [
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 5.95,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 7,
+        "demo_ability": 7,
+        "originality": 4
+      },
+      "risks": "Evergreen, low trend.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Clone your own voice from 10 seconds of audio",
+      "offer": "elevenlabs",
+      "angle": "Buyer tutorial, but cloning was rejected in aff-0001 and the free plan has no cloning.",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Buyer tutorial, but cloning was rejected in aff-0001 and the free plan has no cloning.",
+      "evidence": [
+        "https://dupple.com/learn/is-elevenlabs-free"
+      ],
+      "score": 6.35,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 8,
+        "demo_ability": 8,
+        "originality": 3
+      },
+      "risks": "Repeats a rejected job's topic; also needs Mitch's own voice and paid plan.",
+      "rejected": true,
+      "recommended": false
+    }
+  ]
+}

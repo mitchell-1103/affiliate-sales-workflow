@@ -3,9 +3,11 @@
   "topic": "",
   "program": "elevenlabs",
   "stage": "research",
-  "status": "running",
+  "status": "awaiting",
   "inputs": {},
-  "outputs": {},
+  "outputs": {
+    "candidates": "data/research/2026-12-25/candidates.json"
+  },
   "checks": {},
   "logs": [
     {
@@ -13,10 +15,16 @@
       "stage": "research",
       "status": "running",
       "msg": "finding ideas"
+    },
+    {
+      "at": "2026-12-25T19:08:06Z",
+      "stage": "research",
+      "status": "awaiting",
+      "msg": "10 candidates ready; recommended: Is ElevenLabs worth it? Free plan vs paid"
     }
   ],
   "timestamps": {
     "created": "2026-12-25T19:07:11Z",
-    "updated": "2026-12-25T19:07:11Z"
+    "updated": "2026-12-25T19:08:06Z"
   }
 }
