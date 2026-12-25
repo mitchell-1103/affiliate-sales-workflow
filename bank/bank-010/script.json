@@ -1,0 +1,77 @@
+{
+  "job": "bank-010",
+  "intent": "consideration",
+  "format": "A04",
+  "title": "Three small channels a narrator helps",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "One narrator can carry a whole small channel.",
+      "text": "One voice, whole channel"
+    },
+    {
+      "style": "mistake",
+      "say": "Stop skipping videos because you hate your mic.",
+      "text": "Hate your mic?"
+    },
+    {
+      "style": "guess",
+      "say": "Which of these channels needs no face at all?",
+      "text": "No face needed"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Study tips channel",
+      "say": "A study channel can explain notes over simple slides.",
+      "seconds": 3.5,
+      "sub": "explain on screen",
+      "movable": true
+    },
+    {
+      "text": "Hobby how-to channel",
+      "say": "A hobby channel can narrate steps over screen captures.",
+      "seconds": 3.5,
+      "sub": "steps and text",
+      "movable": true
+    },
+    {
+      "text": "Story time channel",
+      "say": "A story channel can read a script over still images.",
+      "seconds": 3.5,
+      "sub": "words and images",
+      "movable": true
+    },
+    {
+      "text": "Try it on one video",
+      "say": "Try the voice on one video before you plan a series.",
+      "seconds": 3.5,
+      "sub": "start free"
+    },
+    {
+      "text": "Which would you start?",
+      "say": "Which channel would you start? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "One narrator",
+      "say": "One narrator, a whole channel.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nThree kinds of small channels where an AI narrator can help.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#faceless",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "job": "bank-012",
+  "intent": "reach",
+  "format": "A03",
+  "title": "Check your script in three steps",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "Three steps catch most script mistakes.",
+      "text": "Three checks"
+    },
+    {
+      "style": "mistake",
+      "say": "Never voice a script you haven't checked.",
+      "text": "Check it first"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you fix this script in thirty seconds?",
+      "text": "30-second fix"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Step 1: read it aloud",
+      "say": "One, read the whole script out loud once.",
+      "seconds": 3.5,
+      "sub": "catch stumbles",
+      "movable": true
+    },
+    {
+      "text": "Step 2: cut filler",
+      "say": "Two, cut every word that adds nothing.",
+      "seconds": 3.5,
+      "sub": "every word earns its place",
+      "movable": true
+    },
+    {
+      "text": "Step 3: check the hook",
+      "say": "Three, make sure the first line makes sense alone.",
+      "seconds": 3.5,
+      "sub": "first line first",
+      "movable": true
+    },
+    {
+      "text": "Now voice it",
+      "say": "Now you can safely hand it to an AI voice.",
+      "seconds": 3.5,
+      "sub": "link in description"
+    },
+    {
+      "text": "What did you cut?",
+      "say": "What did you cut first? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Three checks",
+      "say": "Three checks, and your script is ready.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nA quick three step check before you voice any script.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#scriptwriting",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

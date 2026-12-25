@@ -1,0 +1,77 @@
+{
+  "job": "bank-009",
+  "intent": "consideration",
+  "format": "A02",
+  "title": "Write for the ear, not the eye",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Your script reads well but sounds stiff.",
+      "text": "Written for the ear"
+    },
+    {
+      "style": "result_first",
+      "say": "One edit makes any script sound more human.",
+      "text": "One edit, more human"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you spot the sentence a voice will trip on?",
+      "text": "Spot the trip"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Short sentences win",
+      "say": "Break long sentences in two. Voices breathe at full stops.",
+      "seconds": 3.5,
+      "sub": "one idea each",
+      "movable": true
+    },
+    {
+      "text": "Say it out loud",
+      "say": "Read it aloud first. Where you stumble, the voice will too.",
+      "seconds": 3.5,
+      "sub": "read it first",
+      "movable": true
+    },
+    {
+      "text": "Use plain words",
+      "say": "Swap formal words for the ones you would actually say.",
+      "seconds": 3.5,
+      "sub": "no jargon",
+      "movable": true
+    },
+    {
+      "text": "Then add the voice",
+      "say": "Then let an AI voice read it, and listen again.",
+      "seconds": 3.5,
+      "sub": "link in description"
+    },
+    {
+      "text": "Which line tripped you?",
+      "say": "Which line tripped you up? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Write for the ear",
+      "say": "Write for the ear, and it sounds human.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nEditing tips for scripts that an AI voice reads aloud.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#scriptwriting",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

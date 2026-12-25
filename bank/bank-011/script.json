@@ -1,0 +1,81 @@
+{
+  "job": "bank-011",
+  "intent": "buyer",
+  "format": "A06",
+  "title": "Who should skip an AI voice tool",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Don't pay for an AI voice if this is you.",
+      "text": "Skip it if..."
+    },
+    {
+      "style": "challenge",
+      "say": "Do you actually need an AI voice? Check these.",
+      "text": "Do you need one?"
+    },
+    {
+      "style": "result_first",
+      "say": "Three people who should skip a paid voice plan.",
+      "text": "Who should skip"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "You never publish",
+      "say": "If you never publish videos, you don't need a plan.",
+      "seconds": 3.5,
+      "sub": "no videos, no need",
+      "movable": true
+    },
+    {
+      "text": "You love your own voice",
+      "say": "If you like recording yourself, keep doing that.",
+      "seconds": 3.5,
+      "sub": "record yourself",
+      "movable": true
+    },
+    {
+      "text": "You only need it once",
+      "say": "If it is a one off, the free plan may cover it.",
+      "seconds": 3.5,
+      "sub": "try free first",
+      "movable": true
+    },
+    {
+      "text": "Everyone else: test free",
+      "say": "Everyone else, test the free plan first and decide after.",
+      "seconds": 3.5,
+      "sub": "link in description"
+    },
+    {
+      "text": "Which one are you?",
+      "say": "Which one are you? Tell me in the comments.",
+      "seconds": 3
+    },
+    {
+      "text": "Skip it if...",
+      "say": "Skip it if one of those is you.",
+      "seconds": 3
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWho can skip a paid AI voice plan, honestly.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#elevenlabs",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    },
+    {
+      "claim": "Free plan content is non-commercial with attribution; paid plans have commercial rights",
+      "source": "https://elevenlabs.io/docs/overview/administration/billing"
+    }
+  ]
+}
