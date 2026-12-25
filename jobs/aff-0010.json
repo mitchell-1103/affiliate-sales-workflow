@@ -6,7 +6,8 @@
   "status": "awaiting",
   "inputs": {},
   "outputs": {
-    "candidates": "data/research/2026-12-25/candidates.json"
+    "candidates": "data/research/2026-12-25/candidates.json",
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/11"
   },
   "checks": {},
   "logs": [
@@ -25,6 +26,6 @@
   ],
   "timestamps": {
     "created": "2026-12-25T19:07:11Z",
-    "updated": "2026-12-25T19:08:06Z"
+    "updated": "2026-12-25T19:08:14Z"
   }
 }
