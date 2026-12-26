@@ -1,0 +1,89 @@
+{
+  "job": "bank-016",
+  "intent": "buyer",
+  "format": "A06",
+  "title": "Test before you commit to a voice tool",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "Here's how to test an AI voice tool for free.",
+      "text": "Test it free"
+    },
+    {
+      "style": "mistake",
+      "say": "Don't subscribe to a voice tool before you test it.",
+      "text": "Test before you pay"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you test a voice tool in five minutes?",
+      "text": "Five-minute test"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Pick a real script",
+      "say": "Use a real script from your own project.",
+      "seconds": 3.5,
+      "sub": "not a demo line",
+      "movable": true
+    },
+    {
+      "text": "Try a few voices",
+      "say": "Try a few voices and listen for the right fit.",
+      "seconds": 3.5,
+      "sub": "listen for your style",
+      "movable": true
+    },
+    {
+      "text": "Check the license",
+      "say": "Check the license before you post anything for money.",
+      "seconds": 3.5,
+      "sub": "free plan = non-commercial",
+      "movable": true
+    },
+    {
+      "text": "Then decide",
+      "say": "Then upgrade only if the tool earns its place.",
+      "seconds": 3.5,
+      "sub": "paid only if you need it"
+    },
+    {
+      "text": "Start free",
+      "say": "Start on the free plan, and test it today.",
+      "seconds": 3,
+      "sub": "link in description"
+    },
+    {
+      "text": "Your test script?",
+      "say": "What would you test first? Tell me in the comments.",
+      "seconds": 3,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Test it free",
+      "say": "So test it free before you commit.",
+      "seconds": 3,
+      "sub": "before you commit"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nA simple way to test an AI voice tool before paying, and what to check about commercial use.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#elevenlabs",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    },
+    {
+      "claim": "Free plan content is non-commercial with attribution; paid plans have commercial rights",
+      "source": "https://elevenlabs.io/docs/overview/administration/billing"
+    }
+  ]
+}

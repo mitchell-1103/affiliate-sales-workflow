@@ -1,0 +1,79 @@
+{
+  "job": "bank-013",
+  "intent": "reach",
+  "format": "A03",
+  "title": "Fix numbers in your voiceover script",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "Numbers are where AI voices trip up.",
+      "text": "Numbers trip AI"
+    },
+    {
+      "style": "mistake",
+      "say": "Never leave raw numbers in a voiceover script.",
+      "text": "Spell out numbers"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you read this date aloud without stumbling?",
+      "text": "Read it aloud"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Spell it out",
+      "say": "Write numbers the way you'd say them.",
+      "seconds": 3.5,
+      "sub": "write words, not digits",
+      "movable": true
+    },
+    {
+      "text": "Dates too",
+      "say": "Do the same for dates and times.",
+      "seconds": 3.5,
+      "sub": "say the date, not 12/05",
+      "movable": true
+    },
+    {
+      "text": "Add a comma",
+      "say": "Add a comma where you'd breathe.",
+      "seconds": 3.5,
+      "sub": "small pauses help",
+      "movable": true
+    },
+    {
+      "text": "Listen back",
+      "say": "Then listen back and fix anything odd.",
+      "seconds": 3.5,
+      "sub": "fix what sounds odd"
+    },
+    {
+      "text": "Your worst one?",
+      "say": "Which number tripped your voice up? Tell me in the comments.",
+      "seconds": 3,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Numbers trip AI",
+      "say": "So write numbers the way you say them.",
+      "seconds": 3,
+      "sub": "say it, don't write it"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhy AI voices trip on numbers and a simple way to write them so they sound natural.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#voiceover",
+    "#aivoice",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

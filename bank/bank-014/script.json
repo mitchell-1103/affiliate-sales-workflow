@@ -1,0 +1,79 @@
+{
+  "job": "bank-014",
+  "intent": "reach",
+  "format": "A01",
+  "title": "Why a voiceover needs short sentences",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Your voiceover sounds off because your sentences are long.",
+      "text": "Sentences too long"
+    },
+    {
+      "style": "result_first",
+      "say": "Short sentences make any voiceover sound better.",
+      "text": "Go short"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you say this whole sentence in one breath?",
+      "text": "One breath?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Long = rushed",
+      "say": "A long sentence makes any voice sound rushed.",
+      "seconds": 3.5,
+      "sub": "no room to breathe",
+      "movable": true
+    },
+    {
+      "text": "Split it",
+      "say": "Split it so each line holds one idea.",
+      "seconds": 3.5,
+      "sub": "one idea per line",
+      "movable": true
+    },
+    {
+      "text": "Cut the extras",
+      "say": "Then cut the extra words.",
+      "seconds": 3,
+      "sub": "drop filler words",
+      "movable": true
+    },
+    {
+      "text": "Hear the change",
+      "say": "Read both versions aloud and hear the difference.",
+      "seconds": 3.5,
+      "sub": "same words, better flow"
+    },
+    {
+      "text": "Longest sentence?",
+      "say": "What's the longest sentence you've voiced? Tell me in the comments.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Go short",
+      "say": "Short sentences make any voiceover sound better.",
+      "seconds": 3,
+      "sub": "one idea per line"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhy short sentences make a voiceover sound better, with AI voices or your own.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#voiceover",
+    "#scriptwriting",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "job": "bank-015",
+  "intent": "consideration",
+  "format": "A02",
+  "title": "Same script, two ways to voice it",
+  "hooks": [
+    {
+      "style": "guess",
+      "say": "Which sounds better, your voice or an AI voice?",
+      "text": "Me or AI?"
+    },
+    {
+      "style": "result_first",
+      "say": "Same script, two voices, one clear winner for each job.",
+      "text": "Two voices, two jobs"
+    },
+    {
+      "style": "mistake",
+      "say": "Don't pick an AI voice before you answer this.",
+      "text": "Answer this first"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Your voice",
+      "say": "Your own voice feels personal, but takes retakes.",
+      "seconds": 3.5,
+      "sub": "personal, a bit rough",
+      "movable": true
+    },
+    {
+      "text": "AI voice",
+      "say": "An AI voice is quick and sounds the same every time.",
+      "seconds": 3.5,
+      "sub": "fast, consistent",
+      "movable": true
+    },
+    {
+      "text": "Pick by the job",
+      "say": "Pick by the job, and who's listening.",
+      "seconds": 3,
+      "sub": "who is it for?",
+      "movable": true
+    },
+    {
+      "text": "Try both",
+      "say": "Try both on one short script.",
+      "seconds": 3,
+      "sub": "one short script"
+    },
+    {
+      "text": "Link below",
+      "say": "The free plan is enough to test it.",
+      "seconds": 3.5,
+      "sub": "start on the free plan"
+    },
+    {
+      "text": "Which one?",
+      "say": "Which would you choose? Tell me in the comments.",
+      "seconds": 3,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Me or AI?",
+      "say": "So, you or AI? It depends on the job.",
+      "seconds": 3,
+      "sub": "depends on the job"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nComparing your own voice with an AI voice for the same script, and how to choose.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#aivoice",
+    "#contentcreator",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}
