@@ -1,0 +1,79 @@
+{
+  "job": "bank-017",
+  "intent": "reach",
+  "format": "A03",
+  "title": "Fix hard names in your voiceover",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Your voiceover keeps saying that name wrong.",
+      "text": "Name said wrong"
+    },
+    {
+      "style": "result_first",
+      "say": "One spelling trick fixes most mispronounced names.",
+      "text": "Spell it by sound"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you spell a name so a voice says it right?",
+      "text": "Spell it by ear"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Spot the name",
+      "say": "Listen for names or brands the voice gets wrong.",
+      "seconds": 3.5,
+      "sub": "play it back first",
+      "movable": true
+    },
+    {
+      "text": "Spell by sound",
+      "say": "Respell the word the way it sounds.",
+      "seconds": 3.5,
+      "sub": "write it phonetically",
+      "movable": true
+    },
+    {
+      "text": "Add a hyphen",
+      "say": "Hyphens can split a tricky word into easy parts.",
+      "seconds": 3.5,
+      "sub": "split long words",
+      "movable": true
+    },
+    {
+      "text": "Listen again",
+      "say": "Play it again and check the name now sounds right.",
+      "seconds": 3.5,
+      "sub": "re-test every time"
+    },
+    {
+      "text": "Hardest name?",
+      "say": "Which name does your voice always get wrong? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Spell by sound",
+      "say": "Spell it by sound, and the voice follows.",
+      "seconds": 3,
+      "sub": "fix it in the script"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhy a voiceover mispronounces names and a simple script fix for it, with AI voices or your own.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#voiceover",
+    "#scriptwriting",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

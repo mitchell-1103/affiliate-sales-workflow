@@ -1,0 +1,79 @@
+{
+  "job": "bank-018",
+  "intent": "consideration",
+  "format": "A04",
+  "title": "Turn a blog post into a Short",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "Turn one blog post into a Short today.",
+      "text": "Post to Short"
+    },
+    {
+      "style": "challenge",
+      "say": "Can one blog post become a whole video?",
+      "text": "Post to video"
+    },
+    {
+      "style": "mistake",
+      "say": "Don't read your whole blog post aloud.",
+      "text": "Don't read it all"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Pick one point",
+      "say": "Pick the one point worth a minute of attention.",
+      "seconds": 3.5,
+      "sub": "one post, one point",
+      "movable": true
+    },
+    {
+      "text": "Rewrite to speak",
+      "say": "Rewrite it in short spoken lines.",
+      "seconds": 3.5,
+      "sub": "how you'd say it",
+      "movable": true
+    },
+    {
+      "text": "Voice and caption",
+      "say": "Add an AI voice and captions over simple visuals.",
+      "seconds": 3.5,
+      "sub": "no camera needed",
+      "movable": true
+    },
+    {
+      "text": "Link the post",
+      "say": "Then point viewers to the full post.",
+      "seconds": 3.5,
+      "sub": "full post in description"
+    },
+    {
+      "text": "Which post?",
+      "say": "Which of your posts would you turn into a Short? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Post to Short",
+      "say": "One blog post, one point, one Short.",
+      "seconds": 3,
+      "sub": "repeat weekly"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nHow to turn a blog post into a short video with an AI voice, step by step.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#contentcreation",
+    "#faceless",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

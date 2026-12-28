@@ -1,0 +1,79 @@
+{
+  "job": "bank-019",
+  "intent": "consideration",
+  "format": "A02",
+  "title": "Keep one narrator across your videos",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Don't change your narrator every video.",
+      "text": "One narrator"
+    },
+    {
+      "style": "result_first",
+      "say": "One steady voice makes your channel feel like a show.",
+      "text": "A steady voice"
+    },
+    {
+      "style": "challenge",
+      "say": "Can viewers name your channel by voice alone?",
+      "text": "Name by voice"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Same voice",
+      "say": "A familiar voice tells viewers whose video this is.",
+      "seconds": 3.5,
+      "sub": "voice = brand",
+      "movable": true
+    },
+    {
+      "text": "Same pace",
+      "say": "Keep the pace and tone steady too.",
+      "seconds": 3.5,
+      "sub": "no surprises",
+      "movable": true
+    },
+    {
+      "text": "Save your settings",
+      "say": "Save the voice and settings you like, and reuse them.",
+      "seconds": 3.5,
+      "sub": "write them down",
+      "movable": true
+    },
+    {
+      "text": "Change on purpose",
+      "say": "Change the voice only when the video needs it.",
+      "seconds": 3.5,
+      "sub": "not by accident"
+    },
+    {
+      "text": "Your voice?",
+      "say": "Do you use one narrator or many? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "One narrator",
+      "say": "One steady voice makes your channel feel like a show.",
+      "seconds": 3,
+      "sub": "keep it familiar"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhy one consistent narrator helps a channel feel familiar, and how to keep it steady with an AI voice.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#ai",
+    "#aivoice",
+    "#youtubetips",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}
