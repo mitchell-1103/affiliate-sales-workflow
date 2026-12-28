@@ -110,6 +110,15 @@ The "Fill the script bank" workflow writes a few scripts a day. Audio for a real
 plan: the free plan is non-commercial with attribution (billing docs, checked 2026-12-20); narrate.py and bank.py refuse it.
 Settings: templates/script-bank.json. Everything still lines up: same offer, disclosure, honesty and George-only rules.
 
+## Voice ranking (Mitch, 2026-12-28, permanent, both repos)
+Mitch's voice ranking, every earlier voice one place down, none removed: 1 Chatterbox's own built-in voice (Resemble AI,
+MIT, free; the bedtime shorts' narrator; exaggeration 0.5, cfg_weight 0.5; the Shorts repo's narrate.py
+`--engine chatterbox --voice default`), 2 ElevenLabs George, 3 Qwen3-TTS Aiden, 4 Kokoro (bm_george, then am_michael).
+On THIS channel George stays the narrator: the videos promote and demo ElevenLabs, and no video may present a voice as
+made by ElevenLabs when it was not (Honesty, "Show, don't claim"). Chatterbox here only after Mitch asks for it, and then
+only in a video that never says or implies its voice is ElevenLabs (for example a DataCamp video), with no ElevenLabs
+demo lines in that voice. This pipeline has no Chatterbox engine yet.
+
 ## Voice (Mitch, 2026-12-18)
 ElevenLabs premade "George" (JBFqnCBsd6RMkjVDRZzb), faster: speed 1.13 since 2026-12-19 (ffmpeg atempo, pitch kept; the whole video then plays 1.075x, see above), 0.2 s
 between scenes, scenes as long as the voice. Settings in templates/brand.json voice. Change only when Mitch asks.
