@@ -1,0 +1,221 @@
+{
+ "candidates": [
+  {
+   "title": "Same sentence in a cathedral, a phone call and a tiny room (Audio Effects)",
+   "offer": "elevenlabs",
+   "angle": "Audio Effects add room acoustics and ambience to a generated voice (Dec 7 update); play three versions of one line.",
+   "format": "A02",
+   "intent": "consideration",
+   "why": "New feature this month, instantly audible in 3 clips; fresh angle not covered in earlier jobs.",
+   "evidence": [
+    "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026",
+    "https://lapaasvoice.com/elevenlabs-adds-audio-effects-to-make-ai-generated-voices-more-realistic/"
+   ],
+   "score": 7.9,
+   "score_parts": {
+    "trend": 8,
+    "buyer_intent": 6,
+    "demo_ability": 10,
+    "originality": 8
+   },
+   "risks": "Beta features may not carry a commercial license; check billing docs before saying anything about use. Third-party sources only.",
+   "rejected": false,
+   "recommended": true
+  },
+  {
+   "title": "Make a character voice from a text description and keep it across scenes",
+   "offer": "elevenlabs",
+   "angle": "Flows Voice Design node: describe a voice, reuse it across scenes (Dec 7).",
+   "format": "A03",
+   "intent": "buyer",
+   "why": "Faceless creators want one consistent character voice; shows a 3-step demo.",
+   "evidence": [
+    "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026",
+    "https://futurumgroup.com/insights/elevenlabs-flows-becomes-a-full-creative-studio-on-one-canvas/"
+   ],
+   "score": 7.7,
+   "score_parts": {
+    "trend": 8,
+    "buyer_intent": 8,
+    "demo_ability": 8,
+    "originality": 6
+   },
+   "risks": "Overlaps in spirit with the earlier Voice Design accents job (aff-0004); use the consistency angle, not accents.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Is ElevenLabs free? What 10 minutes a month really gets you",
+   "offer": "elevenlabs",
+   "angle": "Free plan now shows specific limits (about 10 min audio, 3 custom voices, 10,000 credits); free is non-commercial.",
+   "format": "A06",
+   "intent": "buyer",
+   "why": "High buyer intent: people asking if free is enough and when to pay.",
+   "evidence": [
+    "https://dupple.com/learn/is-elevenlabs-free",
+    "https://elevenlabs.io/docs/overview/administration/billing.mdx"
+   ],
+   "score": 7.05,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 10,
+    "demo_ability": 6,
+    "originality": 5
+   },
+   "risks": "Plan numbers come from third-party reports; verify on the official pricing page and in program.json rules before scripting. Similar to 12-25 recommended topic; check it was not already made.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Can you tell which of these 3 voices is AI? (Eleven v4 emotion)",
+   "offer": "elevenlabs",
+   "angle": "Eleven v4 described as its most emotive model; guess-the-voice quiz.",
+   "format": "A01",
+   "intent": "reach",
+   "why": "Quiz format drives comments and replays; voices are library voices only.",
+   "evidence": [
+    "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026",
+    "https://www.elevenlabs.io/creative"
+   ],
+   "score": 6.3,
+   "score_parts": {
+    "trend": 7,
+    "buyer_intent": 4,
+    "demo_ability": 9,
+    "originality": 5
+   },
+   "risks": "Format A01 unvalidated; must not imitate a real person.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Why AI voiceover is taking over faceless YouTube (and how to sound less robotic)",
+   "offer": "elevenlabs",
+   "angle": "Hacker News thread on YouTubers using AI to generate videos (34 comments).",
+   "format": "A04",
+   "intent": "reach",
+   "why": "Live debate gives a curiosity hook, then three tips for natural delivery.",
+   "evidence": [
+    "https://news.ycombinator.com/item?id=50958206"
+   ],
+   "score": 6.1,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 5,
+    "demo_ability": 7,
+    "originality": 7
+   },
+   "risks": "Thread is small; avoid any claim about earnings from faceless channels.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Hear a 30-second clip dubbed into Korean, Spanish and Hindi",
+   "offer": "elevenlabs",
+   "angle": "Dubbing in your own clip; ElevenLabs is hiring deployment leads in India and South Korea, signalling those markets.",
+   "format": "A05",
+   "intent": "reach",
+   "why": "Multi-language reveal is a strong reach hook; keep to a library voice or own voice.",
+   "evidence": [
+    "https://jobs.ashbyhq.com/ElevenLabs/6b5a902d-49ea-4fa9-ab67-d6e88c361695",
+    "https://jobs.ashbyhq.com/ElevenLabs/cfcb55a7-17ce-43b5-ad4e-2111adff393a"
+   ],
+   "score": 6.5,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 6,
+    "demo_ability": 8,
+    "originality": 6
+   },
+   "risks": "Hiring signal is indirect; language count must come from a source. Earlier dubbing candidate on 12-25.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Robot voice vs Eleven v4 on the same sad line",
+   "offer": "elevenlabs",
+   "angle": "Before/after emotion comparison.",
+   "format": "A02",
+   "intent": "consideration",
+   "why": "Clear audible difference in 20 s.",
+   "evidence": [
+    "https://www.feisworld.com/blog/elevenlabs-updates-november-december-2026"
+   ],
+   "score": 6.75,
+   "score_parts": {
+    "trend": 7,
+    "buyer_intent": 6,
+    "demo_ability": 9,
+    "originality": 4
+   },
+   "risks": "Close to the 12-25 'robot voice vs Eleven v4' candidate; may repeat a recent topic.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Voice agents that sound calm: what the new emotional-intelligence benchmark tests",
+   "offer": "elevenlabs",
+   "angle": "Show HN Cekura benchmark for emotional intelligence in voice AI.",
+   "format": "A01",
+   "intent": "reach",
+   "why": "Taps the voice AI conversation, but audience is developers.",
+   "evidence": [
+    "https://news.ycombinator.com/item?id=50840628"
+   ],
+   "score": 4.85,
+   "score_parts": {
+    "trend": 5,
+    "buyer_intent": 3,
+    "demo_ability": 5,
+    "originality": 8
+   },
+   "risks": "Developer-heavy, weak demo, low buyer intent.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Make a voice that sounds rich and sell audiobooks quickly",
+   "offer": "elevenlabs",
+   "angle": "Implies earning from audiobook sales.",
+   "format": "A04",
+   "intent": "buyer",
+   "why": "Audiobook angle from ElevenLabs valuation news.",
+   "evidence": [
+    "https://publishersweekly.com/pw/by-topic/digital/content-and-e-books/article/99655-elevenlabs-valued-at-11b-doubles-down-on-audiobooks.html"
+   ],
+   "score": 5.15,
+   "score_parts": {
+    "trend": 5,
+    "buyer_intent": 6,
+    "demo_ability": 5,
+    "originality": 4
+   },
+   "risks": "Implies an income promise.",
+   "rejected": true,
+   "recommended": false,
+   "rejection_reason": "implies an income promise"
+  },
+  {
+   "title": "Jobs lost to AI: let an AI voice read the headline for you",
+   "offer": "elevenlabs",
+   "angle": "Japan's word of the year 'gyurareru' about losing a job to AI.",
+   "format": "A01",
+   "intent": "reach",
+   "why": "Trending talking point.",
+   "evidence": [
+    "https://www.nippon.com/en/articles/-/58275"
+   ],
+   "score": 4.45,
+   "score_parts": {
+    "trend": 7,
+    "buyer_intent": 2,
+    "demo_ability": 4,
+    "originality": 5
+   },
+   "risks": "Cannot be shown as an ElevenLabs demo in 20-45 s without drifting off product; fear-based, weak fit. Rejected: weak demo.",
+   "rejected": true,
+   "recommended": false,
+   "rejection_reason": "cannot be shown as a product demo in 20-45 s"
+  }
+ ]
+}
