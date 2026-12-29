@@ -1,0 +1,83 @@
+{
+  "job": "bank-24",
+  "intent": "buyer",
+  "format": "A06",
+  "title": "Try the free plan, then decide",
+  "hooks": [
+    {
+      "style": "result_first",
+      "say": "Try a voice tool free before paying a cent.",
+      "text": "Try free first"
+    },
+    {
+      "style": "mistake",
+      "say": "Don't subscribe to a voice tool untested.",
+      "text": "Test it first"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you test a voice tool in ten minutes?",
+      "text": "Ten minutes?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Pick a script",
+      "say": "Pick one real script from your own videos.",
+      "seconds": 3.5,
+      "sub": "one real script",
+      "movable": true
+    },
+    {
+      "text": "Use the free plan",
+      "say": "Voice it on the free plan, just to test.",
+      "seconds": 3.5,
+      "sub": "personal testing",
+      "movable": true
+    },
+    {
+      "text": "Judge the result",
+      "say": "Judge the sound and how fast you got there.",
+      "seconds": 3.5,
+      "sub": "sound and speed",
+      "movable": true
+    },
+    {
+      "text": "Then decide",
+      "say": "Choose a paid plan only if it fits your work.",
+      "seconds": 3.5,
+      "sub": "paid only if it fits"
+    },
+    {
+      "text": "Your test script?",
+      "say": "What script would you test? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Your test script?",
+      "say": "What script would you test? Tell me below.",
+      "seconds": 3,
+      "sub": "link in description"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nA ten minute way to test an AI voice tool on the free plan before deciding whether a paid plan is worth it.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#elevenlabs",
+    "#aivoice",
+    "#ai",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    },
+    {
+      "claim": "Free plan content is non-commercial with attribution; paid plans have commercial rights",
+      "source": "https://elevenlabs.io/docs/overview/administration/billing"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "job": "bank-23",
+  "intent": "buyer",
+  "format": "A06",
+  "title": "Check commercial use before you pay",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Don't pay for a voice tool without checking this.",
+      "text": "Check this first"
+    },
+    {
+      "style": "result_first",
+      "say": "One license check saves you a wrong plan.",
+      "text": "One check"
+    },
+    {
+      "style": "challenge",
+      "say": "Will your videos earn money? Check before you subscribe.",
+      "text": "Earning money?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Will you earn?",
+      "say": "Ask if your videos will earn money.",
+      "seconds": 3.5,
+      "sub": "ads, sponsors, sales",
+      "movable": true
+    },
+    {
+      "text": "Free is limited",
+      "say": "The free plan is non-commercial, with attribution.",
+      "seconds": 3.5,
+      "sub": "non-commercial",
+      "movable": true
+    },
+    {
+      "text": "Paid adds rights",
+      "say": "Paid plans include commercial rights. Read the terms.",
+      "seconds": 3.5,
+      "sub": "read the terms",
+      "movable": true
+    },
+    {
+      "text": "Pick to match",
+      "say": "Then pick the plan that matches your use.",
+      "seconds": 3.5,
+      "sub": "your use, your plan"
+    },
+    {
+      "text": "Earning yet?",
+      "say": "Do your videos earn money yet? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Earning yet?",
+      "say": "Do your videos earn money yet? Tell me below.",
+      "seconds": 3,
+      "sub": "link in description"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhat to check about commercial use before choosing between the ElevenLabs free plan and a paid plan.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#elevenlabs",
+    "#aivoice",
+    "#ai",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    },
+    {
+      "claim": "Free plan content is non-commercial with attribution; paid plans have commercial rights",
+      "source": "https://elevenlabs.io/docs/overview/administration/billing"
+    }
+  ]
+}

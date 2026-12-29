@@ -1,0 +1,79 @@
+{
+  "job": "bank-22",
+  "intent": "reach",
+  "format": "A03",
+  "title": "Cut the first sentence of your script",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Your script's first sentence is probably wasted.",
+      "text": "Cut line one"
+    },
+    {
+      "style": "result_first",
+      "say": "Cutting one sentence made this script start faster.",
+      "text": "Start faster"
+    },
+    {
+      "style": "challenge",
+      "say": "Can your script start without its first sentence?",
+      "text": "Skip line one?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Find line one",
+      "say": "Look at the first sentence of your script.",
+      "seconds": 3.5,
+      "sub": "the warm-up",
+      "movable": true
+    },
+    {
+      "text": "Is it a warm-up?",
+      "say": "Most first lines just warm up the viewer.",
+      "seconds": 3.5,
+      "sub": "hello and intros",
+      "movable": true
+    },
+    {
+      "text": "Cut it",
+      "say": "Cut it and start on the real point.",
+      "seconds": 3.5,
+      "sub": "start on the point",
+      "movable": true
+    },
+    {
+      "text": "Check the flow",
+      "say": "Read it again to check it still flows.",
+      "seconds": 3.5,
+      "sub": "still makes sense?"
+    },
+    {
+      "text": "What did you cut?",
+      "say": "What was your first line? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Try it today",
+      "say": "Try it on your next script. Tell me what you cut.",
+      "seconds": 3,
+      "sub": "tell me below"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nWhy the first sentence of a voiceover script is often a warm-up, and how cutting it gets viewers to the point faster.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#scriptwriting",
+    "#voiceover",
+    "#ai",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}

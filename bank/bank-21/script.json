@@ -1,0 +1,79 @@
+{
+  "job": "bank-21",
+  "intent": "reach",
+  "format": "A03",
+  "title": "Read your script aloud first",
+  "hooks": [
+    {
+      "style": "mistake",
+      "say": "Never voice a script you haven't heard.",
+      "text": "Hear it first"
+    },
+    {
+      "style": "result_first",
+      "say": "Reading aloud finds clumsy lines in seconds.",
+      "text": "Read it aloud"
+    },
+    {
+      "style": "challenge",
+      "say": "Can you read your script without stumbling?",
+      "text": "No stumbling?"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Read it aloud",
+      "say": "Read your script out loud, slowly.",
+      "seconds": 3.5,
+      "sub": "say it, don't skim",
+      "movable": true
+    },
+    {
+      "text": "Mark stumbles",
+      "say": "Mark every spot where you stumble.",
+      "seconds": 3.5,
+      "sub": "circle every trip",
+      "movable": true
+    },
+    {
+      "text": "Rewrite them",
+      "say": "Rewrite those lines shorter and plainer.",
+      "seconds": 3.5,
+      "sub": "shorter and plainer",
+      "movable": true
+    },
+    {
+      "text": "Read again",
+      "say": "Read it once more, until it flows.",
+      "seconds": 3.5,
+      "sub": "no trips left"
+    },
+    {
+      "text": "Where do you stumble?",
+      "say": "Where do you always stumble? Tell me below.",
+      "seconds": 3.5,
+      "sub": "tell me below"
+    },
+    {
+      "text": "Read it aloud",
+      "say": "Read it aloud, then fix it.",
+      "seconds": 3,
+      "sub": "fix it in the script"
+    }
+  ],
+  "disclosure_seconds": 4,
+  "uses_ai_media": true,
+  "description": "#ad #affiliate I earn a commission if you sign up through my link, at no extra cost to you.\nTry ElevenLabs: {{AFFILIATE_LINK}}\nA quick way to catch clumsy lines in a voiceover script before any voice, AI or human, reads it.\nThe voice in this video is AI-generated. #MadeWithAI",
+  "hashtags": [
+    "#voiceover",
+    "#scriptwriting",
+    "#ai",
+    "#shorts"
+  ],
+  "facts": [
+    {
+      "claim": "ElevenLabs has a free plan",
+      "source": "https://elevenlabs.io/pricing"
+    }
+  ]
+}
