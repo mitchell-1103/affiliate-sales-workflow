@@ -1,0 +1,220 @@
+{
+  "candidates": [
+    {
+      "title": "Hear a song re-sung in another language (Dec 21 update)",
+      "offer": "elevenlabs",
+      "angle": "Newest feature: translate a finished song's lyrics and have it sung again; play 5 s original then the Spanish version",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Fresh feature from the Dec 21 changelog; instant wow audio, easy to show in 25 s. Check the exact wording and plan limits before scripting.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/21"
+      ],
+      "score": 7.65,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 8
+      },
+      "risks": "Use only own or royalty-free lyrics, no real singer's voice; confirm plan availability from the changelog.",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "Voice Changer v2: say it flat, hear it acted",
+      "offer": "elevenlabs",
+      "angle": "Record a flat line, then the same line performed; Dec 14 release",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Dec 14 release with new guardrails; before/after is the strongest demo shape.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/14"
+      ],
+      "score": 7.35,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Input must be my own or a library voice; guardrails may block some voices.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Can you tell which of these 3 voices is AI?",
+      "offer": "elevenlabs",
+      "angle": "Guess-the-voice quiz using Eleven v4 expressive speech, reveal at the end, comment your guess",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Eleven v4 expression control is the headline model; the quiz invites comments and replays. Voice-AI emotion is also being benchmarked publicly (Show HN).",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28",
+        "https://news.ycombinator.com/item?id=50840628"
+      ],
+      "score": 6.75,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 5,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Only library voices; never say a voice is ElevenLabs unless it is.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Same sentence, robot voice vs Eleven v4",
+      "offer": "elevenlabs",
+      "angle": "Flat default TTS vs v4 with audio tags, show the one setting that changed it",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Clear before/after, shows value before the sell.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.9,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Close to earlier research ideas; check jobs/ for sameness at pick time.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Is ElevenLabs free? What the free plan really gets you",
+      "offer": "elevenlabs",
+      "angle": "Honest price video: what free gives, when paid makes sense, who should skip",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Buyer-intent search question; honest framing builds trust. Free plan is non-commercial with attribution (CLAUDE.md), which is a useful honest point.",
+      "evidence": [
+        "https://elevenlabs.io/blog/how-to-create-youtube-voiceovers",
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 6.75,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 6,
+        "originality": 5
+      },
+      "risks": "Every plan number must come from a sourced fact; say a price once.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Why AI voiceover is everywhere on faceless YouTube, and how to sound less robotic",
+      "offer": "elevenlabs",
+      "angle": "Three script habits (punctuation, short lines, emphasis) that change the read",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "People on HN are discussing YouTubers using AI to generate videos; vendor guide stresses punctuation and pacing.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50958206",
+        "https://elevenlabs.io/blog/how-to-create-youtube-voiceovers"
+      ],
+      "score": 6.85,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 7,
+        "demo_ability": 7,
+        "originality": 6
+      },
+      "risks": "Do not imply income from faceless channels.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Make a character voice from a text description",
+      "offer": "elevenlabs",
+      "angle": "Voice Design: describe a pirate, hear it, keep it across scenes",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Strong demo, but a Voice Design video (aff-0004) ran inside the last 14 days.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.45,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 4
+      },
+      "risks": "Repeat topic.",
+      "rejected": true,
+      "recommended": false,
+      "rejected_reason": "repeats aff-0004 Voice Design topic within 14 days"
+    },
+    {
+      "title": "Clone your own voice from 10 seconds of audio",
+      "offer": "elevenlabs",
+      "angle": "30-second tutorial",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Classic buyer tutorial.",
+      "evidence": [
+        "https://elevenlabs.io/blog/how-to-create-youtube-voiceovers"
+      ],
+      "score": 6.65,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 8,
+        "demo_ability": 8,
+        "originality": 3
+      },
+      "risks": "Repeat topic.",
+      "rejected": true,
+      "recommended": false,
+      "rejected_reason": "repeats aff-0001 voice-clone topic within 14 days"
+    },
+    {
+      "title": "Class notes to audio for the bus",
+      "offer": "elevenlabs",
+      "angle": "Paste notes, hear them read back in a calm library voice; study-while-commuting use",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "Fits students and creators niche; shows a daily use, not a pitch.",
+      "evidence": [
+        "https://elevenlabs.io/blog/how-to-create-youtube-voiceovers"
+      ],
+      "score": 6.35,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 7
+      },
+      "risks": "Evidence is vendor material only, no community link on this angle; keep claims to what the demo shows.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Dub a 20-second clip of me into Spanish and Korean",
+      "offer": "elevenlabs",
+      "angle": "Translate yourself with dubbing, play three languages",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Dubbing is a standing demand; lands strongly as audio. Languages shown must match the source count.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/21",
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.6,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Language count only from official sources; my own voice or library voice only.",
+      "rejected": false,
+      "recommended": false
+    }
+  ]
+}
