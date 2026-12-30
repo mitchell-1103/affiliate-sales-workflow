@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "title": "The AI voices that expire tomorrow (Dec 31) and what replaces them",
+      "offer": "elevenlabs",
+      "angle": "Play 3 default voices, then the 'Infinity' replacements; can you hear the difference?",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Dated news hook: ElevenLabs says all Default voices expire Dec 31, 2026. Viewers hear both and learn something useful; product second.",
+      "evidence": [
+        "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+        "https://github.com/laravel/go-framework/issues/1051"
+      ],
+      "score": 7.95,
+      "score_parts": {
+        "trend": 9,
+        "buyer_intent": 6,
+        "demo_ability": 9,
+        "originality": 8
+      },
+      "risks": "Posts after Dec 31 lose the timing; Mitch must approve fast. Only say what the help page says.",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "Same sentence, robot voice vs a new ElevenLabs voice",
+      "offer": "elevenlabs",
+      "angle": "Flat TTS vs ElevenLabs with one setting changed",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Proven-shape before/after; easy to demo.",
+      "evidence": [
+        "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      ],
+      "score": 6.9,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Is ElevenLabs free? What the free plan really gets you",
+      "offer": "elevenlabs",
+      "angle": "Price honesty: free vs paid, who should skip",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Buyer-intent; free plan is non-commercial (billing docs). Prices only from program/billing sources.",
+      "evidence": [
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 7.0,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 7,
+        "originality": 5
+      },
+      "risks": "Quote only sourced plan details.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Can you tell which of these 3 voices is AI?",
+      "offer": "elevenlabs",
+      "angle": "Guess-the-voice quiz, reveal in the last scene",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Reach format with comment question.",
+      "evidence": [
+        "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      ],
+      "score": 6.3,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 5,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Library voices only; no real person's voice.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "5 things one AI voice tool does",
+      "offer": "elevenlabs",
+      "angle": "Audiobook, dubbing, faceless video, podcast fix, sound effects",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "Overview for consideration.",
+      "evidence": [
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 5.95,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 7,
+        "demo_ability": 7,
+        "originality": 4
+      },
+      "risks": "",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Dub a 20-second clip of me into Spanish",
+      "offer": "elevenlabs",
+      "angle": "Hear me speak Spanish (I don't)",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Dubbing demo, strong reach.",
+      "evidence": [
+        "https://github.com/openfilm/openfilm/issues/819"
+      ],
+      "score": 6.2,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 5,
+        "demo_ability": 8,
+        "originality": 6
+      },
+      "risks": "Needs the dubbing feature on the plan; source language count.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Make a character voice from a text description",
+      "offer": "elevenlabs",
+      "angle": "Voice Design: describe it, hear it",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "The help page lists Voice Design as the way to make your own voice.",
+      "evidence": [
+        "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      ],
+      "score": 7.35,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Show by really using design scene.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Class notes to audio for the bus",
+      "offer": "elevenlabs",
+      "angle": "Students: turn notes into listening",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "Student niche.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50854831"
+      ],
+      "score": 5.95,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 6,
+        "demo_ability": 7,
+        "originality": 6
+      },
+      "risks": "",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Clone your own voice from 10 seconds",
+      "offer": "elevenlabs",
+      "angle": "Instant Voice Clone from Mitch's own voice",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Page says 10 seconds minimum.",
+      "evidence": [
+        "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      ],
+      "score": 6.7,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 8,
+        "demo_ability": 7,
+        "originality": 5
+      },
+      "risks": "Only Mitch's own voice; not available until he supplies a sample.",
+      "rejected": true,
+      "recommended": false
+    },
+    {
+      "title": "Sound like a celebrity narrator",
+      "offer": "elevenlabs",
+      "angle": "Celebrity-style voice",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Rejected: needs a real person's voice.",
+      "evidence": [
+        "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      ],
+      "score": 4.1,
+      "score_parts": {
+        "trend": 4,
+        "buyer_intent": 4,
+        "demo_ability": 5,
+        "originality": 3
+      },
+      "risks": "Imitates a real person.",
+      "rejected": true,
+      "recommended": false
+    }
+  ]
+}

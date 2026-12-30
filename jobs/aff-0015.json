@@ -3,9 +3,12 @@
   "topic": "",
   "program": "elevenlabs",
   "stage": "research",
-  "status": "running",
+  "status": "awaiting",
   "inputs": {},
-  "outputs": {},
+  "outputs": {
+    "candidates": "data/research/2026-12-30/candidates.json",
+    "issue_url": "https://github.com/mitchell-1103/affiliate-sales-workflow/issues/15"
+  },
   "checks": {},
   "logs": [
     {
@@ -13,10 +16,16 @@
       "stage": "research",
       "status": "running",
       "msg": "finding ideas"
+    },
+    {
+      "at": "2026-12-30T20:00:03Z",
+      "stage": "research",
+      "status": "awaiting",
+      "msg": "10 candidates ready; recommended: default voices expiring Dec 31. NOTE: George (our narrator) is a Default voice that expires Dec 31, 2026, so builds need a replacement voice, Mitch to decide."
     }
   ],
   "timestamps": {
     "created": "2026-12-30T19:58:59Z",
-    "updated": "2026-12-30T19:58:59Z"
+    "updated": "2026-12-30T20:00:09Z"
   }
 }
