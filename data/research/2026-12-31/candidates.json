@@ -1,0 +1,223 @@
+{
+  "candidates": [
+    {
+      "title": "New Year's Eve countdown: three library voices read the same toast",
+      "offer": "elevenlabs",
+      "angle": "Guess which voice is AI, seasonal tie-in",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Timely on Dec 31; the viewer hears the product at 0 s. Uses only premade library voices.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50958206",
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 6.45,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 4,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Seasonal: posts only if built today; keep it a voice demo, no real person's voice.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "YouTube's free auto-dub vs a dub you control",
+      "offer": "elevenlabs",
+      "angle": "Before/after: default auto-dub voice vs ElevenLabs dubbing",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Creators ask whether built-in auto dubbing is good enough; YouTube opened it to all channels in 2026.",
+      "evidence": [
+        "https://blog.youtube/creator-and-artist-stories/youtube-auto-dubbing-explained/",
+        "https://www.lalal.ai/blog/how-to-dub-youtube-auto-translated-videos-in-your-own-voice-with-voice-cloning/amp/"
+      ],
+      "score": 7.55,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 7,
+        "demo_ability": 8,
+        "originality": 7
+      },
+      "risks": "Dubbing a video needs a clip we own; say the YouTube feature fairly; no claim about quality we can't play.",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "Is AI voice worth it for a faceless channel? Free vs paid",
+      "offer": "elevenlabs",
+      "angle": "Price honesty for faceless creators",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Buyer-intent: viewers compare plans before paying. Prices only from templates/program.json or sourced facts.",
+      "evidence": [
+        "https://www.vidau.ai/is-elevenlabs-text-to-speech-the-best-ai-voice-today/",
+        "https://www.g2.com/products/elevenlabsio/reviews"
+      ],
+      "score": 6.45,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 6,
+        "originality": 3
+      },
+      "risks": "Close to the Dec 25 pricing video (within 14 days).",
+      "rejected": true,
+      "recommended": false,
+      "rejection_reason": "Repeats the Free plan vs paid topic from Dec 25 (last 14 days)"
+    },
+    {
+      "title": "Clone your own voice in 30 seconds (from your own recording)",
+      "offer": "elevenlabs",
+      "angle": "30-second tutorial, own-voice clone",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Classic buyer format; own voice only, shows consent step.",
+      "evidence": [
+        "https://www.lalal.ai/blog/how-to-dub-youtube-auto-translated-videos-in-your-own-voice-with-voice-cloning/amp/",
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 7.25,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 9,
+        "demo_ability": 8,
+        "originality": 5
+      },
+      "risks": "Needs Mitch's own voice sample; paid plan required for cloning; keep it Mitch-only.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Same script, robot voice vs a natural voice (one setting changes it)",
+      "offer": "elevenlabs",
+      "angle": "Flat TTS vs ElevenLabs, stability/speed setting",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "People complain that AI voices sound flat or too emotionless; the demo plays both.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50840628",
+        "https://www.trustpilot.com/review/elevenlabs.io?page=10"
+      ],
+      "score": 7.2,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Must really play both clips; do not claim the setting works in every case.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Five jobs one voice tool does: audiobook, dub, faceless, podcast, SFX",
+      "offer": "elevenlabs",
+      "angle": "One tool, five jobs",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "Evergreen overview for a new-year creator audience.",
+      "evidence": [
+        "https://www.vidau.ai/is-elevenlabs-text-to-speech-the-best-ai-voice-today/",
+        "https://elevenlabs.io/affiliate"
+      ],
+      "score": 6.25,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 7,
+        "originality": 4
+      },
+      "risks": "Five beats in 45 s is tight; every feature named must be in program.json or sourced.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Why do YouTubers use AI voices now? What viewers can and cannot tell",
+      "offer": "elevenlabs",
+      "angle": "Guess the voice: HN thread on YouTubers using AI to generate videos",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Real discussion (22 pts, 34 comments) on AI-made videos; viewers want to know what is AI.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50958206"
+      ],
+      "score": 6.35,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 4,
+        "demo_ability": 8,
+        "originality": 7
+      },
+      "risks": "Platform AI-label rules: add #MadeWithAI; small thread, weak trend.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Hear me speak Japanese (I don't): your New Year video dubbed",
+      "offer": "elevenlabs",
+      "angle": "Translate yourself with AI dubbing",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Dubbing is the top creator interest in the research; strong hook.",
+      "evidence": [
+        "https://blog.youtube/creator-and-artist-stories/youtube-auto-dubbing-explained/",
+        "https://www.lalal.ai/blog/how-to-dub-youtube-auto-translated-videos-in-your-own-voice-with-voice-cloning/amp/"
+      ],
+      "score": 6.8,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 5,
+        "demo_ability": 8,
+        "originality": 6
+      },
+      "risks": "Needs Mitch's own English clip; say how many languages only from a source; no real person's voice.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "A Short voiced start to finish in three steps (script, voice, export)",
+      "offer": "elevenlabs",
+      "angle": "30-second tutorial for beginners making a New Year video",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Beginner how-to with the result shown first; ends on a clear next step.",
+      "evidence": [
+        "https://elevenlabs.io/affiliate",
+        "https://www.vidau.ai/is-elevenlabs-text-to-speech-the-best-ai-voice-today/"
+      ],
+      "score": 6.8,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 8,
+        "demo_ability": 8,
+        "originality": 4
+      },
+      "risks": "Generic; no income promise; keep to what the free plan allows and say it is non-commercial.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Does your AI voice sound emotional? Test your own voice's emotion",
+      "offer": "elevenlabs",
+      "angle": "Emotion demo: voice AI benchmarked on emotional intelligence",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Show HN Cekura benchmark (82 pts) shows people care whether voice AI sounds emotional.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50840628"
+      ],
+      "score": 6.2,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 4,
+        "demo_ability": 8,
+        "originality": 8
+      },
+      "risks": "Do not cite the benchmark's scores as ElevenLabs results; demo only.",
+      "rejected": false,
+      "recommended": false
+    }
+  ]
+}
