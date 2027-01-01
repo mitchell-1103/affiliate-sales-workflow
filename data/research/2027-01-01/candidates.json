@@ -1,0 +1,222 @@
+{
+ "candidates": [
+  {
+   "title": "One line, four feelings: flat, warm, angry, whispered with Eleven v4",
+   "offer": "elevenlabs",
+   "angle": "Same sentence acted four ways using v4 expression control; viewer hears the difference",
+   "format": "A02",
+   "intent": "consideration",
+   "why": "Emotion is the live question in voice AI (Cekura emotional-intelligence benchmark thread) and v4 is the current model.",
+   "evidence": [
+    "https://elevenlabs.io/docs/changelog/2026/9/28",
+    "https://news.ycombinator.com/item?id=50840628"
+   ],
+   "score": 7.2,
+   "score_parts": {
+    "trend": 7,
+    "buyer_intent": 6,
+    "demo_ability": 9,
+    "originality": 7
+   },
+   "risks": "Must really play v4 output; say nothing unsourced about tag names.",
+   "rejected": false,
+   "recommended": true
+  },
+  {
+   "title": "Hear a video lip-synced to a new language (Eleven Lipsync)",
+   "offer": "elevenlabs",
+   "angle": "Show dubbed mouth movement vs audio-only dub",
+   "format": "A05",
+   "intent": "reach",
+   "why": "Newest ElevenLabs changelog item (Dec 21 2026).",
+   "evidence": [
+    "https://elevenlabs.io/docs/changelog/2026/12/21"
+   ],
+   "score": 6.85,
+   "score_parts": {
+    "trend": 8,
+    "buyer_intent": 5,
+    "demo_ability": 7,
+    "originality": 8
+   },
+   "risks": "Close to the Dec 29 candidate from the same update; needs a real Lipsync demo, not a claim.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Does YouTube punish AI voiceover? What to do so it sounds human",
+   "offer": "elevenlabs",
+   "angle": "Myth-vs-fix: robotic vs natural delivery, no ranking promises",
+   "format": "A02",
+   "intent": "consideration",
+   "why": "Creators keep asking whether the algorithm is against AI-voice channels.",
+   "evidence": [
+    "https://www.blackhatworld.com/posts/21137458/",
+    "https://dev.to/contentify_video/i-watched-200-faceless-youtube-videos-here-is-the-dirty-secret-nobody-talks-about-27h7"
+   ],
+   "score": 6.7,
+   "score_parts": {
+    "trend": 7,
+    "buyer_intent": 6,
+    "demo_ability": 7,
+    "originality": 7
+   },
+   "risks": "Must not promise reach or algorithm outcomes.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Which of these 3 voices is AI? (new year round)",
+   "offer": "elevenlabs",
+   "angle": "Blind test with library voices, honest reveal",
+   "format": "A01",
+   "intent": "reach",
+   "why": "Guess-the-voice is the channel's reach format; evergreen.",
+   "evidence": [
+    "https://news.ycombinator.com/item?id=50840628",
+    "https://elevenlabs.io/blog/how-to-create-a-faceless-youtube-channel"
+   ],
+   "score": 5.85,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 4,
+    "demo_ability": 9,
+    "originality": 4
+   },
+   "risks": "Repeated from earlier shortlists; George and library voices only.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Free plan vs paid: who should skip ElevenLabs",
+   "offer": "elevenlabs",
+   "angle": "Honest price walk-through, figures read from elevenlabs.io/pricing at build time",
+   "format": "A06",
+   "intent": "buyer",
+   "why": "Buyer-intent question; reviews and Trustpilot centre on pricing clarity.",
+   "evidence": [
+    "https://www.eesel.ai/blog/elevenlabs-reviews",
+    "https://uk.trustpilot.com/review/elevenlabs.io?page=7"
+   ],
+   "score": 6.75,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 9,
+    "demo_ability": 6,
+    "originality": 5
+   },
+   "risks": "Every plan number must be sourced at build time; free plan is non-commercial.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Clone your own voice in 30 seconds (your own recording only)",
+   "offer": "elevenlabs",
+   "angle": "Three-step tutorial with your own voice",
+   "format": "A03",
+   "intent": "buyer",
+   "why": "Top how-to search; safe because it is only the creator's own voice.",
+   "evidence": [
+    "https://elevenlabs.io/blog/how-to-create-a-faceless-youtube-channel",
+    "https://www.eesel.ai/blog/elevenlabs-reviews"
+   ],
+   "score": 6.55,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 8,
+    "demo_ability": 7,
+    "originality": 4
+   },
+   "risks": "Repeated on Dec 29/31 lists; paid plan needed for cloning (verify).",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Make a narrator voice from a text description (Voice Design)",
+   "offer": "elevenlabs",
+   "angle": "Type a description, hear the voice, reuse it",
+   "format": "A04",
+   "intent": "consideration",
+   "why": "Faceless creators need a consistent narrator without a celebrity voice.",
+   "evidence": [
+    "https://elevenlabs.io/blog/how-to-create-a-faceless-youtube-channel",
+    "https://dev.to/contentify_video/i-watched-200-faceless-youtube-videos-here-is-the-dirty-secret-nobody-talks-about-27h7"
+   ],
+   "score": 6.75,
+   "score_parts": {
+    "trend": 6,
+    "buyer_intent": 6,
+    "demo_ability": 9,
+    "originality": 6
+   },
+   "risks": "Real design output only.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "5 jobs, one AI voice tool: audiobook, dub, faceless, podcast fix, SFX",
+   "offer": "elevenlabs",
+   "angle": "Fast montage of five real outputs",
+   "format": "A04",
+   "intent": "consideration",
+   "why": "Creators compare tools for several jobs.",
+   "evidence": [
+    "https://elevenlabs.io/blog/how-to-create-a-faceless-youtube-channel",
+    "https://www.eesel.ai/blog/elevenlabs-reviews"
+   ],
+   "score": 5.65,
+   "score_parts": {
+    "trend": 5,
+    "buyer_intent": 6,
+    "demo_ability": 7,
+    "originality": 4
+   },
+   "risks": "Five demos in 20-45 s is tight; repeated on earlier lists.",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Class notes to audio: study on the bus",
+   "offer": "elevenlabs",
+   "angle": "Paste notes, hear them read back",
+   "format": "A03",
+   "intent": "buyer",
+   "why": "Student use case, matches the niche.",
+   "evidence": [
+    "https://elevenlabs.io/blog/how-to-create-a-faceless-youtube-channel"
+   ],
+   "score": 6.2,
+   "score_parts": {
+    "trend": 5,
+    "buyer_intent": 6,
+    "demo_ability": 8,
+    "originality": 6
+   },
+   "risks": "Thin evidence (vendor blog only).",
+   "rejected": false,
+   "recommended": false
+  },
+  {
+   "title": "Sound like a famous narrator",
+   "offer": "elevenlabs",
+   "angle": "Celebrity voice imitation",
+   "format": "A01",
+   "intent": "reach",
+   "why": "Would draw clicks but imitates a real person.",
+   "evidence": [
+    "https://www.blackhatworld.com/posts/21137458/"
+   ],
+   "score": 3.65,
+   "score_parts": {
+    "trend": 4,
+    "buyer_intent": 3,
+    "demo_ability": 5,
+    "originality": 2
+   },
+   "risks": "Needs a real person's voice.",
+   "rejected": true,
+   "recommended": false,
+   "rejected_reason": "Needs a real person's or celebrity's voice (Honesty rule)."
+  }
+ ]
+}
