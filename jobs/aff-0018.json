@@ -3,9 +3,11 @@
   "topic": "",
   "program": "elevenlabs",
   "stage": "research",
-  "status": "running",
+  "status": "awaiting",
   "inputs": {},
-  "outputs": {},
+  "outputs": {
+    "candidates": "data/research/2027-01-02/candidates.json"
+  },
   "checks": {},
   "logs": [
     {
@@ -13,10 +15,16 @@
       "stage": "research",
       "status": "running",
       "msg": "finding ideas"
+    },
+    {
+      "at": "2027-01-02T18:49:51Z",
+      "stage": "research",
+      "status": "awaiting",
+      "msg": "10 candidates, 1 recommended"
     }
   ],
   "timestamps": {
     "created": "2027-01-02T18:48:36Z",
-    "updated": "2027-01-02T18:48:36Z"
+    "updated": "2027-01-02T18:49:51Z"
   }
 }

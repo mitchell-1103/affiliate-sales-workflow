@@ -1,0 +1,217 @@
+{
+  "candidates": [
+    {
+      "title": "Translate a song's lyrics into another language (your own short original lyrics)",
+      "offer": "elevenlabs",
+      "angle": "Music translation: lyrics re-sung in a new language (Dec 21 changelog), shown with an original 10-second jingle",
+      "format": "A05",
+      "intent": "reach",
+      "why": "New feature this month, nothing on the channel covers it, strong before/after demo.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/12/21"
+      ],
+      "score": 7.55,
+      "score_parts": {
+        "trend": 8,
+        "buyer_intent": 6,
+        "demo_ability": 8,
+        "originality": 9
+      },
+      "risks": "Confirm availability on the plan we use and use only our own original lyrics or a library voice; no real singer imitation. Source says little beyond the changelog line.",
+      "rejected": false,
+      "recommended": true
+    },
+    {
+      "title": "Same words, different meaning: can an AI voice carry tone?",
+      "offer": "elevenlabs",
+      "angle": "Words vs tone test: one sentence read sincere, sarcastic and worried; viewer guesses which is which",
+      "format": "A01",
+      "intent": "reach",
+      "why": "HN thread this month debates how much meaning is in tone versus words; easy comment question.",
+      "evidence": [
+        "https://news.ycombinator.com/item?id=50843607",
+        "https://news.ycombinator.com/item?id=50842985"
+      ],
+      "score": 6.35,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 4,
+        "demo_ability": 8,
+        "originality": 7
+      },
+      "risks": "Only claim the tone that is really playing (Show, don't claim); the HN thread is about speech models in general, not ElevenLabs.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Fix a mispronounced name in 15 seconds",
+      "offer": "elevenlabs",
+      "angle": "Pronunciation fix: AI reads a tricky name wrong, then right",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Common creator complaint for faceless voiceovers; clear before/after.",
+      "evidence": [
+        "https://elevenlabs.io/blog/creating-engaging-ai-voiceovers-for-youtube-videos"
+      ],
+      "score": 7.05,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Evidence is a vendor blog, not a social post; verify the feature steps in the UI before scripting.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Keep one narrator voice across every video",
+      "offer": "elevenlabs",
+      "angle": "Voice consistency for a faceless channel: same voice, three topics",
+      "format": "A04",
+      "intent": "consideration",
+      "why": "Vendor guide for faceless channels stresses consistent voice; ties to our George-only rule.",
+      "evidence": [
+        "https://elevenlabs.io/blog/how-to-create-a-faceless-youtube-channel"
+      ],
+      "score": 6.4,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 7,
+        "demo_ability": 7,
+        "originality": 5
+      },
+      "risks": "Vendor source; do not imply a channel result or income.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Would you notice an AI voice on a phone call?",
+      "offer": "elevenlabs",
+      "angle": "Radio show took a call with an AI voice in December; play 3 short clips, guess which is AI",
+      "format": "A01",
+      "intent": "reach",
+      "why": "Recent news about an AI voice on a live radio call gives a hook; fits guess-the-voice.",
+      "evidence": [
+        "https://barrettmedia.com/2026/12/09/america-at-night-takes-call-ai-voice/"
+      ],
+      "score": 5.95,
+      "score_parts": {
+        "trend": 7,
+        "buyer_intent": 4,
+        "demo_ability": 7,
+        "originality": 6
+      },
+      "risks": "Do not imitate the show's voice or any person; use library voices only and link the article only as context.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Add a sound effect to a silent clip in 30 seconds",
+      "offer": "elevenlabs",
+      "angle": "30-second tutorial: describe a sound, get an effect, drop it on a clip",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Sound effects are a paid-plan reason to try; concrete, shows the product doing a real job.",
+      "evidence": [
+        "https://elevenlabs.io/blog/creating-engaging-ai-voiceovers-for-youtube-videos"
+      ],
+      "score": 7.05,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 8,
+        "demo_ability": 9,
+        "originality": 6
+      },
+      "risks": "Vendor source only; needs a real check that the effect generation works on the current plan.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "One script, five languages in 30 seconds",
+      "offer": "elevenlabs",
+      "angle": "Eleven v4 lists 90+ languages; read one line in five languages, count from the source",
+      "format": "A05",
+      "intent": "reach",
+      "why": "Model launch gave a big multilingual claim; visual language flags plus audio.",
+      "evidence": [
+        "https://elevenlabs.io/docs/changelog/2026/9/28"
+      ],
+      "score": 6.05,
+      "score_parts": {
+        "trend": 6,
+        "buyer_intent": 5,
+        "demo_ability": 8,
+        "originality": 5
+      },
+      "risks": "Similar to earlier dub videos; say only the language count the source gives, and only play languages really made.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Make an AI voice pause in the right places",
+      "offer": "elevenlabs",
+      "angle": "Pacing fix: flat run-on read vs added breaks",
+      "format": "A02",
+      "intent": "consideration",
+      "why": "Robot-sounding pacing is the top beginner complaint; one setting change, easy to show.",
+      "evidence": [
+        "https://elevenlabs.io/blog/creating-engaging-ai-voiceovers-for-youtube-videos"
+      ],
+      "score": 6.6,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 7,
+        "demo_ability": 9,
+        "originality": 5
+      },
+      "risks": "Vendor source; close to the earlier robot-vs-natural video.",
+      "rejected": false,
+      "recommended": false
+    },
+    {
+      "title": "Clone your own voice in 30 seconds",
+      "offer": "elevenlabs",
+      "angle": "Own-voice clone tutorial",
+      "format": "A03",
+      "intent": "buyer",
+      "why": "Classic buyer format.",
+      "evidence": [
+        "https://elevenlabs.io/blog/creating-engaging-ai-voiceovers-for-youtube-videos"
+      ],
+      "score": 6.25,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 9,
+        "demo_ability": 7,
+        "originality": 2
+      },
+      "risks": "Repeats a topic from the last 14 days.",
+      "rejected": true,
+      "recommended": false,
+      "rejected_reason": "Repeats a topic from the last 14 days (2027-01-01 and 2026-12-31 candidates)."
+    },
+    {
+      "title": "Is ElevenLabs free? Free plan vs paid",
+      "offer": "elevenlabs",
+      "angle": "Price honesty",
+      "format": "A06",
+      "intent": "buyer",
+      "why": "Buyer intent.",
+      "evidence": [
+        "https://elevenlabs.io/blog/creating-engaging-ai-voiceovers-for-youtube-videos"
+      ],
+      "score": 6.0,
+      "score_parts": {
+        "trend": 5,
+        "buyer_intent": 9,
+        "demo_ability": 6,
+        "originality": 2
+      },
+      "risks": "Repeats a topic from the last 14 days.",
+      "rejected": true,
+      "recommended": false,
+      "rejected_reason": "Repeats a topic from the last 14 days (2026-12-30 and 2027-01-01 candidates)."
+    }
+  ]
+}
